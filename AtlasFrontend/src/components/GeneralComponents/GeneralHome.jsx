@@ -18,7 +18,6 @@ const GeneralHome = (
 {
     doctors=[],
     userName="User",
-    pendingAppointmentCounts=0,
     totalAppointments=0,
     doneAppointments=0,
     paidPayment=0,

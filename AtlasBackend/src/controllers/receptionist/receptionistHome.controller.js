@@ -5,6 +5,7 @@ import { APIError } from '../../utils/apiError.js'
 import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
 import { Appointment } from "../../models/Appointment.model.js";
+import { Payment } from "../../models/Payment.model.js";
 
 
 const receptionistHomeDetails = asyncHandler(async (req, res) => {
@@ -38,6 +39,71 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
 
 
 
+    const paymentData = await Payment.aggregate(
+        [
+            {
+                $match: {
+                    "paymentDate": {
+                        $gte: startingDate,
+                        $lt: endingDate
+                    }
+                }
+
+            },
+            {
+                $facet:
+                {
+                    paidPayments:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr:
+                                    {
+                                        $eq: ["$paymentStatus", "paid"],
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+                    pendingPayments:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr:
+                                    {
+                                        $eq: ["$paymentStatus", "pending"],
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    pendingAmount: { $sum: "$payable" }
+                                }
+                            }
+                        ],
+                }
+            },
+
+            {
+                $project:
+                {
+                    pendingPayments: 1,
+                    paidPayments: 1
+                }
+            }
+        ]
+    )
+
     const homeData = await Appointment.aggregate(
         [
             {
@@ -48,6 +114,37 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
                     }
                 }
 
+            },
+            {
+                $lookup:
+                {
+                    from: "payments",
+                    localField: "paymentId",
+                    foreignField: "_id",
+                    as: "paymentId",
+
+                    pipeline:
+                        [
+
+                            {
+                                $project:
+                                {
+                                    paid: 1,
+                                    paymentStatus: 1,
+                                    isPackagePayment: 1,
+                                }
+                            }
+                        ]
+                }
+            },
+            {
+                $addFields:
+                {
+                    paymentId:
+                    {
+                        $first: "$paymentId"
+                    }
+                }
             },
             {
                 $lookup:
@@ -118,44 +215,6 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
                                 }
                             }
                         ],
-                    paidPayments:
-                        [
-                            {
-                                $match:
-                                {
-                                    $expr:
-                                    {
-                                        $eq: ["$paymentStatus", "paid"],
-                                    }
-                                }
-                            },
-                            {
-                                $group:
-                                {
-                                    _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" } || 0
-                                }
-                            }
-                        ],
-                    pendingPayments:
-                        [
-                            {
-                                $match:
-                                {
-                                    $expr:
-                                    {
-                                        $eq: ["$paymentStatus", "pending"],
-                                    }
-                                }
-                            },
-                            {
-                                $group:
-                                {
-                                    _id: null,
-                                    pendingAmount: { $sum: "$paymentSection.payable" } || 0
-                                }
-                            }
-                        ],
                 }
             },
 
@@ -182,8 +241,6 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
                 {
                     allAppointments: 1,
                     doneAppointmentsCounts: 1,
-                    pendingPayments: 1,
-                    paidPayments: 1,
                     totalAppointmentCounts: 1,
                     pendingAppointmentCounts: 1
                 }
@@ -195,7 +252,7 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
         .status(200)
         .json(
             new APIResponse(200, "Successfully fetched home information details", 
-            {homeDetails: homeData[0], doctors: allDoctors})
+            {homeDetails: homeData[0], doctors: allDoctors, paymentData: paymentData[0]})
         )
 
 

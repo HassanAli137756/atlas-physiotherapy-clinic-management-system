@@ -5,6 +5,7 @@ import { APIError } from '../../utils/apiError.js'
 import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
 import { Appointment } from "../../models/Appointment.model.js";
+import { Payment } from "../../models/Payment.model.js";
 
 
 const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
@@ -32,6 +33,28 @@ const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
     console.log("Ending:", endingDate);
 
 
+    const paymentData = await Payment.aggregate(
+            [
+                {
+                    $match: {
+                    "paymentDate": {
+                            $gte: startingDate,
+                            $lt: endingDate
+                    },
+                    "paymentStatus": "pending"
+                }
+
+            },
+            {
+                $group:
+                {
+                    _id: null,
+                    pendingAmount: { $sum: "$payable" }
+                }
+            }
+        ]
+        )
+
     const homeData = await Appointment.aggregate(
         [
             {
@@ -42,6 +65,37 @@ const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
                     }
                 }
 
+            },
+            {
+                $lookup:
+                {
+                    from: "payments",
+                    localField: "paymentId",
+                    foreignField: "_id",
+                    as: "paymentId",
+
+                    pipeline:
+                        [
+
+                            {
+                                $project:
+                                {
+                                    paid: 1,
+                                    paymentStatus: 1,
+                                    isPackagePayment: 1,
+                                }
+                            }
+                        ]
+                }
+            },
+            {
+                $addFields:
+                {
+                    paymentId:
+                    {
+                        $first: "$paymentId"
+                    }
+                }
             },
             {
                 $lookup:
@@ -100,35 +154,12 @@ const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
                                 }
                             }
                         ],
-                    pendingPayments:
-                        [
-                            {
-                                $match:
-                                {
-                                    $expr:
-                                    {
-                                        $eq: ["$paymentStatus", "pending"],
-                                    }
-                                }
-                            },
-                            {
-                                $group:
-                                {
-                                    _id: null,
-                                    pendingAmount: { $sum: "$paymentSection.payable" } || 0
-                                }
-                            }
-                        ],
                 }
             },
 
             {
                 $addFields:
                 {
-                    pendingPayments:
-                    {
-                        $first: "$pendingPayments"
-                    },
                     totalAppointmentCounts:
                     {
                         $size: "$allAppointments"
@@ -144,7 +175,6 @@ const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
                 $project:
                 {
                     allAppointments: 1,
-                    pendingPayments: 1,
                     totalAppointmentCounts: 1,
                     pendingAppointmentCounts: 1
                 }
@@ -152,10 +182,13 @@ const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
         ]
     )
 
+    console.log("paymentData", JSON.stringify(paymentData));
+    
+
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully fetched home information details", homeData[0])
+            new APIResponse(200, "Successfully fetched home information details", {homeData : homeData[0], paymentData: paymentData[0]})
         )
 
 

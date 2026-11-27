@@ -60,7 +60,7 @@ const addAppointment = asyncHandler( async (req, res) =>
 
     const isPackageSession = req?.body?.isPackageSession || true
     const paymentDemandingDate = req?.body?.paymentDemandingDate || new Date()
-    const paymentPayingingDate = req?.body?.paymentPayingingDate
+    const paymentPayingDate = req?.body?.paymentPayingDate
 
     
 
@@ -87,7 +87,7 @@ const addAppointment = asyncHandler( async (req, res) =>
         throw new APIError(400, "Please provide a valid day.")
     }
 
-    if(paid > 0 && !paymentPayingingDate)
+    if(paid > 0 && !paymentPayingDate)
     {
         throw new APIError(400, "Please provide a valid date at which payment paid.")
     }
@@ -210,47 +210,41 @@ const addAppointment = asyncHandler( async (req, res) =>
     }
 
 
-    let DBPaymentId = null
-    
-    if(paid > 0)
+    const paymentDoc = await Payment.create(
     {
-        const paymentDoc = await Payment.create(
-        {
-            appointmentId: newAppointment._id,
-            demandingDate: paymentDemandingDate,
-            doctor: doctor,
-            forSession: forSession,
-            isPackagePayment: isPackageSession && DBPendingPackage?._id ? true : false,
-            packageId: DBPendingPackage._id,
-            paid: paid,
-            payable: payable,
-            paymentDate: paymentPayingingDate,
-            paymentStatus: "paid",
-
-        }
-        )
-                
-        if(!paymentDoc?._id)
-        {
-            await Appointment.deleteOne({_id: newAppointment._id})
-            throw new APIError(500, "Failed to book slot, try again")
-        }
-
-        newAppointment.paymentId = paymentDoc._id
-
-        await newAppointment.save({validateBeforeSave: false})
-
-        DBPaymentId = paymentDoc?._id
-
+        appointmentId: newAppointment._id,
+        demandingDate: paymentDemandingDate,
+        doctor: doctor,
+        forSession: forSession,
+        isPackagePayment: isPackageSession && DBPendingPackage?._id ? true : false,
+        packageId: DBPendingPackage?._id,
+        paid: paid,
+        payable: payable,
+        paymentDate: paymentPayingDate,
+        paymentStatus: Number(paid) > 0 ? "paid" : "pending",
 
     }
+    )
+            
+    if(!paymentDoc?._id)
+    {
+        await Appointment.deleteOne({_id: newAppointment._id})
+        throw new APIError(500, "Failed to book slot, try again")
+    }
+
+    newAppointment.paymentId = paymentDoc._id
+
+    await newAppointment.save({validateBeforeSave: false})
+
+        
+    
 
 
     if(isPackageSession && DBPendingPackage?._id && DBPendingPackage?.forSession == forSession)
     {
         DBPendingPackage.doneSessions += 1
 
-        if(DBPendingPackage.doneSessions == 0)
+        if(DBPendingPackage.doneSessions >= DBPendingPackage.totalSessions)
         {
             DBPendingPackage.packageStatus = "completed"
             DBPendingPackage.endingDate = new Date()
@@ -258,7 +252,7 @@ const addAppointment = asyncHandler( async (req, res) =>
 
         DBPendingPackage.appointments = [...DBPendingPackage.appointments, newAppointment._id]
 
-        if(DBPaymentId)
+        if(paymentDoc?._id && Number(paid) > 0)
         {
             
             let totalPaid = Number(paid)
@@ -276,7 +270,7 @@ const addAppointment = asyncHandler( async (req, res) =>
             }
 
 
-            DBPendingPackage.payments = [...DBPendingPackage.payments, DBPaymentId]
+            DBPendingPackage.payments = [...DBPendingPackage.payments, paymentDoc?._id]
 
         }
 

@@ -30,7 +30,7 @@ placeholder = "Select an option",
                     <label className="p-2 block text-sm font-medium text-gray-700">
                         
                         <div className='flex justify-start'>
-                            {name}
+                            {label}
                         </div>
 
                         <div className="relative">

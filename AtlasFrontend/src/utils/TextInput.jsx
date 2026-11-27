@@ -4,6 +4,7 @@ import { ErrorMessage } from './ErrorMessage'
 
 function TextInput(
     {
+        onChange = null,
         type = "text",
         lable = "",
         placeholder = "",
@@ -16,6 +17,8 @@ function TextInput(
     }
 ) {
 
+    
+  const fields = register ? register(name, isRequired ? {required: 'Please provide this required field'} : {}) : {}
 
     return (
         <div className='mt-2'>
@@ -26,11 +29,15 @@ function TextInput(
             </div>
 
             <input
+                {...fields}
+                onChange={(e) => (
+                    onChange?.(e.target.value),
+                    fields?.onChange?.(e)
+                )}
                 defaultValue={defaultValue}
                 type={type}
                 name={name}
                 placeholder={placeholder}
-                {...(register ? register(name, isRequired ? { required: `Please fill this required field` } : {}) : {})}
                 className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50
                   text-gray-900 placeholder:text-gray-400
                   outline-none transition

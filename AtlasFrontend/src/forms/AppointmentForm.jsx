@@ -99,13 +99,18 @@ function AppointmentForm(
     {
         providedDoctor,
         doctorsList = [],
+        state
     }
 ) {
 
 
+    console.warn("state", state);
+    
+
     const RTKUser = useSelector(state => state.userReducer.userInfo)
     const role = RTKUser?.userData?.role
     const { handleSubmit, formState: { errors }, register } = useForm()
+    const [showPaymentDateSection, setShowPaymentDateSection] = useState(false)
     const [selectedDoctor, setSelectedDoctor] = useState()
     const [msg, setMsg] = useState("")
     const [doctor, setDoctors] = useState([])
@@ -115,7 +120,6 @@ function AppointmentForm(
     const [bookingByDate, setBookingByDate] = useState(false)
     let { data, error, loading, request, setError } = useAxios()
     const [selectedDay, setSelectedDay] = useState(new Date().toLocaleDateString("en-US", { weekday: "long" }).toLowerCase())
-    const { state } = useLocation()
 
 
     const givenDoctor = providedDoctor || state?.doctorId
@@ -182,7 +186,8 @@ function AppointmentForm(
             doctor: doctorId,
             date: new Date(date),
             profileId: profileId,
-            isForRecord: bookingByDate
+            isForRecord: bookingByDate,
+            paymentData: showPaymentDateSection ? formData.paymentData : null
 
         }
 
@@ -399,7 +404,7 @@ function AppointmentForm(
                                 <br />
 
                                 <TextInput
-                                    defaultValue={state?.paid}
+                                    onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
                                     type='Number'
                                     isRequired={false}
                                     errors={errors}
@@ -410,9 +415,38 @@ function AppointmentForm(
                                 />
                                 <br />
 
+                                <DateInput
+                                errors={errors}
+                                register={register}
+                                name={"paymentDemandingDate"}
+                                isRequired={true}
+                                label={"Demanding Date"}
+                                defaultValue={date}
+                                />
+                                <br />
+
+                                {
+                                    showPaymentDateSection &&
+                                    (
+                                        <div>
+
+
+                                            <DateInput
+                                                errors={errors}
+                                                register={register}
+                                                name={"paymentPayingDate"}
+                                                isRequired={true}
+                                                label={"Paying Date"}
+                                                defaultValue={date}
+                                            />
+                                            <br />
+                                        </div>
+                                    )
+                                }
+
 
                                 <SelectInput
-                                    defaultValue={state?.paymentStatus || 'pending'}
+                                    defaultValue='pending'
                                     options={paymentStatusOptions}
                                     error={errors}
                                     label={"Payment Status"}
@@ -423,7 +457,7 @@ function AppointmentForm(
                                 <br />
 
                                 <SelectInput
-                                    defaultValue={state?.treatmentStatus || 'pending'}
+                                    defaultValue='pending'
                                     options={statusOptions}
                                     error={errors}
                                     label={"Appointment Status"}
@@ -483,7 +517,6 @@ function AppointmentForm(
                             RTKUser?.userData?.role !== "patinet"
                                 ? !bookingByDate ?
                                     <SelectInput
-                                        defaultValue={state?.day || selectedDay.toLowerCase()}
                                         onChange={(day) => (setSelectedDay(day))}
                                         options={daysOptions}
                                         error={errors}
@@ -516,7 +549,6 @@ function AppointmentForm(
                                     </div>
                                 :
                                 <SelectInput
-                                    defaultValue={state?.day || selectedDay.toLowerCase()}
                                     onChange={(day) => (setSelectedDay(day))}
                                     options={daysOptions}
                                     error={errors}

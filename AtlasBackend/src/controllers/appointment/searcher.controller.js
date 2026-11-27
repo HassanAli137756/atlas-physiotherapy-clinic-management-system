@@ -107,6 +107,7 @@ const appointmentSearcher = asyncHandler( async (req, res) =>
 
     const targettedAppointments = await Appointment
     .find(options)
+    .populate("paymentId")
     .populate("userProfileId")
     .populate("doctor", "fullName avatar")
     .populate({

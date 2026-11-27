@@ -16,7 +16,7 @@ import React from "react";
 
 function AppointmentCard({ appointment }) {
   const isConfirmed = appointment.status === "done";
-  const isPaid = appointment?.paymentStatus == 'paid';
+  const isPaid = appointment?.paymentId?.paymentStatus == 'paid';
 
   return (
     <div className="group p-5 transition duration-200 hover:bg-gray-50/60">
@@ -87,7 +87,7 @@ function AppointmentCard({ appointment }) {
                     isPaid ? "text-emerald-600" : "text-amber-600"
                   }`}
                 >
-                  Rs. {Number(appointment?.paymentSection?.paid || 0).toLocaleString()}
+                  Rs. {Number(appointment?.paymentId?.paid || 0).toLocaleString()}
                 </p>
 
               </div>

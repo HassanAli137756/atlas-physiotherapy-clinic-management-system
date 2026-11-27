@@ -59,10 +59,10 @@ function ReceptionistAppointments() {
       {
         !loading && data &&
         <GeneralAppointments
-        appointments={data?.allAppointments}
-        pendingAppointments={data?.pendingAppointmentCounts}
-        pendingPayment={data?.pendingPayments?.pendingAmount}
-        totalAppointments={data?.totalAppointmentCounts}
+        appointments={data?.homeData?.allAppointments}
+        pendingAppointments={data?.homeData?.pendingAppointmentCounts}
+        pendingPayment={data?.paymentData?.pendingAmount}
+        totalAppointments={data?.homeData?.totalAppointmentCounts}
         />
       }
       

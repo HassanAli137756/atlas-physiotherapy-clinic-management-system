@@ -1,4 +1,4 @@
-import { MoreVertical, CreditCard, Pencil, Clock3 } from "lucide-react"
+import { MoreVertical, CreditCard, Pencil, Clock3, CalendarPlus, CalendarRange } from "lucide-react"
 import React, { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 
@@ -37,6 +37,9 @@ function AppointmentActions(
     }, []);
 
 
+    console.log("appointmentDetails",appointmentDetails);
+    
+
 
     return (
         <div ref={menuRef} className="relative inline-block">
@@ -60,6 +63,46 @@ function AppointmentActions(
                         type="button"
                         onClick={() =>
                         (
+                            navigate("/book-appointment",
+                                {
+                                    state: { ...appointmentDetails }
+                                }
+                            ),
+                            setIsOpen(false)
+                        )
+                        }
+                        className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                    >
+                        <CalendarPlus size={17} />
+                        Book Appointment
+                    </button>
+
+                    <div className="h-px bg-gray-100" />
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                        (
+                            navigate("/update-appointment",
+                                {
+                                    state: { appointmentDetails }
+                                }
+                            ),
+                            setIsOpen(false)
+                        )
+                        }
+                        className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                    >
+                        <CalendarRange size={17} />
+                        Create Package
+                    </button>
+
+                    <div className="h-px bg-gray-100" />
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                        (
                             navigate("/update-appointment",
                                 {
                                     state: { appointmentDetails }
@@ -71,7 +114,7 @@ function AppointmentActions(
                         className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
                     >
                         <Pencil size={17} />
-                        Update Details
+                        Edit Details
                     </button>
 
                     <div className="h-px bg-gray-100" />
@@ -94,7 +137,7 @@ function AppointmentActions(
                         className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
                     >
                         <Clock3 size={17} />
-                        Update Times
+                        Edit Times
                     </button>
 
 

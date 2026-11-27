@@ -21,7 +21,7 @@ import { useLocation } from "react-router-dom";
 const BookAppointment = () => {
 
   let { data, error, loading, request, setError, setData, setLoading } = useAxios()
-  let {state} = {}
+  let {state} = useLocation()
 
   
 
@@ -131,8 +131,8 @@ const BookAppointment = () => {
               !loading && data &&
               (
                 <AppointmentForm
+                state={state}
                 providedDoctor={state?.userProfile?.doctorId}
-                userProfile={state?.userProfile}
                 doctorsList={data?.DBDoctors} 
                 />
               )
