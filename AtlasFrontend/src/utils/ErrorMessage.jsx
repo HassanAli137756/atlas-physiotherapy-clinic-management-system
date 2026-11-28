@@ -7,8 +7,8 @@ function ErrorMessage(
     }
 ) {
     return (
-    <div className={`flex justify-center ${classes}`}>
-        <p className='text-red-500 italic'>
+    <div className={`flex justify-center text-red-500 italic ${classes}`}>
+        <p>
 
             {message}
 

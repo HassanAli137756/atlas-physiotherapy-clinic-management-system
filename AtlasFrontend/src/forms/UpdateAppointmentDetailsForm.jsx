@@ -192,7 +192,7 @@ function UpdateAppointmentDetailsForm(
                 <br />
 
                 {
-                    RTKUser?.userData?.role !== "patient" &&
+                    (RTKUser?.userData?.role !== "patient" && !appointmentDetails?.isPackageSession) &&
                     (
                         <div>
                             <TextInput

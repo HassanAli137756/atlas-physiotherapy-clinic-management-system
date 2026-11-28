@@ -297,6 +297,16 @@ function AppointmentForm(
                             </p>
                         </div>
                     </div>
+                    <br />
+                    <div className='flex justify-start'>
+                        <div>
+                            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                <span className="text-base sm:text-lg font-semibold text-gray-800"> Note: </span>
+                                if patient has a pending package of same provided session and doctor this appointment and payment automactically included in pending package.
+                            </p>
+                        </div>
+                    </div>
+                    <br />
                     <TextInput
                         defaultValue={state?.fullName || (role == "patient" ? RTKUser?.userData?.fullName : "")}
                         errors={errors}

@@ -7,6 +7,7 @@ import { appointmentRouter } from './routes/appointment.routes.js'
 import { doctorRouter } from './routes/doctor.routes.js'
 import { adminRouter } from './routes/admin.routes.js'
 import { receptionistRouter } from './routes/receptionist.routes.js'
+import { packageRouter } from './routes/package.routes.js'
 
 const app = express()
 
@@ -45,7 +46,7 @@ app.use("/physiotherapy/v1/admin", adminRouter)
 
 app.use("/physiotherapy/v1/receptionist", receptionistRouter)
 
-app.use("/physiotherapy/v1/package", receptionistRouter)
+app.use("/physiotherapy/v1/package", packageRouter)
 
 app.use(errorMiddleware)
 

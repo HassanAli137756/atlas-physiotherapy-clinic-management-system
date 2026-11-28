@@ -40,6 +40,11 @@ const appointmentSchema = new Schema(
             }
         }
     },
+    packageId:
+    {
+        type: Schema.Types.ObjectId,
+        ref: "Package",
+    },
     doctor:
     {
         type: Schema.Types.ObjectId,

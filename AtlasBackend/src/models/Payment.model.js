@@ -42,13 +42,11 @@ const paymentSchema = new Schema(
     {
         type: Number,
         default: 1000,
-        required: true
     },
     paid:
     {
         type: Number,
         default: 0,
-        required: true
     },
     paymentDate:
     {

@@ -4,6 +4,7 @@ import { ErrorMessage } from './ErrorMessage'
 
 function TextInput(
     {
+        isDisabled = false,
         onChange = null,
         type = "text",
         lable = "",
@@ -18,7 +19,7 @@ function TextInput(
 ) {
 
     
-  const fields = register ? register(name, isRequired ? {required: 'Please provide this required field'} : {}) : {}
+  const fields = register ? register(name, isRequired && !isDisabled ? {required: 'Please provide this required field'} : {}) : {}
 
     return (
         <div className='mt-2'>
@@ -29,6 +30,7 @@ function TextInput(
             </div>
 
             <input
+                disabled={isDisabled}
                 {...fields}
                 onChange={(e) => (
                     onChange?.(e.target.value),
@@ -45,7 +47,7 @@ function TextInput(
                   focus:bg-white"
             />
             {
-                isRequired && errors?.[name] &&
+                !isDisabled && isRequired && errors?.[name] &&
                 (
                     <ErrorMessage
                         classes='justify-start'

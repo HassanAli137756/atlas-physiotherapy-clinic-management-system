@@ -142,6 +142,21 @@ function UpdateAppointment() {
                                     </p>
                                 </div>
                             </div>
+                            {
+                                appointmentDetails?.isPackageSession &&
+                                <div>
+                                    <br />
+                                    <div className='flex justify-start'>
+                                        <div>
+                                            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                                <span className="text-base sm:text-lg font-semibold text-gray-800"> Note: </span>
+                                                This is a session of a package so for payment updation go in package details.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <br />
+                                </div>
+                            }
                         </div>
 
                         {/* ================= FORM AREA ================= */}

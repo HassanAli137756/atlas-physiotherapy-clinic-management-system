@@ -81,13 +81,7 @@ export function AppointmentCards(
         {appointments.length > 0 ? appointments.map((appointment) => {
           const appointmentDetails =
           {
-            /*  profileId: appointment?._id,
-                                    doctorId: appointment?.doctor?._id,
-                                    fullName: appointment?.generalPatientInfo?.patientName,
-                                    email: appointment?.generalPatientInfo?.email,
-                                    cellNo: appointment?.generalPatientInfo?.cellNo,
-                                    forSession: appointment?.forSession,
-                                    time: appointment?.time, */
+            isPackageSession: appointment.isPackageSession,
             appointmentId: appointment._id,
             profileId: appointment?._id,
             doctorId: appointment?.doctor?._id,

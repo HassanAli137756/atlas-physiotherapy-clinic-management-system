@@ -50,7 +50,14 @@ function ProfileCards(
       </div>
       <div className="divide-y divide-gray-100">
         {profiles.length > 0 ? profiles.map((profile) => {
-          
+          const userProfile =
+          {
+            profileId: profile?._id,
+            fullName: profile?.name,
+            email: profile?.patientAccount?.email,
+            cellNo: profile?.cellNo,
+          }
+
           return (
             <div
               key={profile?._id}
@@ -104,15 +111,10 @@ function ProfileCards(
                         <div className="flex justify-end">
                           <div className="flex justify-between gap-5">
                             <button
-                              onClick={() => navigate("/book-appointment", {
+                              onClick={() => navigate("/book-package", {
                                 state: 
                                 {
-                                  
-                                    profileId: profile?._id,
-                                    fullName: profile?.name,
-                                    email: profile?.patientAccount?.email,
-                                    cellNo: profile?.cellNo,
-                                  
+                                  ...userProfile
                                 }
                               })}
                               type="button"
@@ -133,8 +135,34 @@ function ProfileCards(
                             transition
                           "
                             >
-                              <Plus size={18} />
-                              Book
+                              Create Package
+                            </button>
+                            <button
+                              onClick={() => navigate("/book-appointment", {
+                                state: 
+                                {
+                                  ...userProfile
+                                }
+                              })}
+                              type="button"
+                              className="
+                            inline-flex items-center justify-center gap-2
+                            px-4 py-2.5
+                            rounded-xl
+                            bg-emerald-700
+                            text-white
+                            text-sm font-semibold
+                            shadow-sm
+                            hover:bg-emerald-800
+                            active:bg-emerald-900
+                            active:scale-[0.98]
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-emerald-200
+                            transition
+                          "
+                            >
+                              Book Slot
                             </button>
                           </div>
                         </div>

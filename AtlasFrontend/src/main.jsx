@@ -55,6 +55,8 @@ import { ProfileSearcher } from './components/ProfileSearcher'
 import { Settings } from './components/Settings'
 import { Profile } from './components/Profile'
 import App from './App'
+import { NonPatientLayout } from './Routing/NonPatientLayout'
+import { BookPackage } from './components/BookPackage'
 
 const router = createBrowserRouter(
 
@@ -74,6 +76,13 @@ const router = createBrowserRouter(
         <Route path="/profile-searcher" element={<ProfileSearcher />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/my-profile" element={<Profile />} />
+        
+      </Route>
+
+
+      <Route element={<NonPatientLayout />} >
+
+        <Route path="/book-package" element={<BookPackage />} />
         
       </Route>
 

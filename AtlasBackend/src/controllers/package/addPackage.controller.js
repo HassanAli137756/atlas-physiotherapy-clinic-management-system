@@ -25,7 +25,7 @@ const addPackage = asyncHandler(async (req, res) => {
     const endingDate = req.body?.endingDate || null
 
     if(
-        [userProfile, doctor, payable, paymentStatus, packageStatus, packageStatus, totalSessions, doneSessions, startingDate, forSession]
+        [userProfile, doctor, paymentStatus, packageStatus, packageStatus,  doneSessions, forSession]
         .some(field => !field || field?.trim() == "")
     )
     {

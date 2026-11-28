@@ -12,7 +12,7 @@ packageRouter.route("/add-package").post(authMiddleware, addPackage)
 
 packageRouter.route("/add-package-payment").post(authMiddleware, addPackagePayment)
 
-packageRouter.route("/update-package").post(authMiddleware, updatePackageDetails)
+packageRouter.route("/update-package").patch(authMiddleware, updatePackageDetails)
 
 
 

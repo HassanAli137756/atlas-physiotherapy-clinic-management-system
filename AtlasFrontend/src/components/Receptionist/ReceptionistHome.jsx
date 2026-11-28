@@ -63,8 +63,8 @@ function ReceptionistHome() {
         userName={RTKUser?.userData?.fullName}
         pendingAppointmentCounts={data?.homeDetails?.pendingAppointmentCounts}
         doneAppointments={data?.homeDetails?.doneAppointmentsCounts}
-        paidPayment={data?.homeDetails?.paidPayments?.[0]?.paidAmount}
-        pendingPayment={data?.homeDetails?.pendingPayments?.[0]?.pendingAmount}
+        paidPayment={data?.paymentData?.paidPayments?.paidAmount}
+        pendingPayment={data?.paymentData?.pendingAmount}
         todayAppointments={data?.homeDetails?.allAppointments}
         totalAppointments={data?.homeDetails?.totalAppointmentCounts}
         />

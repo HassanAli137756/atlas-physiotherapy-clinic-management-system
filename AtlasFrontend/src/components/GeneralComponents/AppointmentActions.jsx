@@ -37,7 +37,6 @@ function AppointmentActions(
     }, []);
 
 
-    console.log("appointmentDetails",appointmentDetails);
     
 
 
@@ -83,9 +82,9 @@ function AppointmentActions(
                         type="button"
                         onClick={() =>
                         (
-                            navigate("/update-appointment",
+                            navigate("/book-package",
                                 {
-                                    state: { appointmentDetails }
+                                    state: { ...appointmentDetails }
                                 }
                             ),
                             setIsOpen(false)

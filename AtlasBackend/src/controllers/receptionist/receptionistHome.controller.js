@@ -95,6 +95,19 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
             },
 
             {
+                $addFields:
+                {
+                    paidPayments:
+                    {
+                        $first: "$paidPayments"
+                    },
+                    pendingPayments:
+                    {
+                        $first: "$pendingPayments"
+                    }
+                }
+            },
+            {
                 $project:
                 {
                     pendingPayments: 1,
