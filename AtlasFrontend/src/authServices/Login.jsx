@@ -70,7 +70,7 @@ const Login = () => {
 
                 <div>
                   <p className="text-white font-semibold text-lg leading-none">
-                    CareFlow
+                    Atlas Physiotherapy
                   </p>
 
                   <p className="text-emerald-300 text-[11px] mt-1 tracking-wide">

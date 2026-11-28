@@ -5,6 +5,7 @@ import { APIError } from '../../utils/apiError.js'
 import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
 import { Appointment } from "../../models/Appointment.model.js";
+import { Payment } from "../../models/Payment.model.js";
 
 
 const doctorPaymentDetails = asyncHandler(async (req, res) => {
@@ -54,7 +55,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
 
 
 
-    const paymentDetails = await Appointment.aggregate(
+    const paymentDetails = await Payment.aggregate(
         [
             {
                 $match: {
@@ -75,9 +76,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                             [
                                                 { $eq: ["$paymentStatus", "paid"] },
                                                 
-                                                { $gte: ["$times.date", GeneralStartingDate] },
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
 
-                                                { $lt: ["$times.date", GeneralEndingDate] }
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
                                             ]
 
                                     }
@@ -87,7 +88,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" }
+                                    paidAmount: { $sum: "$paid" }
                                 }
                             }
                         ],
@@ -102,9 +103,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                                 { $eq: ["$paymentStatus", "paid"] },
                                                 { $eq: ["$forSession", "physiotherapy"] },
                                                 
-                                                { $gte: ["$times.date", GeneralStartingDate] },
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
 
-                                                { $lt: ["$times.date", GeneralEndingDate] }
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
                                             ]
 
                                     }
@@ -114,7 +115,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" }
+                                    paidAmount: { $sum: "$paid" }
                                 }
                             }
                         ],
@@ -129,9 +130,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                                 { $eq: ["$paymentStatus", "paid"] },
                                                 { $eq: ["$forSession", "dryNeedling"] },
                                                 
-                                                { $gte: ["$times.date", GeneralStartingDate] },
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
 
-                                                { $lt: ["$times.date", GeneralEndingDate] }
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
                                             ]
 
                                     }
@@ -145,7 +146,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                     {
                                         $sum:
                                         {
-                                            $ifNull: ["$paymentSection.paid", 0]
+                                            $ifNull: ["$paid", 0]
                                         }
                                     }
                                 }
@@ -162,9 +163,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                                 { $eq: ["$paymentStatus", "paid"] },
                                                 { $eq: ["$forSession", "checkUp"] },
                                                 
-                                                { $gte: ["$times.date", GeneralStartingDate] },
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
 
-                                                { $lt: ["$times.date", GeneralEndingDate] }
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
                                             ]
 
                                     }
@@ -174,7 +175,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" }
+                                    paidAmount: { $sum: "$paid" }
                                 }
                             }
                         ],
@@ -189,9 +190,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                                 { $eq: ["$paymentStatus", "paid"] },
                                                 { $eq: ["$forSession", "cupping"] },
                                                 
-                                                { $gte: ["$times.date", GeneralStartingDate] },
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
 
-                                                { $lt: ["$times.date", GeneralEndingDate] }
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
                                             ]
 
                                     }
@@ -201,7 +202,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" }
+                                    paidAmount: { $sum: "$paid" }
                                 }
                             }
                         ],
@@ -215,9 +216,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                             [
                                                 { $eq: ["$paymentStatus", "paid"] },
 
-                                                { $gte: ["$times.date", monthlyStartingDate] },
+                                                { $gte: ["$paymentDate", monthlyStartingDate] },
 
-                                                { $lt: ["$times.date", monthlyEndingDate] }
+                                                { $lt: ["$paymentDate", monthlyEndingDate] }
                                             ]
 
                                     }
@@ -227,7 +228,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" }
+                                    paidAmount: { $sum: "$paid" }
                                 }
                             }
                         ],
@@ -241,9 +242,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                             [
                                                 { $eq: ["$paymentStatus", "paid"] },
 
-                                                { $gte: ["$times.date", todayStartingDate] },
+                                                { $gte: ["$paymentDate", todayStartingDate] },
 
-                                                { $lt: ["$times.date", todayEndingDate] }
+                                                { $lt: ["$paymentDate", todayEndingDate] }
                                             ]
 
                                     }
@@ -253,7 +254,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    paidAmount: { $sum: "$paymentSection.paid" }
+                                    paidAmount: { $sum: "$paid" }
                                 }
                             }
                         ],
@@ -267,9 +268,9 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                             [
                                                 { $eq: ["$paymentStatus", "pending"] },
 
-                                                { $gte: ["$times.date", todayStartingDate] },
+                                                { $gte: ["$demandingDate", todayStartingDate] },
 
-                                                { $lt: ["$times.date", todayEndingDate] }
+                                                { $lt: ["$demandingDate", todayEndingDate] }
                                             ]
 
                                     }
@@ -279,7 +280,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
                                 $group:
                                 {
                                     _id: null,
-                                    pendingAmount: { $sum: "$paymentSection.payable" }
+                                    pendingAmount: { $sum: "$payable" }
                                 }
                             }
                         ]

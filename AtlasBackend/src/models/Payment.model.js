@@ -7,7 +7,6 @@ const paymentSchema = new Schema(
     {
         type: mongoose.Types.ObjectId,
         ref: "Appointment",
-        required: true,
     },
     packageId:
     {
@@ -24,6 +23,7 @@ const paymentSchema = new Schema(
     {
         type: String,
         enum: ["cupping", "physiotherapy", "dryNeedling", "checkUp"],
+        required: true,
     },
     doctor:
     {
@@ -42,11 +42,13 @@ const paymentSchema = new Schema(
     {
         type: Number,
         default: 1000,
+        required: true
     },
     paid:
     {
         type: Number,
         default: 0,
+        required: true
     },
     paymentDate:
     {

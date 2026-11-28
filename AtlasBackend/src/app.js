@@ -45,6 +45,8 @@ app.use("/physiotherapy/v1/admin", adminRouter)
 
 app.use("/physiotherapy/v1/receptionist", receptionistRouter)
 
+app.use("/physiotherapy/v1/package", receptionistRouter)
+
 app.use(errorMiddleware)
 
 

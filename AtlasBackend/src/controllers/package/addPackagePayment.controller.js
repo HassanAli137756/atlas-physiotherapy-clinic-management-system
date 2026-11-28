@@ -1,0 +1,103 @@
+import { Package } from '../../models/Package.model.js'
+import { Payment } from '../../models/Payment.model.js'
+import { APIError } from '../../utils/apiError.js'
+import { APIResponse } from '../../utils/apiResponse.js'
+import { asyncHandler } from '../../utils/asyncHander.js'
+
+
+
+const addPackagePayment = asyncHandler(async (req, res) => {
+
+
+    const
+        {
+            userProfileId,
+            doctor,
+            forSession,
+            packageId,
+            payable,
+            paid,
+            paymentDate = new Date(),
+            demandingDate = new Date(),
+            paymentStatus,
+        }
+            = req.body
+
+    if (Number(paid) <= 0 || Number(payable) <= 0) {
+        throw new APIError(400, "Please provide payable and paid ammount")
+    }
+
+    if (
+        [packageId, doctor, payable, paymentStatus, forSession, userProfileId]
+            .some(field => !field || field?.trim() == "")
+    ) {
+        throw new APIError(400, "Please provide all required fields")
+    }
+
+
+    const DBPackage = await Package.
+        findOne(
+            {
+                userProfile: userProfileId,
+                doctor,
+                forSession: forSession
+            })
+        .populate("payments", "paid")
+
+    if (!DBPackage?._id) {
+        throw new APIError(404, "There is no package exist in data base.")
+    }
+
+    const newPayment = await Payment.create(
+        {
+            demandingDate,
+            doctor,
+            forSession,
+            isPackagePayment: true,
+            packageId,
+            paid,
+            payable,
+            paymentDate,
+            paymentStatus: "paid",
+
+        }
+    )
+
+
+
+    if (!newPayment?._id) {
+        throw new APIError(400, "Oops failed to create payment document.")
+    }
+
+
+
+
+    let totalPaid = Number(paid)
+
+    DBPackage.payments.map(pay => totalPaid += Number(pay.paid))
+
+
+    if (totalPaid >= Number(DBPackage.payable)) {
+        DBPackage.paymentStatus = "paid"
+    }
+    else {
+        DBPendingPackage.paymentStatus = "partial"
+    }
+
+
+    DBPackage.payments.push(newPayment._id)
+
+    await DBPackage.save({ validateBeforeSave: false })
+
+
+    return res
+        .status(200)
+        .json(
+            new APIResponse(200, "Successfully created package", newPayment)
+        )
+
+
+
+})
+
+export { addPackagePayment }
