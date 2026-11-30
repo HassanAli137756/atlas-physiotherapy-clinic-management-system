@@ -32,6 +32,18 @@ const sessionTypes =
         },
     ]
 
+const paymentWayOptions =
+    [
+        {
+            label: "Cash",
+            value: "cash"
+        },
+        {
+            label: "Online Payment",
+            value: "online"
+        }
+    ]
+
 const statusOptions =
     [
         {
@@ -422,6 +434,18 @@ function AppointmentForm(
                                     register={register}
                                     lable='Paid Amount'
                                     placeholder="Enter paid amount"
+                                />
+                                <br />
+
+                                
+                                <SelectInput
+                                    defaultValue='cash'
+                                    options={paymentWayOptions}
+                                    error={errors}
+                                    label={"Payment Methode"}
+                                    name={"paymentWay"}
+                                    register={register}
+                                    placeholder='Select if payment is paid online or cash'
                                 />
                                 <br />
 

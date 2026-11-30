@@ -101,6 +101,7 @@ const appointmentSchema = new Schema(
         type: Schema.Types.ObjectId,
         ref: "Payment",
     },
+    
 
 },
 {

@@ -10,7 +10,6 @@ function DoctorHome() {
 
 
   let { data, error, loading, request, setError } = useAxios()
-  const [todayAppointments, setTodayAppointments] = useState([])
   const RTKUser = useSelector(state => state.userReducer.userInfo)
 
 

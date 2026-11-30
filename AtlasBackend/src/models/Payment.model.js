@@ -57,6 +57,13 @@ const paymentSchema = new Schema(
         type: Date,
         default: new Date(),
         required: true,
+    },
+    paymentWay:
+    {
+        type: String,
+        enum: ["cash", "online"],
+        default: "cash",
+        required: true
     }
 },
 {

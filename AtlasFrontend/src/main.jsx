@@ -57,6 +57,7 @@ import { Profile } from './components/Profile'
 import App from './App'
 import { NonPatientLayout } from './Routing/NonPatientLayout'
 import { BookPackage } from './components/BookPackage'
+import { PackageDetails } from './components/PackgeDetails'
 
 const router = createBrowserRouter(
 
@@ -83,6 +84,7 @@ const router = createBrowserRouter(
       <Route element={<NonPatientLayout />} >
 
         <Route path="/book-package" element={<BookPackage />} />
+        <Route path="/package-details" element={<PackageDetails />} />
         
       </Route>
 

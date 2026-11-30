@@ -56,6 +56,7 @@ const addAppointment = asyncHandler( async (req, res) =>
         paid=0,
         status="pending",
         isForRecord=false,
+        paymentWay="cash"
     } = req.body
 
     const isPackageSession = req?.body?.isPackageSession || true
@@ -74,7 +75,7 @@ const addAppointment = asyncHandler( async (req, res) =>
     
     if(
         [patientName, doctor, time, date, forSession, cellNo, profileId]
-        .some(field => !field || field?.trim() == "")
+        .some(field => !field/*  || field?.trim() == "" */)
     )
     {
         throw new APIError(400, "Please provide all required fields")
@@ -101,6 +102,9 @@ const addAppointment = asyncHandler( async (req, res) =>
 
 
     const bookingDate = new Date(date)
+
+    console.log("profileId", profileId);
+    
 
     const DBPendingPackage = await Package
     .findOne({userProfile: profileId, packageStatus: "pending"})
@@ -217,6 +221,7 @@ const addAppointment = asyncHandler( async (req, res) =>
 
     const paymentDoc = await Payment.create(
     {
+        paymentWay,
         appointmentId: newAppointment._id,
         demandingDate: paymentDemandingDate,
         doctor: doctor,
@@ -300,7 +305,7 @@ const addAppointment = asyncHandler( async (req, res) =>
     return res
     .status(201)
     .json(
-        new APIResponse(201, "Successfully booked an appointment", newAppointment)
+        new APIResponse(201, "Successfully booked an appointment", {newAppointment, DBPendingPackage})
     )
 
 

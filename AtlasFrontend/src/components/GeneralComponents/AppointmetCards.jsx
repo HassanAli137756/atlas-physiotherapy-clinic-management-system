@@ -83,7 +83,7 @@ export function AppointmentCards(
           {
             isPackageSession: appointment.isPackageSession,
             appointmentId: appointment._id,
-            profileId: appointment?._id,
+            profileId: appointment?.userProfileId,
             doctorId: appointment?.doctor?._id,
             fullName: appointment.generalPatientInfo?.patientName,
             email: appointment.generalPatientInfo?.email,
@@ -161,9 +161,17 @@ export function AppointmentCards(
                         :
                         (
                           <div className="flex justify-start">
-                            <p className="mt-1 text-xs text-gray-400">
+                           <div>
+                             <p className="mt-1 text-xs text-gray-400">
                               Payment : {appointment?.paymentId?.paid}
                             </p>
+                            {
+                              appointment?.paymentId?.paymentWay == "online" &&
+                              <p className="mt-1 text-xs text-gray-400">
+                              ONLINE PAYMENT
+                            </p>
+                            }
+                           </div>
                           </div>
                         )
                     }
@@ -226,6 +234,7 @@ export function AppointmentCards(
                             <div className="flex justify-end">
                               <div className="flex justify-between gap-5">
                                 <button
+                                onClick={() => navigate("/package-details", {state: {packageId: appointment?.packageId}})}
                                   type="button"
                                   className="
                             inline-flex items-center justify-center gap-2
