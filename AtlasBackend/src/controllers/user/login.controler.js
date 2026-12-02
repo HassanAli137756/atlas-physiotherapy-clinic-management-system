@@ -6,7 +6,13 @@ import { asyncHandler } from '../../utils/asyncHander.js'
 
 
 const generateAccessAndRefreshTokens = async (userId) => {
+    console.log("Befor");
+    
     const DBUser = await User.findById(userId)
+
+    console.log("After");
+
+
 
     const accessToken = await DBUser.generateAccessToken()
     const refreshToken = await DBUser.generateRefreshToken()
