@@ -8,6 +8,7 @@ import { doctorRouter } from './routes/doctor.routes.js'
 import { adminRouter } from './routes/admin.routes.js'
 import { receptionistRouter } from './routes/receptionist.routes.js'
 import { packageRouter } from './routes/package.routes.js'
+import mongoose from 'mongoose'
 
 const app = express()
 
@@ -31,7 +32,7 @@ app.use(cookieParser())
 
 app.get('/', (req, res) =>
 {
-    res.send("Hello Hassan Ali")
+    res.send(`Hello Hassan Ali !! DB is connected at host: ${mongoose.connection.host}`)
     
 })
 

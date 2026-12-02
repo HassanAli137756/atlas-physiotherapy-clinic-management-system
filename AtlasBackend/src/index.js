@@ -8,7 +8,7 @@ connectDB()
 {
     app.listen(process.env.LOCALHOST_PORT || 4000, () =>
     {
-        console.log("Server listing at port ", process.env.PORT);
+        console.log("Server listing at port ", process.env.LOCALHOST_PORT);
         
     }
     )
