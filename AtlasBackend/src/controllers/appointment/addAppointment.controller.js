@@ -7,10 +7,6 @@ import {APIError} from '../../utils/apiError.js'
 import {APIResponse} from '../../utils/apiResponse.js'
 import {asyncHandler} from '../../utils/asyncHander.js'
 
-// TODO
-// DOCTOR DUTY STATUS CHECKS
-// TIME AVAILABILITY CHECKS
-
 
 const generateTimes = (appointmentRawDate, appointmentRawTime) =>
 {
@@ -34,6 +30,7 @@ const generateTimes = (appointmentRawDate, appointmentRawTime) =>
 
     return {sessionTimeLine, cancellTimeLine, updationTimeLine}
 }
+
 
 
 
@@ -66,6 +63,7 @@ const addAppointment = asyncHandler( async (req, res) =>
     
 
     const creater = req.user
+    
 
     if(!creater?._id)
     {
@@ -91,6 +89,36 @@ const addAppointment = asyncHandler( async (req, res) =>
     if(paid > 0 && !paymentPayingDate)
     {
         throw new APIError(400, "Please provide a valid date at which payment paid.")
+    }
+
+
+
+    const input = new Date(date).toLocaleDateString("en-CA");
+    const startingDate = new Date(input + "T00:00:00.000Z");
+    const endingDate = new Date(input + "T23:59:59.999Z");
+
+
+    console.log("Starting:", startingDate);
+
+    console.log("Ending:", endingDate);
+
+
+    const existingBooking = await Appointment.find(
+        {
+        "times.date":
+        {
+            $gte: startingDate,
+            $lt: endingDate,
+        },
+        'userProfileId': profileId,
+        "forSession": forSession
+    }
+    )
+
+    if(existingBooking?.length > 0)
+    {
+        throw new APIError(400, "Already has an appointment with same session on this date.")
+
     }
 
     const DBDoctor = await User.findById(doctor).select("_id doctorField")
@@ -119,6 +147,25 @@ const addAppointment = asyncHandler( async (req, res) =>
         {
             throw new APIError(400, "Patient has a pending package whose sessions are completed but package is still pending resolve it first to book appointment.")
         }
+
+        
+        if(Number(paid) > 0)
+        {
+            
+            let totalPaid = Number(paid)
+
+            DBPendingPackage.payments.map(pay => totalPaid += Number(pay.paid))
+
+
+            if (totalPaid > Number(DBPendingPackage.payable)) 
+            {
+                throw new APIError(400, "Package paid becomes greater than payable ammount with addition of this payment, please provide paid ammount according to payable payment.")
+
+            }
+            
+
+        }
+
 
         
     }

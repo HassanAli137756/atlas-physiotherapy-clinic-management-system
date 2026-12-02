@@ -84,7 +84,7 @@ function AppointmentActions(
                         (
                             navigate("/book-package",
                                 {
-                                    state: { ...appointmentDetails }
+                                    state: { packageDetails: appointmentDetails }
                                 }
                             ),
                             setIsOpen(false)

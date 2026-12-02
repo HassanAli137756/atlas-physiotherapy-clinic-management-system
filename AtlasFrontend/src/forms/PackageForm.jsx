@@ -57,6 +57,7 @@ const paymentStatusOptions =
 
 function PackageForm(
     {
+        isGeneralFieldsDisable=false,        
         isForUpdation=false,
         providedDoctor,
         doctorsList = [],
@@ -66,7 +67,7 @@ function PackageForm(
 
 
     
-    console.warn("state", state);
+    console.warn("state in form", state);
 
 
     const { handleSubmit, formState: { errors }, register } = useForm()

@@ -19,6 +19,7 @@ const BookPackage = () => {
   let { data, error, loading, request, setError, setData, setLoading } = useAxios()
   let {state} = useLocation()
 
+    console.warn("state in Parent", state);
 
 
   

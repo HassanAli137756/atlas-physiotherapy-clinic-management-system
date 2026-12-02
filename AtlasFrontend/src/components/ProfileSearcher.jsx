@@ -1,5 +1,5 @@
 import React from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import { TextInput } from "../utils/TextInput";
 
 import { useAxios } from "../useAxios";
@@ -8,6 +8,7 @@ import { Loading } from "../utils/Loading";
 import { ErrorMessage } from "../utils/ErrorMessage";
 import { ProfileCards } from "./GeneralComponents/ProfileCards";
 import { useNavigate } from "react-router-dom";
+import { BookAppointment } from "../components/Appointment";
 
 
 const ProfileSearcher = () => {
@@ -85,9 +86,22 @@ return (
                         Apply filters to find the profile you need.
                     </p>
                 </div>
-            </div>
+                </div>
+
+
+                
+                    <div className="flex justify-end">
+                        <button
+                        onClick={() => navigate("/create-profile")}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:w-auto"
+                        >
+                            <Plus size={17} />
+                            Create Profile
+                        </button>
+                    </div>
 
         </div>
+        
 
         <br />
 
@@ -159,9 +173,29 @@ return (
     {
         !loading && data &&
         <ProfileCards
+        showAppointmentBookingButton={data?.length !== 1}
         header="Founded Profiles"
         message="All matched profiles with your given filters"
         profiles={data}
+        />
+    }
+
+    <br />
+
+    {
+        !loading && data?.length > 1 &&
+        <div className="flex justify-center">
+            <p className="text-sm">
+                Appointment will book if only one profile found in search.
+            </p>
+        </div>
+    }
+
+    {
+        !loading && (data?.length === 1) &&
+        <BookAppointment 
+        stateProps={{...data?.[0], isGeneralFieldsDisable:true, profileId: data?.[0]?._id}}
+
         />
     }
 

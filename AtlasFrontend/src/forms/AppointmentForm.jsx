@@ -109,6 +109,7 @@ const daysOptions = [
 
 function AppointmentForm(
     {
+        isGeneralFieldsDisable=false,
         providedDoctor,
         doctorsList = [],
         state
@@ -320,7 +321,8 @@ function AppointmentForm(
                     </div>
                     <br />
                     <TextInput
-                        defaultValue={state?.fullName || (role == "patient" ? RTKUser?.userData?.fullName : "")}
+                        isDisabled={isGeneralFieldsDisable}
+                        defaultValue={state?.fullName || state?.patientAccount?.fullName || state?.name || (role == "patient" ? RTKUser?.userData?.fullName : "")}
                         errors={errors}
                         name={"patientName"}
                         register={register}
@@ -331,7 +333,8 @@ function AppointmentForm(
                     <br />
 
                     <TextInput
-                        defaultValue={state?.email || (role == "patient" ? RTKUser?.userData?.email : "")}
+                        isDisabled={isGeneralFieldsDisable}
+                        defaultValue={state?.email || state?.patientAccount?.email || (role == "patient" ? RTKUser?.userData?.email : "")}
                         errors={errors}
                         name={"email"}
                         isRequired={false}
@@ -342,7 +345,8 @@ function AppointmentForm(
                     <br />
 
                     <TextInput
-                        defaultValue={state?.cellNo || (role == "patient" ? RTKUser?.userData?.cellNo : "")}
+                        isDisabled={isGeneralFieldsDisable}
+                        defaultValue={state?.cellNo  || (role == "patient" ? RTKUser?.userData?.cellNo : "")}
                         errors={errors}
                         name={"cellNo"}
                         register={register}
@@ -352,6 +356,7 @@ function AppointmentForm(
                     <br />
 
                     <TextInput
+                        isDisabled={isGeneralFieldsDisable}
                         defaultValue={state?.diagnoses}
                         isRequired={false}
                         errors={errors}
@@ -364,7 +369,7 @@ function AppointmentForm(
 
 
                     <SelectInput
-                        defaultValue={state?.forSession || sessionTypes[0]?.value}
+                        defaultValue={state?.forSession || "physiotherapy"}
                         options={sessionTypes}
                         error={errors}
                         label={"Select Session Type"}
@@ -378,7 +383,7 @@ function AppointmentForm(
                     {
                         doctor?.length > 0 &&
                         <SelectInput
-                            defaultValue={givenDoctor || doctor?.[0]?.value}
+                            defaultValue={givenDoctor}
                             onChange={(doc) => (setSelectedDoctor(doc))}
                             options={doctor}
                             error={errors}

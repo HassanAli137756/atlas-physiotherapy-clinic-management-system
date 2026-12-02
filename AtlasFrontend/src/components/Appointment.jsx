@@ -18,7 +18,10 @@ import {CustomButton} from "../utils/CustomButton";
 import { useLocation } from "react-router-dom";
 
 
-const BookAppointment = () => {
+const BookAppointment = (
+{
+  stateProps={}
+}) => {
 
   let { data, error, loading, request, setError, setData, setLoading } = useAxios()
   let {state} = useLocation()
@@ -131,7 +134,8 @@ const BookAppointment = () => {
               !loading && data &&
               (
                 <AppointmentForm
-                state={state}
+                isGeneralFieldsDisable={state?.isGeneralFieldsDisable || stateProps?.isGeneralFieldsDisable}
+                state={state || stateProps}
                 providedDoctor={state?.userProfile?.doctorId}
                 doctorsList={data?.DBDoctors} 
                 />

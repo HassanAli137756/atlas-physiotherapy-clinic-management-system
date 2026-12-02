@@ -6,9 +6,10 @@ import { data, useNavigate } from "react-router-dom"
 
 function ProfileCards(
   {
+    showAppointmentBookingButton = false,
     profiles = [],
-    header="",
-    message=""
+    header = "",
+    message = ""
   }) {
 
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ function ProfileCards(
 
 
       <div className="flex items-center justify-between border-b border-gray-100 p-5">
-        
+
         <div>
           <h2 className="text-lg font-bold text-gray-900">
             {header}
@@ -45,8 +46,8 @@ function ProfileCards(
           </div>
         </div>
 
-        
-        
+
+
       </div>
       <div className="divide-y divide-gray-100">
         {profiles.length > 0 ? profiles.map((profile) => {
@@ -63,14 +64,14 @@ function ProfileCards(
               key={profile?._id}
               className="flex flex-col gap-4 p-5 transition hover:bg-gray-50/60 sm:flex-row sm:items-center sm:justify-between"
             >
-              
+
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                   {
                     profile?.patientAccount?.avatar ?
-                      <img 
-                      className="rounded-full w-15 h-15"
-                      src={profile?.patientAccount?.avatar} alt="Err" />
+                      <img
+                        className="rounded-full w-15 h-15"
+                        src={profile?.patientAccount?.avatar} alt="Err" />
                       :
                       <UserRoundCheck className="h-5 w-5" />
                   }
@@ -86,11 +87,11 @@ function ProfileCards(
                     </h3>
                   </div>
 
-                    <div className="flex justify-start">
-                      <p className="mt-0.5 text-sm text-gray-500">
-                        {profile?.cellNo}
-                      </p>
-                    </div>
+                  <div className="flex justify-start">
+                    <p className="mt-0.5 text-sm text-gray-500">
+                      {profile?.cellNo}
+                    </p>
+                  </div>
 
 
                   <div className="flex justify-start">
@@ -103,22 +104,22 @@ function ProfileCards(
               </div>
 
               <div className="grid grid-cols-1">
-                
+
                 <div className="grid grid-cols-1">
 
-                      <div>
-                        <br />
-                        <div className="flex justify-end">
-                          <div className="flex justify-between gap-5">
-                            <button
-                              onClick={() => navigate("/book-package", {
-                                state: 
-                                {
-                                  ...userProfile
-                                }
-                              })}
-                              type="button"
-                              className="
+                  <div>
+                    <br />
+                    <div className="flex justify-end">
+                      <div className="flex justify-between gap-5">
+                        <button
+                          onClick={() => navigate("/book-package", {
+                            state:
+                            {
+                              packageDetails: userProfile
+                            }
+                          })}
+                          type="button"
+                          className="
                             inline-flex items-center justify-center gap-2
                             px-4 py-2.5
                             rounded-xl
@@ -134,18 +135,20 @@ function ProfileCards(
                             focus:ring-emerald-200
                             transition
                           "
-                            >
-                              Create Package
-                            </button>
-                            <button
-                              onClick={() => navigate("/book-appointment", {
-                                state: 
-                                {
-                                  ...userProfile
-                                }
-                              })}
-                              type="button"
-                              className="
+                        >
+                          Create Package
+                        </button>
+                        {
+                          showAppointmentBookingButton &&
+                          <button
+                            onClick={() => navigate("/book-appointment", {
+                              state:
+                              {
+                                ...userProfile
+                              }
+                            })}
+                            type="button"
+                            className="
                             inline-flex items-center justify-center gap-2
                             px-4 py-2.5
                             rounded-xl
@@ -161,12 +164,12 @@ function ProfileCards(
                             focus:ring-emerald-200
                             transition
                           "
-                            >
-                              Book Slot
-                            </button>
-                          </div>
-                        </div>
+                          >
+                            Book Slot
+                          </button>}
                       </div>
+                    </div>
+                  </div>
 
                 </div>
               </div>
@@ -183,4 +186,4 @@ function ProfileCards(
   )
 }
 
-export {ProfileCards}
+export { ProfileCards }
