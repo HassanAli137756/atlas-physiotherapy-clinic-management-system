@@ -1,4 +1,4 @@
-import { Clock3, Plus, UserRoundCheck, MoreVertical, CreditCard, Pencil } from "lucide-react"
+import { Clock3, Plus, UserRoundCheck, MoreVertical, CreditCard, Pencil, PyramidIcon } from "lucide-react"
 import React, { useState, useEffect, useRef } from "react"
 import { useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
@@ -9,6 +9,8 @@ import { CustomButton } from "../../utils/CustomButton";
 
 export function AppointmentCards(
   {
+    givenDoctor={},
+    isPackageSessions=false,
     header = "",
     message = "",
     appointments = [],
@@ -84,7 +86,7 @@ export function AppointmentCards(
             isPackageSession: appointment.isPackageSession,
             appointmentId: appointment._id,
             profileId: appointment?.userProfileId,
-            doctorId: appointment?.doctor?._id,
+            doctorId: isPackageSessions ? givenDoctor?._id :  appointment?.doctor?._id,
             fullName: appointment.generalPatientInfo?.patientName,
             email: appointment.generalPatientInfo?.email,
             cellNo: appointment.generalPatientInfo?.cellNo,
@@ -94,11 +96,12 @@ export function AppointmentCards(
             paid: appointment?.paymentId?.paid,
             payable: appointment?.paymentId?.payable,
             forSession: appointment.forSession,
-            day: new Date(appointment.times.date).toLocaleDateString("en-US", { "weekday": "long" }).toLowerCase(),
-            time: appointment.times.time,
+            day: new Date(appointment?.times?.date).toLocaleDateString("en-US", { "weekday": "long" }).toLowerCase(),
+            time: appointment?.times?.time,
             doctor: appointment.doctor,
             role: userData?.role,
-            date: appointment?.times?.date
+            date: appointment?.times?.date,
+            sessionNumber: appointment?.sessionNumber
           }
           return (
             <div
@@ -134,7 +137,7 @@ export function AppointmentCards(
                       isReceptionist &&
                       <div className="flex justify-start">
                         <p className="mt-0.5 text-sm text-gray-500">
-                          Dr. {appointment?.doctor?.fullName}
+                          Dr. {isPackageSessions ? givenDoctor?.fullName : appointment?.doctor?.fullName}
                         </p>
                       </div>
                     }
@@ -147,7 +150,7 @@ export function AppointmentCards(
 
                     {
                       appointment.isPackageSession
-                        ?
+                        &&
                         (
                           <div className="flex justify-between gap-5">
                             <p className="mt-1 text-xs text-gray-400">
@@ -155,26 +158,29 @@ export function AppointmentCards(
                             </p>
                             <p className="mt-1 text-xs text-gray-400">
                               Total Sessions: {appointment?.totalSessions}
-                            </p>
-                          </div>
-                        )
-                        :
-                        (
-                          <div className="flex justify-start">
-                           <div>
-                             <p className="mt-1 text-xs text-gray-400">
-                              Payment : {appointment?.paymentId?.paid}
-                            </p>
-                            {
-                              appointment?.paymentId?.paymentWay == "online" &&
-                              <p className="mt-1 text-xs text-gray-400">
-                              ONLINE PAYMENT
-                            </p>
-                            }
-                           </div>
-                          </div>
-                        )
+                          </p>
+                        </div>
+                      )
+
+
                     }
+
+                    {
+                      Number(appointment?.paymentId?.paid) > 0
+                      &&
+
+                      <div className="flex justify-start">
+                      <div>
+                        <p className="mt-1 text-xs text-gray-400">
+                        Payment : {appointment?.paymentId?.paid}{appointment?.paymentId?.paymentWay == "online" ? "(Online-Pay)" : ""}
+                        </p>
+                        
+                      </div>
+                    </div>
+                    }
+                    
+
+                    
                   </div>
                 </div>
 
@@ -204,7 +210,7 @@ export function AppointmentCards(
                       <div className="flex items-center justify-between gap-4 sm:justify-end">
                         <div className="flex items-center gap-1.5 text-sm font-medium text-gray-600">
                           <Clock3 className="h-4 w-4 text-emerald-600" />
-                          {isDateShow ? new Date(appointment.times?.date?.replace("Z", "")).toLocaleDateString("en-US", { dateStyle: "medium" }) : appointment.times?.time}
+                          {isDateShow ? new Date(appointment.times?.date).toLocaleDateString("en-US", { dateStyle: "medium" }) : appointment.times?.time}
                         </div>
 
                         <span
@@ -261,58 +267,6 @@ export function AppointmentCards(
 
                         )
                       }
-                      {/* 
-                    {
-                      isBookingButtonShow &&
-                      (
-                        <div>
-                          <br />
-                          <div className="flex justify-end">
-                            <div className="flex justify-between gap-5">
-                              <button
-                                onClick={() => navigate("/book-appointment", {
-                                  state: {
-
-                                    profileId: appointment?._id,
-                                    doctorId: appointment?.doctor?._id,
-                                    fullName: appointment?.generalPatientInfo?.patientName,
-                                    email: appointment?.generalPatientInfo?.email,
-                                    cellNo: appointment?.generalPatientInfo?.cellNo,
-                                    forSession: appointment?.forSession,
-                                    time: appointment?.time,
-
-                                  }
-                                })}
-                                type="button"
-                                className="
-                            inline-flex items-center justify-center gap-2
-                            px-4 py-2.5
-                            rounded-xl
-                            bg-emerald-700
-                            text-white
-                            text-sm font-semibold
-                            shadow-sm
-                            hover:bg-emerald-800
-                            active:bg-emerald-900
-                            active:scale-[0.98]
-                            focus:outline-none
-                            focus:ring-2
-                            focus:ring-emerald-200
-                            transition
-                          "
-                              >
-                                <Plus size={18} />
-                                Booking
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-
-                      )
-                    }
-
- */}
-
 
                     </div>
 

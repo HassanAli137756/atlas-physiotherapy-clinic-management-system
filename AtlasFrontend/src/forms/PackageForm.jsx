@@ -38,7 +38,7 @@ const statusOptions =
         },
         {
             label: "Completed",
-            value: "done"
+            value: "completed"
         }
     ]
     
@@ -65,8 +65,9 @@ function PackageForm(
 ) {
 
 
-    console.warn("state", state);
     
+    console.warn("state", state);
+
 
     const { handleSubmit, formState: { errors }, register } = useForm()
     const [selectedDoctor, setSelectedDoctor] = useState()
@@ -88,7 +89,7 @@ function PackageForm(
     const handlePackageSubmission = async (formData) => {
         
         const profileId = state?.profileId
-        const packageId = state?.packageId
+        const packageId = state?._id
 
 
 
@@ -195,43 +196,48 @@ function PackageForm(
                         </div>
                     </div>
 
-                    <TextInput
-                    isDisabled={true}
-                    defaultValue={state?.fullName || "No email provided by patient."}
-                    isRequired={false}
-                    lable='Patient Name'
-                    />
+                    {
+                        !isForUpdation &&
+                        <div>
+                            <TextInput
+                                isDisabled={true}
+                                defaultValue={state?.fullName || "No email provided by patient."}
+                                isRequired={false}
+                                lable='Patient Name'
+                            />
 
-                    <br />
+                            <br />
 
-                    <TextInput
-                    isDisabled={true}
-                    defaultValue={state?.email || "No email provided by patient."}
-                    isRequired={false}
-                    lable='Email'
-                    />
-                    <br />
+                            <TextInput
+                                isDisabled={true}
+                                defaultValue={state?.email || "No email provided by patient."}
+                                isRequired={false}
+                                lable='Email'
+                            />
+                            <br />
 
-                    <TextInput
-                    isDisabled={true}
-                    defaultValue={state?.cellNo || "No cellNo provided by patient."}
-                    isRequired={false}
-                    lable='Phone Number'
-                    />
-
-
-                    <br />
+                            <TextInput
+                                isDisabled={true}
+                                defaultValue={state?.cellNo || "No cellNo provided by patient."}
+                                isRequired={false}
+                                lable='Phone Number'
+                            />
 
 
-                    <TextInput
-                    isDisabled={true}
-                    defaultValue={state?.diagnoses || "No data provided by patient"}
-                    isRequired={false}
-                    lable='Diagnoses'
-                    />
+                            <br />
 
-                    <br />
 
+                            <TextInput
+                                isDisabled={true}
+                                defaultValue={state?.diagnoses || "No data provided by patient"}
+                                isRequired={false}
+                                lable='Diagnoses'
+                            />
+
+                            <br />
+
+                        </div>
+                    }
 
                     <SelectInput
                         defaultValue={state?.forSession || "physiotherapy"}
@@ -248,7 +254,7 @@ function PackageForm(
 
 
                     <SelectInput
-                        defaultValue='pending'
+                        defaultValue={isForUpdation ? state?.packageStatus : "pending"}
                         options={statusOptions}
                         error={errors}
                         label={"Package Status"}
@@ -276,7 +282,7 @@ function PackageForm(
 
                     <TextInput
                         type='Number'
-                        defaultValue={6}
+                        defaultValue={isForUpdation ? state?.totalSessions : 6}
                         errors={errors}
                         name={"totalSessions"}
                         register={register}
@@ -287,7 +293,7 @@ function PackageForm(
 
                     <TextInput
                         type='Number'
-                        defaultValue={0}
+                        defaultValue={isForUpdation ? state?.doneSessions : 0}
                         errors={errors}
                         name={"doneSessions"}
                         register={register}
@@ -318,7 +324,7 @@ function PackageForm(
                             <div>
                                 <TextInput
                                     type='Number'
-                                    defaultValue={5500}
+                                    defaultValue={isForUpdation ? state?.payable : 5500}
                                     errors={errors}
                                     name={"payable"}
                                     register={register}
@@ -328,7 +334,7 @@ function PackageForm(
                                 <br />
 
                                 <SelectInput
-                                defaultValue='pending'
+                                defaultValue={isForUpdation ? state?.paymentStatus : "pending"}
                                 options={paymentStatusOptions}
                                 error={errors}
                                 label={"Payment Status"}
@@ -367,7 +373,7 @@ function PackageForm(
                             register={register}
                             errors={errors}
                             label={"Starting Date"}
-                            defaultValue={date}
+                            defaultValue={isForUpdation ? new Date(state?.startingDate).toLocaleDateString("en-CA") : date}
                             />
 
                             <br />
@@ -377,7 +383,7 @@ function PackageForm(
                             register={register}
                             errors={errors}
                             label={"Select Date"}
-                            defaultValue={new Date(new Date(date).setDate(new Date().getDate() + 7)).toLocaleDateString("en-CA")}
+                            defaultValue={isForUpdation ? new Date(state?.endingDate).toLocaleDateString("en-CA") : new Date(new Date(date).setDate(new Date().getDate() + 7)).toLocaleDateString("en-CA")}
                             
                             />
                         <br />

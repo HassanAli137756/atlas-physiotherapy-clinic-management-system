@@ -142,6 +142,8 @@ function UpdateAppointmentTimeForm(
 
 
                 <SelectInput
+                    isRequired={!appointmentDetails?.isPackageSession}
+                    isDisabled={appointmentDetails?.isPackageSession}
                     defaultValue={appointmentDetails?.doctor}
                     options={doctorList}
                     error={errors}
@@ -150,6 +152,14 @@ function UpdateAppointmentTimeForm(
                     register={register}
                     placeholder='Select a doctor for treatement'
                 />
+                {
+                    appointmentDetails?.isPackageSession &&
+                    <div className='flex justify-start'>
+                        <p className='text-sm text-gray-600 '>
+                            This is session is included in package, so can't change assigned doctor.
+                        </p>
+                    </div>
+                }
 
 
                 <br />

@@ -1,4 +1,4 @@
-import { MoreVertical, CreditCard, Pencil, Clock3, CalendarPlus, CalendarRange } from "lucide-react"
+import { MoreVertical, CreditCard, Pencil, Clock3, CalendarPlus, CalendarRange, CalendarX2, Trash2 } from "lucide-react"
 import React, { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 
@@ -137,6 +137,20 @@ function AppointmentActions(
                     >
                         <Clock3 size={17} />
                         Edit Times
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                        (
+                            
+                            setIsOpen(false)
+                        )
+                        }
+                        className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                    >
+                        <Trash2 size={17} />
+                        Delete Appointment
                     </button>
 
 

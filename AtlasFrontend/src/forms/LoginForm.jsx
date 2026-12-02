@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react'
 import {TextInput} from '../utils/TextInput'
 import {PasswordInput} from '../utils/PasswordInput'
-import { ImageInput } from '../utils/ImageInput'
 import {CustomButton} from '../utils/CustomButton'
 import { useForm } from 'react-hook-form'
 import { useAxios } from '../useAxios'
@@ -9,12 +8,16 @@ import {Loading} from '../utils/Loading'
 import { ErrorMessage } from '../utils/ErrorMessage'
 import { useDispatch } from 'react-redux'
 import { setUserInfo } from '../Redux/userSlice'
+import {useLocation} from 'react-router-dom'
+
 
 function LoginForm() {
 
   const { handleSubmit, formState: { errors }, register } = useForm()
   const dispatch = useDispatch()
   let { data, error, loading, request, setError } = useAxios()
+  const {state} = useLocation()
+
 
   const removeError = () => {
     setTimeout(() => {
@@ -76,6 +79,7 @@ function LoginForm() {
 
 
       <TextInput
+        defaultValue={state?.email}
         errors={errors}
         name={"userRefrence"}
         register={register}

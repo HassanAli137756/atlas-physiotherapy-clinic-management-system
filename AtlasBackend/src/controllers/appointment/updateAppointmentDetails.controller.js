@@ -16,6 +16,7 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     const paid = req?.body?.paid
     const payable = req?.body?.payable
     const appointmentId = req?.body?.appointmentId
+    const sessionNumber = req?.body?.sessionNumber
 
 
     const requester = req.user

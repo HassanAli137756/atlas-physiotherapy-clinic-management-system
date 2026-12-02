@@ -19,6 +19,8 @@ const BookPackage = () => {
   let { data, error, loading, request, setError, setData, setLoading } = useAxios()
   let {state} = useLocation()
 
+
+
   
 
   const fetchDoctors = async () => {
@@ -120,8 +122,8 @@ const BookPackage = () => {
               (
                 <PackageForm
                 isForUpdation={state?.isForUpdation || false}
-                state={state}
-                providedDoctor={state?.userProfile?.doctorId}
+                state={state?.packageDetails}
+                providedDoctor={state?.userProfile?.doctorId || state?.packageDetails?.doctor?._id}
                 doctorsList={data?.DBDoctors} 
                 />
               )

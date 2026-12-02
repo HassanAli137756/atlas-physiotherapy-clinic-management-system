@@ -5,7 +5,7 @@ function PasswordInput(
 {
     lable = "",
     placeholder = "",
-
+    defaultValue="",
     register,
     errors,
     name,
@@ -24,6 +24,7 @@ function PasswordInput(
 
             <div className="relative">
                 <input
+                    defaultValue={defaultValue}
                     type={showPassword ? "text" : "password"}
                     placeholder={placeholder}
                     name={name}

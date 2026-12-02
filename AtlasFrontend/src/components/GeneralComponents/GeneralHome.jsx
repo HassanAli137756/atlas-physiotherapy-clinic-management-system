@@ -160,7 +160,7 @@ return ( <div className="min-h-full bg-gray-50/70 p-4 sm:p-6 lg:p-8"> <div class
             doctors.length > 0 ? 
             doctors.map(doc =>
             {
-              const onDuty = doc.doctorField.onDuty
+              const onDuty = doc?.doctorField?.onDuty
               return(
                 <div  
                 key={doc._id}

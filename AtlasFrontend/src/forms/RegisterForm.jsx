@@ -10,12 +10,14 @@ import { useDispatch } from 'react-redux'
 import { useAxios } from '../useAxios'
 import { ScreenBlankError } from '../utils/ScreenBlankError'
 import { ErrorMessage } from '../utils/ErrorMessage'
+import { useNavigate } from 'react-router-dom'
 
 function RegisterForm() {
 
   const { handleSubmit, formState: { errors }, register } = useForm()
   const dispatch = useDispatch()
   let { data, error, loading, request, setData, setError } = useAxios()
+  const navigate = useNavigate()
 
   const removeError = () => {
     setTimeout(() => {
@@ -83,6 +85,8 @@ function RegisterForm() {
           isAuthorized: true,
           userData: { ...data?.user, userProfileId: data?.userProfileId },
         }))
+
+        navigate("/login", {state: {email: data?.user?.email}})
     }
   }, [data, error, loading])
 

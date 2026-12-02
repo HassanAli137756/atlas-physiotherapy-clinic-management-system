@@ -115,7 +115,7 @@ const updatePackageDetails = asyncHandler(async (req, res) => {
     DBPackage.paymentStatus = paymentStatus || DBPackage.paymentStatus
     DBPackage.packageStatus = packageStatus || DBPackage.packageStatus
     DBPackage.endingDate = endingDate || DBPackage.endingDate
-    DBPackage.doneSessions = doneSessions || doneSessions === 0 ? 0 : DBPackage.doneSessions
+    DBPackage.doneSessions = doneSessions || DBPackage.doneSessions
     DBPackage.startingDate = startingDate || DBPackage.startingDate
     DBPackage.forSession = forSession || DBPackage.forSession
     DBPackage.totalSessions = totalSessions || DBPackage.totalSessions

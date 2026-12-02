@@ -77,6 +77,9 @@ function UpdateAppointmentDetailsForm(
         }, 500);
     }
 
+    console.log("appointmentDetails", appointmentDetails);
+    
+
     const updateAppointment = async (formData) => {
 
         console.log("appointmentDetails: ", appointmentDetails);
@@ -230,22 +233,41 @@ function UpdateAppointmentDetailsForm(
                             />
                             <br />
 
-                            <SelectInput
-                                defaultValue={appointmentDetails?.treatmentStatus || 'pending'}
-                                options={statusOptions}
-                                error={errors}
-                                label={"Appointment Status"}
-                                name={"treatmentStatus"}
-                                register={register}
-                                placeholder='Select an appointment status'
-                            />
-                            <br />
                         </div>
                     )
                 }
 
 
                 <SelectInput
+                    defaultValue={appointmentDetails?.treatmentStatus || 'pending'}
+                    options={statusOptions}
+                    error={errors}
+                    label={"Appointment Status"}
+                    name={"treatmentStatus"}
+                    register={register}
+                    placeholder='Select an appointment status'
+                />
+                <br />
+                {
+                    appointmentDetails?.isPackageSession &&
+                    <div>
+
+                        <TextInput
+                            type='Number'
+                            defaultValue={appointmentDetails?.sessionNumber}
+                            isRequired={true}
+                            errors={errors}
+                            name={"sessionNumber"}
+                            register={register}
+                            lable='Session Number'
+                            placeholder="Enter session number"
+                        />
+                        <br />
+                    </div>
+
+                }
+                <SelectInput
+                    isDisabled={appointmentDetails?.isPackageSession}
                     defaultValue={appointmentDetails?.forSession || sessionTypes[0]?.value}
                     options={sessionTypes}
                     error={errors}
@@ -254,6 +276,14 @@ function UpdateAppointmentDetailsForm(
                     register={register}
                     placeholder='Select a session type for treatement'
                 />
+                {
+                    appointmentDetails?.isPackageSession &&
+                    <div className='flex justify-start'>
+                        <p className='text-sm text-gray-600 '>
+                            This is session is included in package, so can't change assigned doctor.
+                        </p>
+                    </div>
+                }
 
 
                 <br />

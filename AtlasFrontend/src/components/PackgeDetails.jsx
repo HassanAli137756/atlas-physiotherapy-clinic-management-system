@@ -17,6 +17,7 @@ import { CustomButton } from "../utils/CustomButton";
 import { ErrorMessage } from "../utils/ErrorMessage";
 import { Loading } from "../utils/Loading";
 import { useAxios } from "../useAxios";
+import { AppointmentCards } from "./GeneralComponents/AppointmetCards";
 
 const PackageDetails = () => {
   // Dummy Package Data
@@ -155,6 +156,7 @@ return (
       <div>
         {/* Package Overview */}
     <PackageOverview
+      packageDetails={data}
       totalPaid={totalPaid}
       totalPayable={data?.payable}
       paymentStatus={data?.paymentStatus}
@@ -163,6 +165,7 @@ return (
       packageName={data?.forSession}
     />
 
+    <br />
     
     <PackagePaymentHistory
     payments={data?.payments}
@@ -172,7 +175,16 @@ return (
 
     {/* Session History */}
 
-    {/* SESSION HISTORY COMPONENT */}
+    <AppointmentCards
+    isPackageSessions={true}
+    givenDoctor={data?.doctor}
+    appointments={data?.appointments}
+    header="All Package Sessions"
+    isDateShow={true}
+    isBookingButtonShow={true}
+    isReceptionist={true}
+    message="All appointments for this package."
+    />
 
   </div>
 );
