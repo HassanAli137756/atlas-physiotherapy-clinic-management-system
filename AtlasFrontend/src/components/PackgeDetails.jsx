@@ -166,10 +166,21 @@ return (
     />
 
     <br />
-    
-    <PackagePaymentHistory
-    payments={data?.payments}
-    />
+
+          <div className="relative">
+            <PackagePaymentHistory
+            packageId={data?._id}
+            reFetcher={request}
+            packageDetails={
+            {
+              userProfileId: data?.userProfile?._id,
+              doctor: data?.doctor?._id,
+              forSession: data?.forSession,
+              packageId: data?._id,
+            }}
+              payments={data?.payments}
+            />
+          </div>
       </div>
     }
 

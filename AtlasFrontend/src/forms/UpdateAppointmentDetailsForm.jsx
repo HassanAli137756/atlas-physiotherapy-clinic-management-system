@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { SelectInput } from '../utils/CustomSelectInput'
 import { ScreenBlankError } from '../utils/ScreenBlankError'
 import { useNavigate } from 'react-router-dom'
+import { CalendarDays, CreditCard } from 'lucide-react'
+import { DateInput } from '../utils/DateInput'
 
 const sessionTypes =
     [
@@ -57,6 +59,19 @@ const statusOptions =
     ]
 
 
+const paymentWayOptions =
+    [
+        {
+            label: "Cash",
+            value: "cash"
+        },
+        {
+            label: "Online Payment",
+            value: "online"
+        }
+    ]
+
+
 function UpdateAppointmentDetailsForm(
     {
         appointmentDetails = {},
@@ -69,11 +84,12 @@ function UpdateAppointmentDetailsForm(
     const [msg, setMsg] = useState("");
     const navigate = useNavigate();
     let { data, error, loading, request, setError, setData, setLoading } = useAxios();
+    const [showPaymentDateSection, setShowPaymentDateSection] = useState(false)
 
     const removeMsg = (isNavigate) => {
         setTimeout(() => {
             setMsg("");
-            isNavigate ? navigate("/searcher") : null;
+            isNavigate ? navigate("/appointment-searcher") : null;
         }, 500);
     }
 
@@ -151,7 +167,284 @@ function UpdateAppointmentDetailsForm(
                     (<Loading />)
                 }
 
+                <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+
+                    <div className="flex items-center gap-3 mb-6">
+                        <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                            <CalendarDays size={21} />
+                        </div>
+
+                        <div>
+                            <h2 className="text-base sm:text-lg font-semibold text-gray-800">
+                                Appointment Details
+                            </h2>
+                            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                Patient and treatment information
+                            </p>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <TextInput
+                    defaultValue={appointmentDetails?.fullName}
+                    errors={errors}
+                    name={"patientName"}
+                    register={register}
+                    lable='Patient Name'
+                    placeholder="Enter patient's name"
+                />
+
+                <br />
+
                 <TextInput
+                    defaultValue={appointmentDetails?.email}
+                    errors={errors}
+                    name={"email"}
+                    isRequired={false}
+                    register={register}
+                    lable='Email'
+                    placeholder="Enter patient's email"
+                />
+                <br />
+
+                <TextInput
+                    defaultValue={appointmentDetails?.cellNo}
+                    errors={errors}
+                    name={"cellNo"}
+                    register={register}
+                    lable='Phone Number'
+                    placeholder="Enter patient's phone number"
+                    />
+                    <br />
+
+
+                    
+
+                    <SelectInput
+                        defaultValue={appointmentDetails?.treatmentStatus}
+                        options={statusOptions}
+                        error={errors}
+                        label={"Appointment Status"}
+                        name={"treatmentStatus"}
+                        register={register}
+                        placeholder='Select an appointment status'
+                    />
+                    <br />
+
+                    {
+                        appointmentDetails?.isPackageSession &&
+                        <div>
+                            <TextInput
+                                type='Number'
+                                defaultValue={appointmentDetails?.sessionNumber}
+                                isRequired={false}
+                                errors={errors}
+                                name={"sessionNumber"}
+                                register={register}
+                                lable='Session Number'
+                                placeholder="Enter payable amount"
+                            />
+                            <br />
+                        </div>
+                    }
+
+
+
+
+
+                    <SelectInput
+                        isDisabled={appointmentDetails?.isPackageSession}
+                        defaultValue={appointmentDetails?.forSession}
+                        options={sessionTypes}
+                        error={errors}
+                        label={"Select Session Type"}
+                        name={"forSession"}
+                        register={register}
+                        placeholder='Select a session type for treatement'
+                    />
+                    {
+                        appointmentDetails?.isPackageSession &&
+                        <div className='flex justify-start'>
+                            <p className='text-sm text-gray-600 '>
+                                This session is included in package, so can't change assigned session type.
+                            </p>
+                        </div>
+                    }
+
+
+
+                </section>
+
+                <br />
+
+                {
+                    (RTKUser?.userData?.role !== "patient" && !appointmentDetails?.isPackageSession) &&
+                    (
+                        <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                                    <CreditCard size={21} />
+                                </div>
+
+                                <div>
+                                    <h2 className="text-base sm:text-lg font-semibold text-gray-800">
+                                        Payment Details
+                                    </h2>
+                                    <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                        Appointment charges and payment information
+                                    </p>
+                                </div>
+                            </div>
+                            <div>
+
+
+                                <TextInput
+                                type='Number'
+                                defaultValue={appointmentDetails?.payable}
+                                isRequired={false}
+                                errors={errors}
+                                name={"payable"}
+                                register={register}
+                                lable='Payable Amount'
+                                placeholder="Enter payable amount"
+                            />
+                            <br />
+
+                            <TextInput
+                                onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
+                                defaultValue={appointmentDetails?.paid}
+                                type='Number'
+                                isRequired={false}
+                                errors={errors}
+                                name={"paid"}
+                                register={register}
+                                lable='Paid Amount'
+                                placeholder="Enter paid amount"
+                            />
+                            <br />
+
+
+                                
+                                <SelectInput
+                                    defaultValue={appointmentDetails?.paymentWay}
+                                    options={paymentWayOptions}
+                                    error={errors}
+                                        label={"Payment Methode"}
+                                        name={"paymentWay"}
+                                        register={register}
+                                        placeholder='Select if payment is paid online or cash'
+                                    />
+                                    <br />
+
+                                    <DateInput
+                                        defaultValue={new Date(appointmentDetails?.demandingDate).toLocaleDateString("en-CA")}
+                                        errors={errors}
+                                        register={register}
+                                        name={"demandingDate"}
+                                        isRequired={true}
+                                        label={"Demanding Date"}
+                                    />
+                                <br />
+
+                                {
+                                    showPaymentDateSection &&
+                                    (
+                                        <div>
+
+
+                                            <DateInput
+                                                errors={errors}
+                                                register={register}
+                                                name={"paymentDate"}
+                                                isRequired={true}
+                                                label={"Paying Date"}
+                                                defaultValue={new Date(appointmentDetails?.paymentDate).toLocaleDateString("en-CA")}
+                                            />
+                                            <br />
+                                        </div>
+                                    )
+                                }
+
+                                
+
+                                    <SelectInput
+                                        defaultValue={appointmentDetails?.paymentStatus}
+                                        options={paymentStatusOptions}
+                                        error={errors}
+                                        label={"Payment Status"}
+                                        name={"paymentStatus"}
+                                        register={register}
+                                        placeholder='Select if patient payment pending or paid'
+                                    />
+                                    <br />
+
+                            </div>
+                        </section>
+                    )
+                }
+
+                {
+                    appointmentDetails?.isPackageSession &&
+                    <div className='flex justify-start'>
+                        <p className='text-sm text-gray-600 '>
+                            This is session is included in package, so can't change assigned doctor.
+                        </p>
+                    </div>
+                }
+
+
+                <br />
+
+
+
+                <div className='flex mt-5 justify-end'>
+                    <div className='w-1/2'>
+                        <CustomButton
+                            name={"Save Changes"}
+                            type='submit'
+
+                        />
+                    </div>
+                </div>
+
+                <br />
+                {
+                    error?.length > 0 &&
+                    <ErrorMessage message={error} />
+                }
+
+            </form>
+
+{/*             
+            <div>
+                <form
+                className='relative'
+                onSubmit={handleSubmit(bookTime)}>
+                {
+                    loading &&
+                    (<Loading />)
+                }
+
+                <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+
+                    <div className="flex items-center gap-3 mb-6">
+                        <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                            <CalendarDays size={21} />
+                        </div>
+
+                        <div>
+                            <h2 className="text-base sm:text-lg font-semibold text-gray-800">
+                                Appointment Details
+                            </h2>
+                            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                Patient and treatment information
+                            </p>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <TextInput
                     defaultValue={appointmentDetails?.fullName}
                     errors={errors}
                     name={"patientName"}
@@ -194,13 +487,37 @@ function UpdateAppointmentDetailsForm(
                 />
                 <br />
 
+
+
+                </section>
+
+                <br />
+
                 {
                     (RTKUser?.userData?.role !== "patient" && !appointmentDetails?.isPackageSession) &&
                     (
-                        <div>
-                            <TextInput
+                        <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                                    <CreditCard size={21} />
+                                </div>
+
+                                <div>
+                                    <h2 className="text-base sm:text-lg font-semibold text-gray-800">
+                                        Payment Details
+                                    </h2>
+                                    <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                        Appointment charges and payment information
+                                    </p>
+                                </div>
+                            </div>
+                            <div>
+
+
+                                <TextInput
                                 type='Number'
-                                defaultValue={appointmentDetails?.payable || 1000}
+                                defaultValue={appointmentDetails?.paymentId?.payable}
                                 isRequired={false}
                                 errors={errors}
                                 name={"payable"}
@@ -211,7 +528,7 @@ function UpdateAppointmentDetailsForm(
                             <br />
 
                             <TextInput
-                                defaultValue={appointmentDetails?.paid}
+                                defaultValue={appointmentDetails?.paymentId?.paid}
                                 type='Number'
                                 isRequired={false}
                                 errors={errors}
@@ -222,93 +539,68 @@ function UpdateAppointmentDetailsForm(
                             />
                             <br />
 
-                            <SelectInput
-                                defaultValue={appointmentDetails?.paymentStatus}
-                                options={paymentStatusOptions}
-                                error={errors}
-                                label={"Payment Status"}
-                                name={"paymentStatus"}
-                                register={register}
-                                placeholder='Select if patient payment pending or paid'
-                            />
-                            <br />
 
-                        </div>
+                                
+                                <SelectInput
+                                    defaultValue={appointmentDetails?.paymentId?.paymentWay}
+                                    options={paymentWayOptions}
+                                    error={errors}
+                                        label={"Payment Methode"}
+                                        name={"paymentWay"}
+                                        register={register}
+                                        placeholder='Select if payment is paid online or cash'
+                                    />
+                                    <br />
+
+                                    <DateInput
+                                        defaultValue={new Date(appointmentDetails?.paymentId?.demandingDate).toLocaleDateString("en-CA")}
+                                        errors={errors}
+                                        register={register}
+                                        name={"paymentDemandingDate"}
+                                        isRequired={true}
+                                        label={"Demanding Date"}
+                                    />
+                                    <br />
+
+                                    <DateInput
+                                        errors={errors}
+                                        register={register}
+                                        name={"paymentPayingDate"}
+                                        isRequired={true}
+                                        label={"Paying Date"}
+                                        defaultValue={new Date(appointmentDetails?.paymentId?.paymentDate).toLocaleDateString("en-CA")}
+                                    />
+                                    <br />
+
+                                    <SelectInput
+                                        defaultValue={appointmentDetails?.paymentId?.paymentStatus}
+                                        options={paymentStatusOptions}
+                                        error={errors}
+                                        label={"Payment Status"}
+                                        name={"paymentStatus"}
+                                        register={register}
+                                        placeholder='Select if patient payment pending or paid'
+                                    />
+                                    <br />
+
+                            </div>
+                        </section>
                     )
                 }
 
-
-                <SelectInput
-                    defaultValue={appointmentDetails?.treatmentStatus || 'pending'}
-                    options={statusOptions}
-                    error={errors}
-                    label={"Appointment Status"}
-                    name={"treatmentStatus"}
-                    register={register}
-                    placeholder='Select an appointment status'
-                />
-                <br />
-                {
-                    appointmentDetails?.isPackageSession &&
-                    <div>
-
-                        <TextInput
-                            type='Number'
-                            defaultValue={appointmentDetails?.sessionNumber}
-                            isRequired={true}
-                            errors={errors}
-                            name={"sessionNumber"}
-                            register={register}
-                            lable='Session Number'
-                            placeholder="Enter session number"
-                        />
-                        <br />
-                    </div>
-
-                }
-                <SelectInput
-                    isDisabled={appointmentDetails?.isPackageSession}
-                    defaultValue={appointmentDetails?.forSession || sessionTypes[0]?.value}
-                    options={sessionTypes}
-                    error={errors}
-                    label={"Select Session Type"}
-                    name={"forSession"}
-                    register={register}
-                    placeholder='Select a session type for treatement'
-                />
-                {
-                    appointmentDetails?.isPackageSession &&
-                    <div className='flex justify-start'>
-                        <p className='text-sm text-gray-600 '>
-                            This is session is included in package, so can't change assigned doctor.
-                        </p>
-                    </div>
-                }
-
-
                 <br />
 
 
 
-                <div className='flex mt-5 justify-end'>
-                    <div className='w-1/2'>
-                        <CustomButton
-                            name={"Save Changes"}
-                            type='submit'
-
-                        />
-                    </div>
-                </div>
-
                 <br />
-                {
-                    error?.length > 0 &&
-                    <ErrorMessage message={error} />
-                }
 
             </form>
+            </div> */}
+
+
         </div>
     )
 }
 
 export { UpdateAppointmentDetailsForm }
+

@@ -27,26 +27,50 @@ const addPackagePayment = asyncHandler(async (req, res) => {
         throw new APIError(400, "Please provide payable and paid ammount")
     }
 
+    if (Number(paid) > Number(payable)) {
+        throw new APIError(400, "Paid ammount can't be greater than payable ammount")
+    }
+
     if (
-        [packageId, doctor, payable, paymentStatus, forSession, userProfileId]
+        [   
+            userProfileId,
+            doctor,
+            forSession,
+            packageId,
+            paymentDate,
+            demandingDate,
+            paymentStatus
+        ]
             .some(field => !field || field?.trim() == "")
     ) {
         throw new APIError(400, "Please provide all required fields")
     }
 
 
-    const DBPackage = await Package.
-        findOne(
-            {
-                userProfile: userProfileId,
-                doctor,
-                forSession: forSession
-            })
+    const DBPackage = await Package
+        .findById(packageId)
         .populate("payments", "paid")
 
     if (!DBPackage?._id) {
         throw new APIError(404, "There is no package exist in data base.")
     }
+
+
+     if (Number(paid) > 0) {
+
+            let totalPaid = Number(paid)
+
+            DBPackage.payments.map(pay => totalPaid += Number(pay.paid))
+
+            console.log("totalPaid", totalPaid);
+
+
+            if (totalPaid > Number(DBPackage.payable)) {
+                throw new APIError(400, "Package's paid becomes greater than package's payable ammount with addition of this payment, please provide paid ammount according to payable payment.")
+
+            }
+
+        }
 
     const newPayment = await Payment.create(
         {
@@ -74,14 +98,14 @@ const addPackagePayment = asyncHandler(async (req, res) => {
 
     let totalPaid = Number(paid)
 
-    DBPackage.payments.map(pay => totalPaid += Number(pay.paid))
+    DBPackage.payments.map(pay => !pay?._id?.equals(newPayment._id)  ? totalPaid += Number(pay.paid) : null)
 
 
     if (totalPaid >= Number(DBPackage.payable)) {
         DBPackage.paymentStatus = "paid"
     }
     else {
-        DBPendingPackage.paymentStatus = "partial"
+        DBPackage.paymentStatus = "partial"
     }
 
 

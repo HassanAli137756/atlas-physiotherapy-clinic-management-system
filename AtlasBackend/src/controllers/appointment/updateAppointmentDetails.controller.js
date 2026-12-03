@@ -1,4 +1,5 @@
 import { Appointment } from "../../models/Appointment.model.js";
+import { Payment } from "../../models/Payment.model.js";
 import { APIError } from '../../utils/apiError.js'
 import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
@@ -13,10 +14,15 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     const diagnoses = req?.body?.diagnoses
     const paymentStatus = req?.body?.paymentStatus
     const treatmentStatus = req?.body?.treatmentStatus
-    const paid = req?.body?.paid
-    const payable = req?.body?.payable
     const appointmentId = req?.body?.appointmentId
     const sessionNumber = req?.body?.sessionNumber
+
+
+    const paid = req?.body?.paid
+    const payable = req?.body?.payable
+    const paymentWay = req?.body?.paymentWay
+    const paymentDate = req?.body?.paymentDate
+    const demandingDate = req?.body?.demandingDate
 
 
     const requester = req.user
@@ -38,6 +44,8 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
 
     if (
         [
+            paymentDate,
+            demandingDate,
             patientName,
             email,
             cellNo,
@@ -55,7 +63,8 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
 
 
 
-    const appointment = await Appointment.findById(appointmentId).populate("userProfileId")
+    const appointment = await Appointment.findById(appointmentId)
+    .populate("userProfileId")
 
 
 
@@ -86,6 +95,38 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
 
 
 
+    if (!appointment?.isPackageSession && !appointment?.packageId && appointment?.paymentId) {
+        
+        const DBPayment = await Payment.findById(appointment?.paymentId)
+
+        if (!DBPayment._id) {
+            throw new APIError(404, "Payment does'nt exist in data base")
+        }
+
+        const paymentPaid = Number(paid) === 0 ? Number(paid) : (Number(paid) || DBPayment?.paid)
+        const paymentPayable = Number(payable) === 0 ? Number(payable) : (Number(payable) || DBPayment?.payable)
+
+
+
+        if (paymentPaid > paymentPayable) {
+            throw new APIError(400, "Paid ammount can't be greater than payable ammount.")
+        }
+
+        DBPayment.payable = paymentPayable
+        DBPayment.paid = paymentPaid
+        DBPayment.paymentStatus = paymentPaid >= paymentPayable ? "paid" : "pending"
+        DBPayment.paymentDate = paymentDate ? new Date(paymentDate) : DBPayment.paymentDate
+        DBPayment.demandingDate = demandingDate ? new Date(demandingDate) : DBPayment.demandingDate
+        DBPayment.paymentWay = paymentWay || DBPayment.paymentWay
+
+
+
+
+        await DBPayment.save({ validateBeforeSave: false })
+    }
+
+
+
 
 
     appointment.generalPatientInfo.patientName = patientName || appointment.generalPatientInfo.patientName,
@@ -95,12 +136,8 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     appointment.diagnoses = diagnoses || appointment.diagnoses
     appointment.paymentStatus = paymentStatus || appointment.paymentStatus
     appointment.status = treatmentStatus || appointment.status
-    appointment.paymentSection =
-    {
-        ...appointment.paymentSection,
-        paid: paid || appointment.paymentSection?.paid,
-        payable: payable || appointment.paymentSection?.payable
-    }
+    appointment.sessionNumber = sessionNumber || appointment.sessionNumber
+    
 
 
 

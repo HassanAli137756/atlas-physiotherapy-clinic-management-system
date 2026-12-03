@@ -141,17 +141,20 @@ function UpdateAppointmentTimeForm(
                 <br />
 
 
-                <SelectInput
-                    isRequired={!appointmentDetails?.isPackageSession}
-                    isDisabled={appointmentDetails?.isPackageSession}
-                    defaultValue={appointmentDetails?.doctor}
-                    options={doctorList}
-                    error={errors}
-                    label={"Select Doctor"}
-                    name={"doctor"}
-                    register={register}
-                    placeholder='Select a doctor for treatement'
-                />
+                {
+                    doctorList?.length > 0 &&
+                    <SelectInput
+                        isRequired={!appointmentDetails?.isPackageSession}
+                        isDisabled={appointmentDetails?.isPackageSession}
+                        defaultValue={appointmentDetails?.doctor?._id}
+                        options={doctorList}
+                        error={errors}
+                        label={"Select Doctor"}
+                        name={"doctor"}
+                        register={register}
+                        placeholder='Select a doctor for treatement'
+                    />
+                }
                 {
                     appointmentDetails?.isPackageSession &&
                     <div className='flex justify-start'>

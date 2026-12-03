@@ -22,6 +22,9 @@ const appointmentRouter = express.Router()
 appointmentRouter.route("/add-appointment").post(authMiddleware, addAppointment)
 
 
+appointmentRouter.route("/update-payment").patch(authMiddleware, updatingPayment)
+
+
 
 // OKAY
 appointmentRouter.route("/cancel-appointment/:appointmentId").delete(authMiddleware, cacellingAppointment)

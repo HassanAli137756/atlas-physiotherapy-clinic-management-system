@@ -23,7 +23,7 @@ const getPackageDetails = asyncHandler(async (req, res) =>
     .findById(packageId)
     .populate("userProfile")
     .populate("doctor", "fullName avatar")
-    .populate("payments", "paymentStatus payable  paid paymentDate demandingDate")
+    .populate("payments", "paymentStatus paymentWay packageId payable  paid paymentDate demandingDate")
     .populate("appointments")
     .populate({
         path: "appointments",
