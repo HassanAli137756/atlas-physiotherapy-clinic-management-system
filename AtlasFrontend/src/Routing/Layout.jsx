@@ -25,6 +25,10 @@ function Layout() {
         state => state.userReducer.userInfo
     )
 
+    const searchingFields = useSelector(state => state.searcherReducer.searchingFields)
+
+      console.log("searchingFields in Layout.jsx", searchingFields);
+      
 
     
     

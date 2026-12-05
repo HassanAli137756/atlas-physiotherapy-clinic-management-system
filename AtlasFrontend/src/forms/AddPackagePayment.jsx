@@ -53,11 +53,11 @@ function AddPackagePaymentForm(
     let { data, error, loading, request, setError, setData, setLoading } = useAxios();
     const {state} = useLocation()
     const paymentDetails = state?.paymentDetails || {}
-    const packageDetails = state?.packageDetails || {}
     const isForUpdation = state?.isForUpdation || false
 
 
     const [showPaymentDateSection, setShowPaymentDateSection] = useState(paymentDetails?.paid > 0 ? true : false)
+    const paidAmmount = paymentDetails?.paid || 0
 
 
 
@@ -194,7 +194,7 @@ function AddPackagePaymentForm(
 
                                 
                                 <SelectInput
-                                    defaultValue={paymentDetails?.paymentWay}
+                                    defaultValue={paymentDetails?.paymentWay || "cash"}
                                     options={paymentWayOptions}
                                     error={errors}
                                         label={"Payment Methode"}
@@ -205,7 +205,7 @@ function AddPackagePaymentForm(
                                     <br />
 
                                     <DateInput
-                                        defaultValue={new Date(paymentDetails?.demandingDate).toLocaleDateString("en-CA")}
+                                        defaultValue={new Date(paymentDetails?.demandingDate || new Date()).toLocaleDateString("en-CA")}
                                         errors={errors}
                                         register={register}
                                         name={"demandingDate"}
@@ -226,7 +226,7 @@ function AddPackagePaymentForm(
                                                 name={"paymentDate"}
                                                 isRequired={true}
                                                 label={"Paying Date"}
-                                                defaultValue={new Date(paymentDetails?.paymentDate).toLocaleDateString("en-CA")}
+                                                defaultValue={new Date(paymentDetails?.paymentDate  || new Date()).toLocaleDateString("en-CA")}
                                             />
                                             <br />
                                         </div>

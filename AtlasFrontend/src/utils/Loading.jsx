@@ -3,11 +3,12 @@ import { Stethoscope } from "lucide-react";
 
 const Loading = (
 {
-    msg="Please wait data is loading"
+    msg="Please wait data is loading",
+    classes="fixed inset-0  z-99"
 }
 ) => {
 return ( 
-<div className="fixed inset-0  z-99 flex items-center justify-center bg-white/70 ">
+<div className={` flex items-center justify-center bg-white/70 ${classes} `}>
            
     
     <div className="flex flex-col items-center">

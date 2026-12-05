@@ -94,6 +94,7 @@ function PackageForm(
 
 
 
+        console.log("formData: ", formData)
 
 
 
@@ -113,6 +114,9 @@ function PackageForm(
         formData =
         {
             ...formData,
+            patientName: state?.fullName,
+            email: state?.email,
+            cellNo: state?.cellNo,
             userProfile: profileId,
             packageId,
         }
@@ -204,6 +208,7 @@ function PackageForm(
                                 isDisabled={true}
                                 defaultValue={state?.fullName || "No email provided by patient."}
                                 isRequired={false}
+                                name={"patientName"}
                                 lable='Patient Name'
                             />
 
@@ -211,6 +216,7 @@ function PackageForm(
 
                             <TextInput
                                 isDisabled={true}
+                                name={"email"}
                                 defaultValue={state?.email || "No email provided by patient."}
                                 isRequired={false}
                                 lable='Email'
@@ -219,6 +225,7 @@ function PackageForm(
 
                             <TextInput
                                 isDisabled={true}
+                                name={"cellNo"}
                                 defaultValue={state?.cellNo || "No cellNo provided by patient."}
                                 isRequired={false}
                                 lable='Phone Number'

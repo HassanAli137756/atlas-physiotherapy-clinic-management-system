@@ -3,7 +3,7 @@ import { Search, RotateCcw, SlidersHorizontal, CalendarDays, Clock3 } from "luci
 import { SelectInput } from "../../utils/CustomSelectInput";
 import { TextInput } from "../../utils/TextInput";
 
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useAxios } from "../../useAxios";
 import { DoctorList } from "./DoctorList";
 import { useForm } from "react-hook-form";
@@ -13,6 +13,7 @@ import { ErrorMessage } from "../../utils/ErrorMessage";
 import { AppointmentCards } from "./AppointmetCards";
 import { useNavigate } from "react-router-dom";
 import {DateInput} from "../../utils/DateInput";
+import { setFields } from "../../Redux/searcherSlice";
 
 let startingDefault = new Date()
 let endingDefault = new Date()
@@ -98,8 +99,10 @@ const GeneralSearcher = (
   }) => {
 
 
-  const [startingDate, setStartingDate] = useState(startingDefault.toLocaleDateString('en-CA'));
-  const [endingDate, setEndingDate] = useState(endingDefault.toLocaleDateString('en-CA'));
+  const searchingFields = useSelector(state => state.searcherReducer.searchingFields)
+
+  const [startingDate, setStartingDate] = useState(searchingFields?.starting || startingDefault.toLocaleDateString('en-CA'));
+  const [endingDate, setEndingDate] = useState(searchingFields?.ending || endingDefault.toLocaleDateString('en-CA'));
   const navigate = useNavigate()
   const [dateFilterState, setDateFilterState] = useState(false)
   
@@ -108,11 +111,14 @@ const GeneralSearcher = (
 
   const { register, handleSubmit, formState: { errors } } = useForm()
   let { data, error, loading, request, setError } = useAxios()
+  const dispatch = useDispatch()
   const 
   {
     userData,
   }
   = useSelector(state => state.userReducer.userInfo)
+
+  
 
   const separateRequiredFields = (data = {}) => {
     const reqFiedls = {}
@@ -129,13 +135,21 @@ const GeneralSearcher = (
 
 
 
-  const fetchAppointments = async (data) => {
+
+  
+
+
+  const fetchAppointments = async (data, isSettFields) => {
 
 
     let targettedFields = separateRequiredFields(data)
 
 
-    console.log("data: ", data, userData);
+    console.log("starting date: ", startingDate);
+    console.log("ending date: ", endingDate);
+    
+
+
 
     if (userData?.role == "patient") {
       {
@@ -160,38 +174,64 @@ const GeneralSearcher = (
       }
     }
 
+    
     if(!dateFilterState)
     {
       targettedFields = 
       {
         ...targettedFields,
         starting: startingDate,
-        ending: endingDate
+        ending: endingDate,
       }
       
     }
 
 
-    console.log("targettedFields: ", targettedFields);
-
 
 
     await request("/appointments/searcher", "post", targettedFields)
+
+    
+
+    dispatch(setFields(
+      {
+        ...targettedFields,
+        starting: startingDate,
+        ending: endingDate,
+      }))
+
+    
 
 
 
   }
 
   useEffect(() => {
+
+
+
+    if(searchingFields?.starting)
+    {
+      setStartingDate(searchingFields?.starting)
+    }
+
+
+    if(searchingFields?.ending)
+    {
+      setEndingDate(searchingFields?.ending)
+    }
+
+
+
+
     if (!userData?.userProfileId) {
       setError("There is no user provided");
     }
-    fetchAppointments()
+    fetchAppointments(data = {...searchingFields})
   }, [])
 
 
 
-  console.log("data: ", data);
 
 
 
@@ -313,6 +353,7 @@ const GeneralSearcher = (
             <div className="min-w-0">
 
               <TextInput
+                defaultValue={searchingFields?.name}
                 isRequired={false}
                 errors={errors}
                 name={"name"}
@@ -329,6 +370,7 @@ const GeneralSearcher = (
           {showEmail && (
             <div className="min-w-0">
               <TextInput
+                defaultValue={searchingFields?.email}
                 isRequired={false}
                 type="email"
                 errors={errors}
@@ -346,6 +388,7 @@ const GeneralSearcher = (
           {/* Session Type */}
           <div className="min-w-0">
             <SelectInput
+              defaultValue={searchingFields?.forSession}
               isRequired={false}
               label="Session Type"
               name="forSession"
@@ -360,6 +403,7 @@ const GeneralSearcher = (
           {showCellNo && (
             <div className="min-w-0">
               <TextInput
+                defaultValue={searchingFields?.cellNo}
                 isRequired={false}
                 errors={errors}
                 name="cellNo"
@@ -376,7 +420,7 @@ const GeneralSearcher = (
               <DoctorList
                 errors={errors}
                 register={register}
-
+                defaultValue={searchingFields?.doctor}
               />
             </div>
           )}
@@ -385,6 +429,7 @@ const GeneralSearcher = (
 
             <div className="min-w-0">
               <SelectInput
+                defaultValue={searchingFields?.status}
                 isRequired={false}
                 label="Treatment Status"
                 name="status"
@@ -399,6 +444,7 @@ const GeneralSearcher = (
           
             <div className="min-w-0">
               <SelectInput
+                defaultValue={searchingFields?.paymentStatus}
                 isRequired={false}
                 label="Payment Status"
                 name="paymentStatus"

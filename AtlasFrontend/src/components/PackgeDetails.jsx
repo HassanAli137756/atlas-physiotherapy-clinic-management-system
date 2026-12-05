@@ -187,6 +187,7 @@ return (
     {/* Session History */}
 
     <AppointmentCards
+    showPackageDetailsbutton={false}
     isPackageSessions={true}
     givenDoctor={data?.doctor}
     appointments={data?.appointments}

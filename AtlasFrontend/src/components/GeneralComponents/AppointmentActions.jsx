@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"
 
 function AppointmentActions(
     {
+        path="",
         appointmentDetails = {}
     }) {
 
@@ -141,12 +142,7 @@ function AppointmentActions(
 
                     <button
                         type="button"
-                        onClick={() =>
-                        (
-                            
-                            setIsOpen(false)
-                        )
-                        }
+                        onClick={() => navigate("/delete-appointment" , {state: {appointmentDetails, path}})}
                         className="flex items-center gap-3 w-full px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
                     >
                         <Trash2 size={17} />

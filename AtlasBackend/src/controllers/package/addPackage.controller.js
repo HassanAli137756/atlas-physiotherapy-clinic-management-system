@@ -10,6 +10,9 @@ const addPackage = asyncHandler(async (req, res) => {
     
     const 
     {
+        patientName,
+        cellNo,
+        email,
         userProfile,
         doctor,
         payable=5500,
@@ -25,7 +28,7 @@ const addPackage = asyncHandler(async (req, res) => {
     const endingDate = req.body?.endingDate || null
 
     if(
-        [userProfile, doctor, paymentStatus, packageStatus, packageStatus,  doneSessions, forSession]
+        [userProfile, doctor, paymentStatus, packageStatus, packageStatus,  doneSessions, forSession, patientName]
         .some(field => !field || field?.trim() == "")
     )
     {
@@ -49,6 +52,12 @@ const addPackage = asyncHandler(async (req, res) => {
 
     const newPackage = await Package.create(
     {
+        generalPatientInfo:
+        {
+            cellNo,
+            email,
+            patientName
+        },
         userProfile,
         doctor,
         payable,

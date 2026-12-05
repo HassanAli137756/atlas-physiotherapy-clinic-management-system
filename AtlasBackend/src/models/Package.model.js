@@ -3,6 +3,25 @@ import mongoose, {Schema} from 'mongoose'
 
 const packageSchema = new Schema(
 {
+    generalPatientInfo:
+    {
+        type:
+        {
+            patientName:
+            {
+                type: String,
+                required: true
+            },
+            email:
+            {
+                type: String
+            },
+            cellNo:
+            {
+                type: String
+            }
+        }
+    },
     userProfile:
     {
         type: mongoose.Types.ObjectId,

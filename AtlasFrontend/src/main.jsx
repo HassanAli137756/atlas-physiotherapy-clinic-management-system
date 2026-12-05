@@ -59,6 +59,7 @@ import { NonPatientLayout } from './Routing/NonPatientLayout'
 import { BookPackage } from './components/BookPackage'
 import { PackageDetails } from './components/PackgeDetails'
 import { AddPackagePaymentForm } from './forms/AddPackagePayment'
+import { DeleteAppointment } from './components/GeneralComponents/DeleteAppointment'
 
 const router = createBrowserRouter(
 
@@ -87,6 +88,7 @@ const router = createBrowserRouter(
         <Route path="/book-package" element={<BookPackage />} />
         <Route path="/package-details" element={<PackageDetails />} />
         <Route path="/add-package-payment" element={<AddPackagePaymentForm />} />
+        <Route path="/delete-appointment" element={<DeleteAppointment />} />
         
       </Route>
 

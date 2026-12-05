@@ -8,15 +8,17 @@ import { CustomButton } from "../../utils/CustomButton";
 
 export function DoctorList(
     {
+        defaultValue = "",
         register = null,
         errors = null,
     }
 ) {
-    const [doctorOptions, setdoctorOptions] = useState([{value: " ", label: "For all doctors"}])
+    const [doctorOptions, setdoctorOptions] = useState([])
 
 
     let { data, error, loading, request, setError, setData, setLoading } = useAxios()
 
+    
 
     
 
@@ -37,7 +39,7 @@ export function DoctorList(
     useEffect(() => {
         if (data?.DBDoctors?.length > 0) {
             const readyDoctors = data?.DBDoctors.map(doc => ({ label: doc.fullName, value: doc?._id }))
-            setdoctorOptions(prev => ([...prev, ...readyDoctors]))
+            setdoctorOptions([...readyDoctors, {value: " ", label: "For all doctors"}])
         }
 
         
@@ -72,8 +74,9 @@ export function DoctorList(
             }
 
             {
-                !loading && !error &&
+                doctorOptions?.length > 0 &&
                 <SelectInput
+                    defaultValue={defaultValue}
                     isRequired={false}
                     label="Doctor"
                     name="doctor"

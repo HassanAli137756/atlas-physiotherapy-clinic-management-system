@@ -64,7 +64,6 @@ const PackagePaymentHistory = (
     }
 
 
-    console.log("YES requsting");
     
 
     

@@ -2,7 +2,7 @@ import express from 'express'
 import { authMiddleware } from '../middlewares/authMiddleware.middleware.js'
 import { addAppointment } from '../controllers/appointment/addAppointment.controller.js'
 import { updatingAppointmentDetails } from '../controllers/appointment/updateAppointmentDetails.controller.js'
-import { cacellingAppointment } from '../controllers/appointment/cancelAppointment.controller.js'
+import { deleteAppointment } from '../controllers/appointment/deleteAppointment.controller.js'
 import { appointmentSearcher } from '../controllers/appointment/searcher.controller.js'
 import { updatingAppointment } from '../controllers/appointment/updateAppointment.controller.js'
 import { updatingPayment } from '../controllers/appointment/updatePayment.controller.js'
@@ -27,7 +27,7 @@ appointmentRouter.route("/update-payment").patch(authMiddleware, updatingPayment
 
 
 // OKAY
-appointmentRouter.route("/cancel-appointment/:appointmentId").delete(authMiddleware, cacellingAppointment)
+appointmentRouter.route("/delete-appointment/:appointmentId").delete(authMiddleware, deleteAppointment)
 
 
 
