@@ -101,11 +101,11 @@ export function Settings()
 
                             </div>
 
-                            <h2 className="mt-6 text-lg font-bold text-gray-900">
+                            <h2 className="sm:mt-6 text-lg font-bold text-gray-900">
                                 {card.title}
                             </h2>
 
-                            <p className="mt-2 min-h-10 text-sm leading-6 text-gray-500">
+                            <p className="mt-2 hidden sm:block min-h-10 text-sm leading-6 text-gray-500">
                                 {card.description}
                             </p>
 

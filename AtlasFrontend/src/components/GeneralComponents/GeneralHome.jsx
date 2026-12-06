@@ -165,7 +165,7 @@ return ( <div className="min-h-full bg-gray-50/70 p-4 sm:p-6 lg:p-8"> <div class
                 <div  
                 key={doc._id}
                 className="divide-y divide-gray-100 ">
-            <div className="flex items-center justify-between p-4">
+            <div className="sm:flex sm:items-center sm:justify-between p-4">
               <div className="flex items-center gap-3">
                 <img 
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-sm font-bold text-emerald-700"
@@ -186,10 +186,12 @@ return ( <div className="min-h-full bg-gray-50/70 p-4 sm:p-6 lg:p-8"> <div class
                 </div>
               </div>
 
-              <span className={`flex items-center gap-1.5 text-xs font-semibold ${onDuty ? "text-emerald-500" : "text-gray-500"}`}>
+              <div className="flex justify-start ml-12">
+                <span className={`flex items-center gap-1.5 text-xs font-semibold ${onDuty ? "text-emerald-500" : "text-gray-500"}`}>
                 <span className={`h-2 w-2 rounded-full ${onDuty ? "bg-emerald-500" : "bg-gray-500"}`} />
                 {onDuty ? "On Duty" : "Off Duty"}
               </span>
+              </div>
             </div>
 
           </div>
@@ -234,7 +236,7 @@ return ( <div className="min-h-full bg-gray-50/70 p-4 sm:p-6 lg:p-8"> <div class
                   {action.title}
                 </h3>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 hidden sm:block text-sm text-gray-500">
                   {action.description}
                 </p>
               </div>

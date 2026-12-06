@@ -40,7 +40,7 @@ export function AppointmentCards(
     <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm xl:col-span-2">
 
 
-      <div className="flex items-center justify-between border-b border-gray-100 p-5">
+      <div className="sm:flex sm:items-center sm:justify-between border-b border-gray-100 p-5">
         <div>
           <h2 className="text-lg font-bold text-gray-900">
             {header}
@@ -63,6 +63,7 @@ export function AppointmentCards(
             </span>
           </div>
         </div>
+        <br />
         {
           userData?.role !== "patient" &&
           (

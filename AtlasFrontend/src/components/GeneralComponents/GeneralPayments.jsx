@@ -247,7 +247,7 @@ const GeneralPayments = (
                 </div>
 
                 {/* Payment Breakdown */}
-                <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
                     <p className="text-xs font-medium text-gray-500">
                       Physio Total
