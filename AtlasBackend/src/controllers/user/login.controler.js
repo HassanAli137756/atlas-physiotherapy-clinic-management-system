@@ -106,10 +106,22 @@ const login = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .cookie("accessToken", accessToken, cookieOptions)
-        .cookie("refreshToken", refreshToken, cookieOptions)
+        .cookie(
+            "accessToken",
+            accessToken,
+            {
+                ...cookieOptions,
+                maxAge: 60 * 60 * 1000
+            })
+        .cookie(
+            "refreshToken",
+            refreshToken,
+            {
+                ...cookieOptions,
+                maxAge: 30 * 24 * 60 * 60 * 1000
+            })
         .json(
-            new APIResponse(200, "Successfully login", {user: DBUser, userProfileId })
+            new APIResponse(200, "Successfully login", { user: DBUser, userProfileId })
         )
 
 

@@ -5,12 +5,15 @@ import { addPackagePayment } from '../controllers/package/addPackagePayment.cont
 import { updatePackageDetails } from '../controllers/package/updatePackage.controller.js'
 import { getPackageDetails } from '../controllers/package/getPackageDetails.controller.js'
 import { deletePackagePayment } from '../controllers/package/deletePackagePayment.controller.js'
+import { packageSearcher } from '../controllers/package/packageSearcher.controller.js'
 
 
 const packageRouter = express.Router()
 
 
 packageRouter.route("/add-package").post(authMiddleware, addPackage)
+
+packageRouter.route("/package-searcher").post(authMiddleware, packageSearcher)
 
 packageRouter.route("/add-package-payment").post(authMiddleware, addPackagePayment)
 

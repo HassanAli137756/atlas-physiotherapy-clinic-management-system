@@ -25,9 +25,9 @@ function Layout() {
         state => state.userReducer.userInfo
     )
 
-    const searchingFields = useSelector(state => state.searcherReducer.searchingFields)
+    const packageSearcherReducer = useSelector(state => state.packageSearcherReducer.packageSearchingFields)
 
-      console.log("searchingFields in Layout.jsx", searchingFields);
+      console.log("packageSearcherReducer in Layout.jsx", packageSearcherReducer);
       
 
     

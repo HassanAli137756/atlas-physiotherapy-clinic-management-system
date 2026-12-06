@@ -7,6 +7,7 @@ import { Provider } from 'react-redux'
 import { store } from './Redux/store'
 import {Layout} from './Routing/Layout'
 import {Searcher} from './components/Searcher'
+import {PackageSearcher} from './components/PackageSearcher'
 
 
 
@@ -77,6 +78,7 @@ const router = createBrowserRouter(
         <Route path="/update-appointment" element={<UpdateAppointment />} />
         <Route path="/create-profile" element={<CreateProfile />} />
         <Route path="/profile-searcher" element={<ProfileSearcher />} />
+        <Route path="/package-searcher" element={<PackageSearcher />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/my-profile" element={<Profile />} />
         
