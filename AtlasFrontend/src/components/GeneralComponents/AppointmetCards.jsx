@@ -50,7 +50,7 @@ export function AppointmentCards(
             {message}
           </p>
           <br />
-          <div className="flex justify-start">
+          <div className="flex sm:justify-start justify-end">
             <span className="
                   inline-flex items-center gap-1.5
                   px-2.5 py-1.5
