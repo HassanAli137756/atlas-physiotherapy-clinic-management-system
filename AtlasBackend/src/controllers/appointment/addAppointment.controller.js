@@ -273,6 +273,7 @@ const addAppointment = asyncHandler( async (req, res) =>
         
     const paymentDoc = await Payment.create(
     {
+        userProfile: profileId,
         paymentWay,
         appointmentId: newAppointment._id,
         demandingDate: paymentDemandingDate,

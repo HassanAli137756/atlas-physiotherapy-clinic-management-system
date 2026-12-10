@@ -1,0 +1,148 @@
+import React from 'react'
+import {
+  Accessibility,
+  Stethoscope,
+  WalletCards,
+  Sparkles,
+  SyringeIcon,
+} from "lucide-react";
+
+function SessionBasedPaymentDetails(
+{
+
+    checkUpTotal = 0,
+    cuppingTotal = 0,
+    dryNeedlingTotal = 0,
+    netTotal = 0,
+    physioTotal = 0,
+}
+) {
+
+    
+  const formatAmount = (amount) => Number(amount).toLocaleString("en-PK");
+
+  return (
+    <div><div className="rounded-2xl border border-gray-100 bg-white shadow-sm">
+                    <div className="border-b border-gray-100 p-5 sm:p-6">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <h2 className="text-lg font-semibold text-gray-900">
+                                    Payment Period Summary
+                                </h2>
+    
+                                <p className="mt-1 text-sm text-gray-500">
+                                    Complete payment period summary of all doctors.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <br />
+                    <div className="p-4 divide-y divide-gray-100  sm:divide-x sm:divide-y-0">
+                        {/* Physio */}
+    
+                        <div className="grid sm:grid-cols-2 gap-4">
+    
+                            {/* Physio */}
+                            <div className="p-5 sm:p-6  rounded-2xl border border-gray-200 ">
+                                <div className="flex items-center gap-3 ">
+                                    <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+                                        <Accessibility size={20} />
+                                    </div>
+    
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500">
+                                            Physio Total
+                                        </p>
+    
+                                        <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                                            Rs. {formatAmount(physioTotal)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            {/* Cupping */}
+                            <div className="p-5 sm:p-6  rounded-2xl border border-gray-200  ">
+                                <div className="flex items-center gap-3">
+                                    <div className="rounded-xl bg-purple-50 p-3 text-purple-600">
+                                        <Sparkles size={20} />
+                                    </div>
+    
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500">
+                                            Cupping Total
+                                        </p>
+    
+                                        <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                                            Rs. {formatAmount(cuppingTotal)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            {/* Checkups */}
+                            <div className="p-5 sm:p-6  rounded-2xl border border-gray-200 ">
+                                <div className="flex items-center gap-3 ">
+                                    <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+                                        <Stethoscope size={20} />
+                                    </div>
+    
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500">
+                                            CheckUps Total
+                                        </p>
+    
+                                        <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                                            Rs. {formatAmount(checkUpTotal)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            {/* DryNeedling */}
+                            <div className="p-5 sm:p-6  rounded-2xl border border-gray-200  ">
+                                <div className="flex items-center gap-3">
+                                    <div className="rounded-xl bg-purple-50 p-3 text-purple-600">
+                                        <SyringeIcon size={20} />
+                                    </div>
+    
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500">
+                                            Dry-Needling Total
+                                        </p>
+    
+                                        <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                                            Rs. {formatAmount(dryNeedlingTotal)}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+    
+    
+                        <br />
+                        {/* Net Total */}
+                        <div className="bg-emerald-50/60 p-5 sm:p-6">
+                            <div className="flex items-center gap-3">
+                                <div className="rounded-xl bg-emerald-600 p-3 text-white">
+                                    <WalletCards size={20} />
+                                </div>
+    
+                                <div className="min-w-0">
+                                    <p className="text-sm font-medium text-emerald-700">
+                                        Net Total
+                                    </p>
+    
+                                    <p className="mt-1 truncate text-2xl font-bold text-emerald-800">
+                                        Rs. {formatAmount(netTotal)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div></div>
+  )
+}
+
+export default SessionBasedPaymentDetails

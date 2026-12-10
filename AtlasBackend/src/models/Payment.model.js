@@ -3,6 +3,13 @@ import mongoose, {Schema} from 'mongoose'
 
 const paymentSchema = new Schema(
 {
+
+    userProfile:
+    {
+        type: mongoose.Types.ObjectId,
+        ref: "Profile",
+        required: true
+    },
     appointmentId:
     {
         type: mongoose.Types.ObjectId,

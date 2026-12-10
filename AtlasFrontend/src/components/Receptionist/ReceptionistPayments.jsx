@@ -5,12 +5,14 @@ import { useSelector } from 'react-redux'
 import { ErrorMessage } from '../../utils/ErrorMessage'
 import {CustomButton} from '../../utils/CustomButton'
 import {Loading} from '../../utils/Loading'
+import { GeneralPaymentCards } from '../GeneralComponents/GeneralPaymentCards'
+import SessionBasedPaymentDetails from '../GeneralComponents/SessionBasedPaymentDetails'
 
 
 let startingDefault = new Date()
 let endingDefault = new Date()
-startingDefault.setDate(1)
-endingDefault.setFullYear(startingDefault.getFullYear(), startingDefault.getMonth() + 1, 0)
+startingDefault.setDate((startingDefault.getDate() - startingDefault.getDay()) + 1)
+endingDefault.setDate(startingDefault.getDate() + 5)
 
 function ReceptionistPayments() {
 
@@ -74,6 +76,7 @@ function ReceptionistPayments() {
 
       {
         !loading && data &&
+        <div>
         <GeneralPayments
         reload={() => fetchPaymentDetails()}
         endingDate={endingDate}
@@ -82,17 +85,34 @@ function ReceptionistPayments() {
         setEndingDate={(date) => setEndingDate(date)}
         isReceptionist={true}
 
-        doctorsPaymentList={data?.doctorsDetails}
-        checkUpTotal={data?.otherData?.checkUpTotal?.paidAmount || 0}
-        cuppingTotal={data?.otherData?.cuppingTotal?.paidAmount || 0}
-        dryNeedlingTotal={data?.otherData?.dryNeedlingTotal?.paidAmount || 0}
-        monthlyPaid={data?.otherData?.monthlyPaid?.paidAmount || 0}
-        netTotal={data?.otherData?.overAllTotal?.paidAmount || 0}
-        physioTotal={data?.otherData?.physioTotal?.paidAmount || 0}
-        todaysPaid={data?.otherData?.todaysPaid?.paidAmount || 0}
-        todayPendingPayment={data?.otherData?.todayPendingPayment?.pendingAmount || 0}
+        
+        monthlyPaid={data?.monthlyPaid?.paidAmount || 0}
+        
+        todaysPaid={data?.todaysPaid?.paidAmount || 0}
+        todayPendingPayment={data?.todayPendingPayment?.pendingAmount || 0}
 
         />
+
+        <br />
+
+        <SessionBasedPaymentDetails
+        checkUpTotal={data?.checkUpTotal?.paidAmount || 0}
+        cuppingTotal={data?.cuppingTotal?.paidAmount || 0}
+        dryNeedlingTotal={data?.dryNeedlingTotal?.paidAmount || 0}
+        netTotal={data?.overAllTotal?.paidAmount || 0}
+        physioTotal={data?.physioTotal?.paidAmount || 0}
+        
+        
+        />
+
+        <br />
+
+        <GeneralPaymentCards
+        payments={data?.paymentDocs}
+        />
+
+        </div>
+        
       }
       
       

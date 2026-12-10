@@ -83,6 +83,7 @@ const addPackagePayment = asyncHandler(async (req, res) => {
             payable,
             paymentDate,
             paymentStatus: "paid",
+            userProfile: userProfileId,
 
         }
     )

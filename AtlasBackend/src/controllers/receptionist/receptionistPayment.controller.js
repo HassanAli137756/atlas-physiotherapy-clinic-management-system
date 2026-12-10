@@ -5,8 +5,8 @@ import { APIError } from '../../utils/apiError.js'
 import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
 import { Appointment } from "../../models/Appointment.model.js";
+import { Payment } from "../../models/Payment.model.js";
 
-let password = "k#9!mX7$QzR4&pL9*vW2@tB6^yN1(uC8)mZ3_qA5+xK0=jF7~hD4[gE2]sP8{iO9}"
 
 const receptionistPaymentDetails = asyncHandler(async (req, res) => {
     const requester = req.user
@@ -55,30 +55,74 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
 
 
 
-    const paymentDetails = await User.aggregate(
+    const paymentDetails = await Payment.aggregate(
         [
             {
-                $match:
-                {
-                    role: "doctor"
-                }
-
+                $match: {}
             },
             {
-                $project:
+                $lookup:
                 {
-                    userName: 1,
-                    fullName: 1,
-                    avatar: 1,
-
+                    from: "users",
+                    foreignField: "_id",
+                    localField: "doctor",
+                    as: "doctor",
+                    pipeline:
+                    [
+                        {
+                            $project:
+                            {
+                                avatar: 1,
+                                fullName: 1,
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                $addFields:
+                {
+                    doctor:
+                    {
+                        $first: "$doctor"
+                    }
                 }
             },
             {
                 $lookup:
                 {
-                    from: "payments",
-                    let: { doctorId: "$_id" },
+                    from: "profiles",
+                    foreignField: "_id",
+                    localField: "userProfile",
+                    as: "userProfile",
                     pipeline:
+                    [
+                        {
+                            $project:
+                            {
+                                name: 1,
+                                cellNo: 1,
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                $addFields:
+                {
+                    userProfile:
+                    {
+                        $first: "$userProfile"
+                    }
+                }
+            },
+            {
+                $facet:
+                {
+
+
+                    /* 1 */
+                    paymentDocs:
                         [
                             {
                                 $match:
@@ -86,507 +130,285 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
                                     $expr: {
                                         $and:
                                             [
-                                                { $eq: ["$doctor", "$$doctorId"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
                                             ]
+
                                     }
                                 }
-                            },
-                            {
-                                $facet:
-                                {
-                                    /* 1 */
-                                    netTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    physioTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "physiotherapy"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    dryNeedlingTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "dryNeedling"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount:
-                                                    {
-                                                        $sum:
-                                                        {
-                                                            $ifNull: ["$paid", 0]
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    checkUpTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "checkUp"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    cuppingTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "cupping"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                }
-                            },
-                            {
-                                $addFields:
-                                {
-                                    netTotal:
-                                    {
-                                        $first: "$netTotal"
-                                    },
-                                    physioTotal:
-                                    {
-                                        $first: "$physioTotal"
-                                    },
-                                    dryNeedlingTotal:
-                                    {
-                                        $first: "$dryNeedlingTotal"
-                                    },
-                                    checkUpTotal:
-                                    {
-                                        $first: "$checkUpTotal"
-                                    },
-                                    cuppingTotal:
-                                    {
-                                        $first: "$cuppingTotal"
-                                    },
-                                }
-                            },
-
+                            }
                         ],
-                    as: "doctorPayments"
-                }
-            },
-            {
-                $addFields:
-                {
-                    doctorPayments:
-                    {
-                        $first: "$doctorPayments"
-                    }
-                }
-            },
-            {
-                $group: {
-                    _id: null,
-                    doctorsDetails: {
-                        $push: "$$ROOT"
-                    }
-                }
-            },
-            {
-                $lookup:
-                {
-                    from: "payments",
-                    pipeline:
+
+                    overAllTotal:
                         [
                             {
-                                $match: {}
-                            },
-                            {
-                                $facet:
+                                $match:
                                 {
-                                    /* 1 */
-                                    overAllTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
 
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
 
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
 
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    physioTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-
-                                                                { $eq: ["$forSession", "physiotherapy"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    dryNeedlingTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "dryNeedling"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount:
-                                                    {
-                                                        $sum:
-                                                        {
-                                                            $ifNull: ["$paid", 0]
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    checkUpTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "checkUp"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    /* 1 */
-                                    cuppingTotal:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-                                                                { $eq: ["$forSession", "cupping"] },
-
-                                                                { $gte: ["$paymentDate", GeneralStartingDate] },
-
-                                                                { $lt: ["$paymentDate", GeneralEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-
-                                    monthlyPaid:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-
-                                                                { $gte: ["$paymentDate", monthlyStartingDate] },
-
-                                                                { $lt: ["$paymentDate", monthlyEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-                                    todaysPaid:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "paid"] },
-
-                                                                { $gte: ["$paymentDate", todayStartingDate] },
-
-                                                                { $lt: ["$paymentDate", todayEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    paidAmount: { $sum: "$paid" }
-                                                }
-                                            }
-                                        ],
-                                    todayPendingPayment:
-                                        [
-                                            {
-                                                $match:
-                                                {
-                                                    $expr: {
-                                                        $and:
-                                                            [
-                                                                { $eq: ["$paymentStatus", "pending"] },
-
-                                                                { $gte: ["$paymentDate", todayStartingDate] },
-
-                                                                { $lt: ["$paymentDate", todayEndingDate] }
-                                                            ]
-
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                $group:
-                                                {
-                                                    _id: null,
-                                                    pendingAmount: { $sum: "$payable" }
-                                                }
-                                            }
-                                        ]
-
-                                }
-                            },
-                            {
-                                $addFields:
-                                {
-                                    overAllTotal:
-                                    {
-                                        $first: "$overAllTotal"
-                                    },
-                                    physioTotal:
-                                    {
-                                        $first: "$physioTotal"
-                                    },
-                                    cuppingTotal:
-                                    {
-                                        $first: "$cuppingTotal"
-                                    },
-                                    dryNeedlingTotal:
-                                    {
-                                        $first: "$dryNeedlingTotal"
-                                    },
-                                    checkUpTotal:
-                                    {
-                                        $first: "$checkUpTotal"
-                                    },
-                                    monthlyPaid:
-                                    {
-                                        $first: "$monthlyPaid"
-                                    },
-                                    todaysPaid:
-                                    {
-                                        $first: "$todaysPaid"
-                                    },
-                                    todayPendingPayment:
-                                    {
-                                        $first: "$todayPendingPayment"
                                     }
                                 }
                             },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
                         ],
-                    as: "otherData"
+
+                    /* 1 */
+                    physioTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+
+                                                { $eq: ["$forSession", "physiotherapy"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+
+                    /* 1 */
+                    dryNeedlingTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+                                                { $eq: ["$forSession", "dryNeedling"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount:
+                                    {
+                                        $sum:
+                                        {
+                                            $ifNull: ["$paid", 0]
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+
+                    /* 1 */
+                    checkUpTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+                                                { $eq: ["$forSession", "checkUp"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+
+                    /* 1 */
+                    cuppingTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+                                                { $eq: ["$forSession", "cupping"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+
+                    monthlyPaid:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+
+                                                { $gte: ["$paymentDate", monthlyStartingDate] },
+
+                                                { $lt: ["$paymentDate", monthlyEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+                    todaysPaid:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+
+                                                { $gte: ["$paymentDate", todayStartingDate] },
+
+                                                { $lt: ["$paymentDate", todayEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+                    todayPendingPayment:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "pending"] },
+
+                                                { $gte: ["$paymentDate", todayStartingDate] },
+
+                                                { $lt: ["$paymentDate", todayEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    pendingAmount: { $sum: "$payable" }
+                                }
+                            }
+                        ]
+
                 }
             },
             {
                 $addFields:
                 {
-                    otherData:
+                    overAllTotal:
                     {
-                        $first: "$otherData"
+                        $first: "$overAllTotal"
+                    },
+                    physioTotal:
+                    {
+                        $first: "$physioTotal"
+                    },
+                    cuppingTotal:
+                    {
+                        $first: "$cuppingTotal"
+                    },
+                    dryNeedlingTotal:
+                    {
+                        $first: "$dryNeedlingTotal"
+                    },
+                    checkUpTotal:
+                    {
+                        $first: "$checkUpTotal"
+                    },
+                    monthlyPaid:
+                    {
+                        $first: "$monthlyPaid"
+                    },
+                    todaysPaid:
+                    {
+                        $first: "$todaysPaid"
+                    },
+                    todayPendingPayment:
+                    {
+                        $first: "$todayPendingPayment"
                     }
                 }
-            },
+            }
 
         ]
     )
