@@ -145,4 +145,4 @@ function SessionBasedPaymentDetails(
   )
 }
 
-export default SessionBasedPaymentDetails
+export {SessionBasedPaymentDetails}

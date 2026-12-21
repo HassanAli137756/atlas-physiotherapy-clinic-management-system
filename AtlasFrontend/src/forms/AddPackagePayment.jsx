@@ -41,8 +41,9 @@ const paymentWayOptions =
 
 
 function AddPackagePaymentForm(
-{
-}
+    {
+
+    }
 ) {
 
 
@@ -51,9 +52,11 @@ function AddPackagePaymentForm(
     const [msg, setMsg] = useState("");
     const navigate = useNavigate();
     let { data, error, loading, request, setError, setData, setLoading } = useAxios();
-    const {state} = useLocation()
+    const { state } = useLocation()
     const paymentDetails = state?.paymentDetails || {}
     const isForUpdation = state?.isForUpdation || false
+
+
 
 
     const [showPaymentDateSection, setShowPaymentDateSection] = useState(paymentDetails?.paid > 0 ? true : false)
@@ -64,12 +67,12 @@ function AddPackagePaymentForm(
     const removeMsg = (isNavigate) => {
         setTimeout(() => {
             setMsg("");
-            isNavigate ? navigate("/package-details", {state: {packageId: isForUpdation ? paymentDetails?.packageId : state?.paymentDetails?.packageId}}) : null;
+            isNavigate ? navigate("/package-details", { state: { packageId: isForUpdation ? paymentDetails?.packageId : state?.paymentDetails?.packageId } }) : null;
         }, 500);
     }
 
     console.log("state in add package payment form", state, isForUpdation);
-    
+
 
     const addPayment = async (formData) => {
 
@@ -93,21 +96,18 @@ function AddPackagePaymentForm(
 
 
 
-        if(isForUpdation)
-        {
+        if (isForUpdation) {
             await request("/appointments/update-payment", "patch", formData)
 
         }
-        else
-        {
-            if(!paymentDetails?.packageId)
-            {
-                console.log("paymentDetails",paymentDetails)
+        else {
+            if (!paymentDetails?.packageId) {
+                console.log("paymentDetails", paymentDetails)
                 setError("No package id provide")
                 return;
             }
 
-            await request("/package/add-package-payment", "post", {...formData, ...state?.paymentDetails})
+            await request("/package/add-package-payment", "post", { ...formData, ...state?.paymentDetails })
 
         }
 
@@ -117,6 +117,10 @@ function AddPackagePaymentForm(
 
 
     useEffect(() => {
+
+        if (!isForUpdation && (!paymentDetails?.generalPatientInfo?.patientName || !paymentDetails?.generalPatientInfo?.cellNo)) {
+            setError("Patient general info not provided")
+        }
 
         if (data?._id?.length > 0) {
             setMsg(isForUpdation ? "Payment has updated successfully" : "Payment added successfullly")
@@ -147,107 +151,137 @@ function AddPackagePaymentForm(
                     loading &&
                     (<Loading />)
                 }
-                        <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <section className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
 
-                            <div className="flex items-center gap-3 mb-6">
-                                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
-                                    <CreditCard size={21} />
-                                </div>
+                    <div className="flex items-center gap-3 mb-6">
+                        <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                            <CreditCard size={21} />
+                        </div>
 
-                                <div>
-                                    <h2 className="text-base sm:text-lg font-semibold text-gray-800">
-                                        Payment Details
-                                    </h2>
-                                    <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-                                        Appointment charges and payment information
-                                    </p>
-                                </div>
-                            </div>
+                        <div>
+                            <h2 className="text-base sm:text-lg font-semibold text-gray-800">
+                                Payment Details
+                            </h2>
+                            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                Appointment charges and payment information
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+
+
+                        {
+                            !isForUpdation &&
                             <div>
-
-
                                 <TextInput
-                                type='Number'
-                                defaultValue={paymentDetails?.payable}
-                                isRequired={false}
-                                errors={errors}
-                                name={"payable"}
-                                register={register}
-                                lable='Payable Amount'
-                                placeholder="Enter payable amount"
-                            />
-                            <br />
+                                    isDisabled={true}
+                                    defaultValue={paymentDetails?.generalPatientInfo?.patientName || "No data provided."}
+                                    name={"name"}
+                                    lable="Patient's Name"
+                                    placeholder="Enter patient name..."
+                                />
+                                <br />
+                                <TextInput
+                                    isDisabled={true}
+                                    defaultValue={paymentDetails?.generalPatientInfo?.cellNo || "No data provided."}
+                                    name={"cellNo"}
+                                    lable='Phone No'
+                                    placeholder="Enter patient name..."
+                                />
+                                <br />
+                                <TextInput
+                                    isDisabled={true}
+                                    defaultValue={paymentDetails?.generalPatientInfo?.email || "No data provided."}
+                                    name={"email"}
+                                    lable="Patient's Email"
+                                    placeholder="Enter patient name..."
+                                />
+                                <br />
+                            </div>
+                        }
 
-                            <TextInput
-                                onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
-                                defaultValue={paymentDetails?.paid}
-                                type='Number'
-                                isRequired={false}
-                                errors={errors}
-                                name={"paid"}
-                                register={register}
-                                lable='Paid Amount'
-                                placeholder="Enter paid amount"
-                            />
-                            <br />
+                        <TextInput
+                            type='Number'
+                            defaultValue={paymentDetails?.payable}
+                            isRequired={false}
+                            errors={errors}
+                            name={"payable"}
+                            register={register}
+                            lable='Payable Amount'
+                            placeholder="Enter payable amount"
+                        />
+                        <br />
+
+                        <TextInput
+                            onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
+                            defaultValue={paymentDetails?.paid}
+                            type='Number'
+                            isRequired={false}
+                            errors={errors}
+                            name={"paid"}
+                            register={register}
+                            lable='Paid Amount'
+                            placeholder="Enter paid amount"
+                        />
+                        <br />
 
 
-                                
-                                <SelectInput
-                                    defaultValue={paymentDetails?.paymentWay || "cash"}
-                                    options={paymentWayOptions}
-                                    error={errors}
-                                        label={"Payment Methode"}
-                                        name={"paymentWay"}
-                                        register={register}
-                                        placeholder='Select if payment is paid online or cash'
-                                    />
-                                    <br />
+
+                        <SelectInput
+                            defaultValue={paymentDetails?.paymentWay || "cash"}
+                            options={paymentWayOptions}
+                            error={errors}
+                            label={"Payment Methode"}
+                            name={"paymentWay"}
+                            register={register}
+                            placeholder='Select if payment is paid online or cash'
+                        />
+                        <br />
+
+                        <DateInput
+                            defaultValue={new Date(paymentDetails?.demandingDate || new Date()).toLocaleDateString("en-CA")}
+                            errors={errors}
+                            register={register}
+                            name={"demandingDate"}
+                            isRequired={true}
+                            label={"Demanding Date"}
+                        />
+                        <br />
+
+                        {
+                            showPaymentDateSection &&
+                            (
+                                <div>
+
 
                                     <DateInput
-                                        defaultValue={new Date(paymentDetails?.demandingDate || new Date()).toLocaleDateString("en-CA")}
                                         errors={errors}
                                         register={register}
-                                        name={"demandingDate"}
+                                        name={"paymentDate"}
                                         isRequired={true}
-                                        label={"Demanding Date"}
-                                    />
-                                <br />
-
-                                {
-                                    showPaymentDateSection &&
-                                    (
-                                        <div>
-
-
-                                            <DateInput
-                                                errors={errors}
-                                                register={register}
-                                                name={"paymentDate"}
-                                                isRequired={true}
-                                                label={"Paying Date"}
-                                                defaultValue={new Date(paymentDetails?.paymentDate  || new Date()).toLocaleDateString("en-CA")}
-                                            />
-                                            <br />
-                                        </div>
-                                    )
-                                }
-
-                                
-
-                                    <SelectInput
-                                        defaultValue={paymentDetails?.paymentStatus}
-                                        options={paymentStatusOptions}
-                                        error={errors}
-                                        label={"Payment Status"}
-                                        name={"paymentStatus"}
-                                        register={register}
-                                        placeholder='Select if patient payment pending or paid'
+                                        label={"Paying Date"}
+                                        defaultValue={new Date(paymentDetails?.paymentDate || new Date()).toLocaleDateString("en-CA")}
                                     />
                                     <br />
+                                </div>
+                            )
+                        }
 
-                            </div>
-                        </section>
+
+
+                        <SelectInput
+                            defaultValue={paymentDetails?.paymentStatus || "paid"}
+                            options={paymentStatusOptions}
+                            error={errors}
+                            label={"Payment Status"}
+                            name={"paymentStatus"}
+                            register={register}
+                            placeholder='Select if patient payment pending or paid'
+                        />
+                        <br />
+
+                    </div>
+                </section>
 
 
 

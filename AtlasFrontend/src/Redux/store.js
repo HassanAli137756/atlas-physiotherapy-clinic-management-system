@@ -2,6 +2,7 @@ import {configureStore} from '@reduxjs/toolkit'
 import { userReducer } from './userSlice'
 import { searcherReducer } from './searcherSlice'
 import { packageSearcherReducer } from './packageSearcherSlice'
+import { paymentSearcherReducer } from './paymentSearcherSlice'
 
 
 
@@ -12,6 +13,7 @@ const store = configureStore(
         userReducer: userReducer,
         searcherReducer: searcherReducer,
         packageSearcherReducer: packageSearcherReducer,
+        paymentSearcherReducer: paymentSearcherReducer,
     }
 }
 )

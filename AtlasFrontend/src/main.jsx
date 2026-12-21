@@ -61,6 +61,7 @@ import { BookPackage } from './components/BookPackage'
 import { PackageDetails } from './components/PackgeDetails'
 import { AddPackagePaymentForm } from './forms/AddPackagePayment'
 import { DeleteAppointment } from './components/GeneralComponents/DeleteAppointment'
+import { PaymentSearcher } from './components/PaymentSearcher'
 
 const router = createBrowserRouter(
 
@@ -81,6 +82,7 @@ const router = createBrowserRouter(
         <Route path="/package-searcher" element={<PackageSearcher />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/my-profile" element={<Profile />} />
+        <Route path="/payment-searcher" element={<PaymentSearcher />} />
         
       </Route>
 
@@ -140,7 +142,7 @@ const router = createBrowserRouter(
 
         <Route path="/receptionist-appointment" element={<ReceptionistAppointments />} />
         <Route  path="/receptionist-home" element={<ReceptionistHome />} />
-        <Route path="/receptionist-payment" element={<ReceptionistPayments />} />
+        
 
       </Route>
 

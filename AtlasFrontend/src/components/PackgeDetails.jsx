@@ -177,6 +177,7 @@ return (
               doctor: data?.doctor?._id,
               forSession: data?.forSession,
               packageId: data?._id,
+              generalPatientInfo: data?.generalPatientInfo
             }}
               payments={data?.payments}
             />

@@ -39,7 +39,7 @@ export function DoctorList(
     useEffect(() => {
         if (data?.DBDoctors?.length > 0) {
             const readyDoctors = data?.DBDoctors.map(doc => ({ label: doc.fullName, value: doc?._id }))
-            setdoctorOptions([...readyDoctors, {value: " ", label: "For all doctors"}])
+            setdoctorOptions([{value: " ", label: "For all doctors"}, ...readyDoctors])
         }
 
         

@@ -1,11 +1,9 @@
 
-import mongoose from "mongoose";
-import { User } from "../../models/User.model.js";
 import { APIError } from '../../utils/apiError.js'
 import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
-import { Appointment } from "../../models/Appointment.model.js";
 import { Payment } from "../../models/Payment.model.js";
+import mongoose from 'mongoose';
 
 
 const receptionistPaymentDetails = asyncHandler(async (req, res) => {
@@ -16,7 +14,16 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
             ending
         } = req?.body
 
+    const name = req?.body?.name
+    const email = req?.body?.email
+    const cellNo= req?.body?.cellNo
+    const doctor = req?.body?.doctor
+    const forSession = req?.body?.forSession
+    const status = req?.body?.status
+    const paymentStatus = req?.body?.paymentStatus
+    const userProfileId = req?.body?.userProfileId
 
+    
 
 
     if (!requester?._id) {
@@ -26,6 +33,52 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
     if (!ending || !starting) {
         throw new APIError(400, "Please provide starting and ending dates")
     }
+
+    const options = {}
+
+
+    if( (name?.trim || email?.trim  || cellNo?.trim) && requester?.role !== "patient"  )
+    {
+        console.log("YES FIELDS ARE PROVIDED");
+        
+
+        if(name?.length > 0)
+        {
+            options["generalPatientInfo.patientName"] = {$regex: name, $options: "i"}
+        }
+
+        if(email?.length > 0)
+        {
+            options["generalPatientInfo.email"] = {$regex: email, $options: "i"} 
+        }
+
+        if(cellNo?.length > 0)
+        {
+            options["generalPatientInfo.cellNo"] = cellNo
+        }
+
+    }
+
+    if(doctor?.length > 0)
+    {
+        options.doctor = new mongoose.Types.ObjectId(doctor)
+    }
+
+    if(forSession?.length > 0)
+    {
+        options.forSession = forSession
+    }
+
+    if(userProfileId?.length > 0)
+    {
+        options.userProfile = userProfileId
+    }
+
+    if(paymentStatus?.length > 0)
+    {
+        options.paymentStatus = paymentStatus
+    }
+   
 
     const input = new Date().toLocaleDateString("en-CA")
     const now = new Date()
@@ -49,16 +102,16 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
     console.log("todayEndingDate: ", todayEndingDate);
     console.log("GeneralStartingDate: ", starting, GeneralStartingDate);
     console.log("GeneralEndingDate: ", ending, GeneralEndingDate);
-    console.log("monthlyStartingDate: ", monthlyStartingDate);
+    console.log("monthlyStartingDate: ", input, monthlyStartingDate);
     console.log("monthlyEndingDate: ", monthlyEndingDate);
-    console.log("endingInput: ", new Date("31/10/26"), ending);
+    console.log("options: ", options);
 
 
 
     const paymentDetails = await Payment.aggregate(
         [
             {
-                $match: {}
+                $match: options
             },
             {
                 $lookup:

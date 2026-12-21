@@ -62,10 +62,9 @@ const Header = ({
           [
             { label: "Home", to: "/receptionist-home" },
             { label: "Appointments", to: "/receptionist-appointment" },
-            { label: "Payments", to: "/receptionist-payment" },
           ]
         )
-        navigate("/receptionist-payment")
+        navigate("/payment-searcher")
 
       }
 
@@ -73,6 +72,10 @@ const Header = ({
         (
           [
             ...prev, 
+            { 
+              label: "Payment", 
+              to: "/payment-searcher" 
+            },
             { 
               label: "Searcher", 
               to: "/appointment-searcher" 

@@ -273,6 +273,12 @@ const addAppointment = asyncHandler( async (req, res) =>
         
     const paymentDoc = await Payment.create(
     {
+        generalPatientInfo: 
+        {
+            cellNo: cellNo?.replace("-", ""),
+            email,
+            patientName
+        },
         userProfile: profileId,
         paymentWay,
         appointmentId: newAppointment._id,

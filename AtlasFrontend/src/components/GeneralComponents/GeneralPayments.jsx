@@ -76,60 +76,6 @@ const GeneralPayments = (
       </div>
     </div>
 
-    {/* Date Filters */}
-    <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
-      <div className="mb-4 flex items-center gap-2">
-        <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
-          <CalendarDays size={18} />
-        </div>
-
-        <div>
-          <h2 className="font-semibold text-gray-900">
-            Payment Period
-          </h2>
-
-          <p className="text-xs text-gray-500">
-            Select dates to calculate payment records.
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <DateInput
-            label={"Starting Date"}
-            onChange={(d) => setStartingDate?.(d)}
-            defaultValue={startingDate}
-            max={endingDate}
-            
-            />
-          </div>
-
-          <div>
-            <DateInput
-            label={"Ending Date"}
-            onChange={(d) => setEndingDate?.(d)}
-            defaultValue={endingDate}
-            max={endingDate}
-            
-            />
-          </div>
-
-        </div>
-        <br />
-        <div className="flex justify-end">
-          <div>
-            <CustomButton
-              onClick={() => reload?.()}
-              classes="gap-2 px-6 py-2.5 text-white font-medium text-sm md:text-base"
-              name="Fetch Data"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
     {/* Summary Cards */}
     <div className="grid grid-cols-1 gap-4 ">
       {summaryCards.map((card) => {

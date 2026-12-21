@@ -23,9 +23,18 @@ const addPackagePayment = asyncHandler(async (req, res) => {
         }
             = req.body
 
+    const generalPatientInfo = req?.body?.generalPatientInfo || null
+
+
+
     if (Number(paid) <= 0 || Number(payable) <= 0) {
         throw new APIError(400, "Please provide payable and paid ammount")
+
+
     }
+
+    console.log("body: ", req?.body);
+    
 
     if (Number(paid) > Number(payable)) {
         throw new APIError(400, "Paid ammount can't be greater than payable ammount")
@@ -45,6 +54,10 @@ const addPackagePayment = asyncHandler(async (req, res) => {
     ) {
         throw new APIError(400, "Please provide all required fields")
     }
+    if(!generalPatientInfo) 
+        {
+        throw new APIError(400, "Please provide all required fields")
+    }
 
 
     const DBPackage = await Package
@@ -62,7 +75,6 @@ const addPackagePayment = asyncHandler(async (req, res) => {
 
             DBPackage.payments.map(pay => totalPaid += Number(pay.paid))
 
-            console.log("totalPaid", totalPaid);
 
 
             if (totalPaid > Number(DBPackage.payable)) {
@@ -74,6 +86,7 @@ const addPackagePayment = asyncHandler(async (req, res) => {
 
     const newPayment = await Payment.create(
         {
+            generalPatientInfo,
             demandingDate,
             doctor,
             forSession,
