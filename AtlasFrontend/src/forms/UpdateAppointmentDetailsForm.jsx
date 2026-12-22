@@ -84,7 +84,7 @@ function UpdateAppointmentDetailsForm(
     const [msg, setMsg] = useState("");
     const navigate = useNavigate();
     let { data, error, loading, request, setError, setData, setLoading } = useAxios();
-    const [showPaymentDateSection, setShowPaymentDateSection] = useState(false)
+    const [showPaymentDateSection, setShowPaymentDateSection] = useState(appointmentDetails?.paid > 0 ? true : false)
 
     const removeMsg = (isNavigate) => {
         setTimeout(() => {
@@ -338,7 +338,7 @@ function UpdateAppointmentDetailsForm(
                                     <br />
 
                                     <DateInput
-                                        defaultValue={new Date(appointmentDetails?.demandingDate).toLocaleDateString("en-CA")}
+                                        defaultValue={new Date(appointmentDetails?.demandingDate || new Date()).toLocaleDateString("en-CA")}
                                         errors={errors}
                                         register={register}
                                         name={"demandingDate"}
@@ -359,7 +359,8 @@ function UpdateAppointmentDetailsForm(
                                                 name={"paymentDate"}
                                                 isRequired={true}
                                                 label={"Paying Date"}
-                                                defaultValue={new Date(appointmentDetails?.paymentDate).toLocaleDateString("en-CA")}
+                                                defaultValue={new Date(appointmentDetails?.payingDate
+                                                    || new Date()).toLocaleDateString("en-CA")}
                                             />
                                             <br />
                                         </div>

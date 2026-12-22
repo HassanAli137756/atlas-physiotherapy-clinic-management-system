@@ -19,7 +19,6 @@ const generateTimes = (appointmentRawDate, appointmentRawTime) =>
     const appointmentDate = new Date(appointmentRawDate)
     const [hours, minutes] = appointmentRawTime.split(":").map(field => field)
 
-    console.log("appointmentDate", appointmentDate);
     
 
     appointmentDate.setHours(hours ? Number(hours) + 12 : 0, Number(minutes) || 0, 0, 0)
@@ -60,6 +59,9 @@ const addAppointment = asyncHandler( async (req, res) =>
     const paymentDemandingDate = req?.body?.paymentDemandingDate || new Date()
     const paymentPayingDate = req?.body?.paymentPayingDate
 
+
+    console.log("req.body: ", req.body);
+    
     
 
     const creater = req.user
@@ -98,9 +100,7 @@ const addAppointment = asyncHandler( async (req, res) =>
     const endingDate = new Date(input + "T23:59:59.999Z");
 
 
-    console.log("Starting:", startingDate);
 
-    console.log("Ending:", endingDate);
 
 
     const existingBooking = await Appointment.find(
@@ -131,7 +131,6 @@ const addAppointment = asyncHandler( async (req, res) =>
 
     const bookingDate = new Date(date)
 
-    console.log("profileId", profileId);
     
 
     const DBPendingPackage = await Package
@@ -176,7 +175,6 @@ const addAppointment = asyncHandler( async (req, res) =>
     {
 
 
-        console.log("bookingDate: ", bookingDate, date);
         
 
         if (!DBDoctor?.doctorField?.onDuty) {
@@ -209,11 +207,6 @@ const addAppointment = asyncHandler( async (req, res) =>
 
   
     const {cancellTimeLine, sessionTimeLine, updationTimeLine} = generateTimes(date, time)
-    
-    console.log("cancellingTime", cancellTimeLine);
-    console.log("sessionTimeLine", sessionTimeLine);
-    console.log("updationTimeLine", updationTimeLine);
-    
 
 
     if((!cancellTimeLine || !sessionTimeLine ) && !isForRecord)
@@ -270,9 +263,13 @@ const addAppointment = asyncHandler( async (req, res) =>
 
     if(paid > 0 || !DBPendingPackage?._id)
     {
+
+        console.log("Yes executing");
+        
         
     const paymentDoc = await Payment.create(
     {
+        
         generalPatientInfo: 
         {
             cellNo: cellNo?.replace("-", ""),

@@ -49,6 +49,10 @@ const paymentStatusOptions =
             value: "pending"
         },
         {
+            label: "Partial",
+            value: "partial"
+        },
+        {
             label: "Paid",
             value: "paid"
         }

@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { SelectInput } from '../utils/CustomSelectInput'
 import { ScreenBlankError } from '../utils/ScreenBlankError'
 import { CalendarDays, Clock3, CreditCard } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 const sessionTypes =
     [
         {
@@ -49,6 +50,10 @@ const paymentStatusOptions =
             value: "pending"
         },
         {
+            label: "Partial",
+            value: "partial"
+        },
+        {
             label: "Paid",
             value: "paid"
         }
@@ -57,7 +62,6 @@ const paymentStatusOptions =
 
 function PackageForm(
     {
-        isGeneralFieldsDisable=false,        
         isForUpdation=false,
         providedDoctor,
         doctorsList = [],
@@ -76,15 +80,19 @@ function PackageForm(
     const [doctor, setDoctors] = useState([])
     const [date, setDate] = useState(new Date().toLocaleDateString("en-CA"))
     let { data, error, loading, request, setError } = useAxios()
+    const navigate = useNavigate()
 
 
 
 
-
-    const removeMsg = () => {
+    const removeMsg = (time=500 , isNavigate=false) => {
         setTimeout(() => {
-            setMsg("")
-        }, 500);
+        setMsg("")
+        if(isNavigate)
+        {
+            navigate("/book-appointment", {state: {...state, doctorId: selectedDoctor}})
+        }
+        }, time);
     }
 
     const handlePackageSubmission = async (formData) => {
@@ -100,14 +108,14 @@ function PackageForm(
 
         if (!profileId && !isForUpdation) {
             setError("Please provide user profile id")
-            return;
+            return;Payment 
         }
 
         
 
         if (isForUpdation && !packageId) {
             setError("Please provide package id")
-            return;
+            return; 
         }
 
 
@@ -143,9 +151,10 @@ function PackageForm(
         if (!(doctor.length > 0)) {
             const readyDoctors = doctorsList.map(doc => ({ value: doc?._id, label: doc?.fullName }))
             setDoctors(readyDoctors)
-
-
         }
+
+
+
     }, [doctorsList, selectedDoctor])
 
 
@@ -153,7 +162,9 @@ function PackageForm(
 
         if (!loading && data) {
             setMsg(isForUpdation ? "Successfully updated package" : "Package booked successfully")
-            removeMsg()
+            removeMsg(isForUpdation ? 500  : 1500, isForUpdation ? false : true)
+
+            
 
 
         }
@@ -276,6 +287,7 @@ function PackageForm(
                     {
                         doctor?.length > 0 &&
                         <SelectInput
+                            onChange={(d) => setSelectedDoctor(d)}
                             defaultValue={providedDoctor}
                             options={doctor}
                             error={errors}

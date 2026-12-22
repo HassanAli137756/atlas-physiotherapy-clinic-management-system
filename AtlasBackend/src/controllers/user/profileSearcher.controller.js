@@ -21,12 +21,12 @@ const profileSearcher = asyncHandler( async (req, res) =>
 
     if(name?.length > 0)
     {
-        options.name = {$regex: name, $options: "i"}
+        options.name = {$regex: name?.trim(), $options: "i"}
     }
 
     if(cellNo?.length > 0)
     {
-        options.cellNo = cellNo
+        options.cellNo = {$regex: cellNo?.trim(), $options: "i"}
     }
 
 

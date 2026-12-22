@@ -12,6 +12,98 @@ import { useNavigate } from 'react-router-dom'
 import { Clock3 } from 'lucide-react'
 
 
+const timesOptions =
+    [
+        {
+            label: "10:00:AM",
+            value: "10:00:AM"
+        },
+        {
+            label: "10:00:AM",
+            value: "10:30:AM"
+        },
+        {
+            label: "11:00:AM",
+            value: "11:00:AM"
+        },
+        {
+            label: "11:30:AM",
+            value: "11:30:AM"
+        },
+        {
+            label: "12:00:PM",
+            value: "12:00:PM"
+        },
+        {
+            label: "12:30:PM",
+            value: "12:30:PM"
+        },
+        {
+            label: "01:00:PM",
+            value: "01:00:PM"
+        },
+        {
+            label: "01:30:PM",
+            value: "01:30:PM"
+        },
+        {
+            label: "02:00:PM",
+            value: "02:00:PM"
+        },
+        {
+            label: "02:30:PM",
+            value: "02:30:PM"
+        },
+        {
+            label: "03:00:PM",
+            value: "03:00:PM"
+        },
+        {
+            label: "03:30:PM",
+            value: "03:30:PM"
+        },
+        {
+            label: "04:00:PM",
+            value: "04:00:PM"
+        },
+        {
+            label: "04:30:PM",
+            value: "04:30:PM"
+        },
+        {
+            label: "05:00:PM",
+            value: "05:00:PM"
+        },
+        {
+            label: "05:30:PM",
+            value: "05:30:PM"
+        },
+        {
+            label: "06:00:PM",
+            value: "06:00:PM"
+        },
+        {
+            label: "06:30:PM",
+            value: "06:30:PM"
+        },
+        {
+            label: "07:00:PM",
+            value: "07:00:PM"
+        },
+        {
+            label: "07:30:PM",
+            value: "07:30:PM"
+        },
+        {
+            label: "08:00:PM",
+            value: "08:00:PM"
+        },
+        {
+            label: "08:30:PM",
+            value: "08:30:PM"
+        }
+    ]
+
 function UpdateAppointmentTimeForm(
     {
         appointmentDetails = {},
@@ -102,15 +194,15 @@ function UpdateAppointmentTimeForm(
                     loading &&
                     (<Loading />)
                 }
-
-                <TextInput
-                    defaultValue={appointmentDetails?.time}
-                    errors={errors}
-                    name={"time"}
-                    register={register}
-                    lable='Time'
-                    placeholder="Enter time in format XX:XX:PM"
-                />
+                <SelectInput
+                defaultValue={appointmentDetails?.time}
+                options={timesOptions}
+                error={errors}
+                label={"Select Time"}
+                name={"time"}
+                register={register}
+                placeholder='Please enter time according to time format of all appointments'
+            />
 
                 <br />
 

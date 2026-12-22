@@ -27,7 +27,7 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
 
     const requester = req.user
 
-    console.log("Body: ", req.body);
+    console.log("Body: ", paymentDate);
 
 
     if (!appointmentId) {
@@ -120,6 +120,9 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
         DBPayment.paymentWay = paymentWay || DBPayment.paymentWay
 
 
+
+        console.log("DBPayment before saving", DBPayment);
+        
 
 
         await DBPayment.save({ validateBeforeSave: false })

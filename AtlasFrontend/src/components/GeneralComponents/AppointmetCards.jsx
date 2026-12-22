@@ -104,7 +104,7 @@ export function AppointmentCards(
             paid: appointment?.paymentId?.paid,
             paymentWay: appointment?.paymentId?.paymentWay,
             demandingDate: appointment?.paymentId?.demandingDate,
-            payingDate: appointment?.paymentId?.payingDate,
+            payingDate: appointment?.paymentId?.paymentDate,
             payable: appointment?.paymentId?.payable,
             forSession: appointment.forSession,
             day: new Date(appointment?.times?.date).toLocaleDateString("en-US", { "weekday": "long" }).toLowerCase(),

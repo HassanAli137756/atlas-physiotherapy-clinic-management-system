@@ -94,7 +94,7 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
     let monthlyEndingDate = new Date(input + "T23:59:59.999Z");
 
 
-    monthlyStartingDate.setDate(0)
+    monthlyStartingDate.setDate(1)
     monthlyEndingDate.setFullYear(now.getFullYear(), now.getMonth() + 1, 0)
 
 

@@ -47,8 +47,8 @@ const treatmentStatusOptions =
         label: "For both pending and done"
       },
       {
-        value: "done",
-        label: "Done"
+        value: "completed",
+        label: "Completed"
       },
       {
         value: "pending",
