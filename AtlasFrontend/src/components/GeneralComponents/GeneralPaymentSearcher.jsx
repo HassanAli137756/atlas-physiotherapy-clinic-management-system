@@ -77,9 +77,9 @@ const GeneralPaymentSearcher = (
 
 
   const searchingFields = useSelector(state => state.paymentSearcherReducer.paymentSearchingFields)
-
-  const [startingDate, setStartingDate] = useState(searchingFields?.starting || startingDefault.toLocaleDateString('en-CA'));
-  const [endingDate, setEndingDate] = useState(searchingFields?.ending || endingDefault.toLocaleDateString('en-CA'));
+  const now = new Date().toLocaleDateString("en-CA")
+  const [startingDate, setStartingDate] = useState(now);
+  const [endingDate, setEndingDate] = useState(now);
   const navigate = useNavigate()
 
 
@@ -308,14 +308,14 @@ const GeneralPaymentSearcher = (
               <DateInput
                 max={endingDate}
                 label={"Starting Date"}
-                defaultValue={startingDate}
+                defaultValue={now}
                 onChange={(date) => setStartingDate(date)}
               />
 
               <DateInput
                 min={startingDate}
                 label={"Ending Date"}
-                defaultValue={endingDate}
+                defaultValue={now}
                 onChange={(date) => setEndingDate(date)}
               />
 
