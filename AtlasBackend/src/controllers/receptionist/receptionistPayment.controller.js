@@ -371,6 +371,7 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
                                 }
                             }
                         ],
+
                     todaysPaid:
                         [
                             {
@@ -397,6 +398,7 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
                                 }
                             }
                         ],
+                        
                     todayPendingPayment:
                         [
                             {

@@ -13,7 +13,6 @@ const packageSearcher = asyncHandler( async (req, res) =>
     const forSession = req?.body?.forSession
     const status = req?.body?.status
     const starting = req?.body?.starting
-    const ending = req?.body?.ending
     const paymentStatus = req?.body?.paymentStatus
     const userProfileId = req?.body?.userProfileId
 

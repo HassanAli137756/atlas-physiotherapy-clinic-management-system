@@ -195,6 +195,11 @@ const PackageGeneralSearcher = (
     }
 
 
+    targettedFields = 
+    {
+      ...targettedFields,
+      status: "pending"
+    }
 
 
     await request("/package/package-searcher", "post", targettedFields)
@@ -401,7 +406,7 @@ const PackageGeneralSearcher = (
 
             <div className="min-w-0">
               <SelectInput
-                defaultValue={packageSearcherReducer?.status}
+                defaultValue={"pending"}
                 isRequired={false}
                 label="Treatment Status"
                 name="status"

@@ -65,6 +65,7 @@ import { PaymentSearcher } from './components/PaymentSearcher'
 import { DoctorBasedPaymentSearcher } from './components/DoctorBasedPaymentSearcher'
 import { ExpenseAdditionAndUpdation } from './components/ExpenseAdditionAndUpdation'
 import { ExpenseTracker } from './components/ExpenseTracker'
+import { DeleteExpense } from './components/GeneralComponents/DeleteExpense'
 
 const router = createBrowserRouter(
 
@@ -99,6 +100,7 @@ const router = createBrowserRouter(
         <Route path="/doctor-based-payment-searcher" element={<DoctorBasedPaymentSearcher />} />
         <Route path="/expense-addition-updation" element={<ExpenseAdditionAndUpdation />} />
         <Route path="/expense-tracker" element={<ExpenseTracker />} />
+        <Route path="/delete-expense" element={<DeleteExpense />} />
         
       </Route>
 

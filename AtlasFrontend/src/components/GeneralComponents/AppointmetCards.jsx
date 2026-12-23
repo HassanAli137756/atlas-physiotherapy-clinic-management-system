@@ -46,7 +46,7 @@ export function AppointmentCards(
             {header}
           </h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 hidden sm:block text-sm text-gray-500">
             {message}
           </p>
           <br />

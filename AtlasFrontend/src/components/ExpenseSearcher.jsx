@@ -228,6 +228,7 @@ const ExpenseSearcher = () => {
             {/* <br /> */}
 
         </div>
+        
         {
           error?.length > 0 &&
           <div >

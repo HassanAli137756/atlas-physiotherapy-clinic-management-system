@@ -209,24 +209,14 @@ const GeneralPaymentSearcher = (
   return (
     <div>
 
+      <GeneralPayments
+      />
+
 
       {
         !loading && data &&
         <div>
-          <GeneralPayments
-            endingDate={endingDate}
-            startingDate={startingDate}
-            setStartingDate={(date) => setStartingDate(date)}
-            setEndingDate={(date) => setEndingDate(date)}
-            isReceptionist={true}
 
-
-            monthlyPaid={data?.monthlyPaid?.paidAmount || 0}
-
-            todaysPaid={data?.todaysPaid?.paidAmount || 0}
-            todayPendingPayment={data?.todayPendingPayment?.pendingAmount || 0}
-
-          />
 
           <br />
 
@@ -255,7 +245,7 @@ const GeneralPaymentSearcher = (
               <h2 className="text-lg font-bold tracking-tight text-gray-900">
                 Advanced Search
               </h2>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 hidden sm:block text-sm text-gray-500">
                 Apply filters to find the records you need.
               </p>
             </div>
@@ -452,7 +442,7 @@ const GeneralPaymentSearcher = (
               Search Records
             </button>
           </div>
-        
+
         </form>
       </section>
       <br />

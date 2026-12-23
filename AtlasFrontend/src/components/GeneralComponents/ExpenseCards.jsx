@@ -8,7 +8,7 @@ import {
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-const ExpenseCards = ({ expenses = [], onEdit, onDelete }) => {
+const ExpenseCards = ({ expenses = []}) => {
 
     const navigate = useNavigate()
 
@@ -109,7 +109,7 @@ const ExpenseCards = ({ expenses = [], onEdit, onDelete }) => {
 
                 <button
                   type="button"
-                  onClick={() => onDelete?.(expense._id)}
+                  onClick={() => navigate("/delete-expense", {state: expense})}
                   className="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
                   title="Delete Expense"
                 >

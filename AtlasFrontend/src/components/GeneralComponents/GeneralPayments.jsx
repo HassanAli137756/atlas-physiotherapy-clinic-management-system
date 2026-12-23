@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CalendarDays,
   CircleDollarSign,
@@ -8,45 +8,75 @@ import {
 import {CustomButton} from "../../utils/CustomButton";
 import {DateInput} from "../../utils/DateInput";
 import { useNavigate } from "react-router-dom";
+import { useAxios } from "../../useAxios";
 
-const GeneralPayments = (
-  {
-    
-    
-    monthlyPaid = 0,
-    
-    todaysPaid = 0,
-    todayPendingPayment = 0,
+const GeneralPayments = () => {
 
-  }
-) => {
-
-  const summaryCards = [
-
-    {
-      title: "Today's Payment",
-      value: todaysPaid,
-      description: "Collected today",
-      icon: CircleDollarSign,
-      iconStyle: "bg-blue-50 text-blue-600",
-    },
-    {
-      title: "Pending Today's Payment",
-      value: todayPendingPayment,
-      description: "Still pending today",
-      icon: Clock3,
-      iconStyle: "bg-amber-50 text-amber-600",
-    },
-    {
-      title: "Monthly Payment",
-      value: monthlyPaid,
-      description: "Total collected this month",
-      icon: WalletCards,
-      iconStyle: "bg-emerald-50 text-emerald-600",
-    },
-  ];
+  const [summaryCards, setSummeryCards] = useState([])
 
   const navigate = useNavigate()
+
+  
+  let { data, error, loading, request, setError } = useAxios()
+ 
+  
+
+  const fetchPayments = async () => {
+
+    
+
+    await request("/receptionist/get-short-payment-summery")
+
+    
+
+  }
+
+  useEffect(() => {
+    fetchPayments()
+  }, [])
+
+
+  useEffect(() => {
+    
+    if(!loading && data)
+    {
+      console.error("data in GeneralPayments", data?.monthlyPaid?.paidAmount);
+      
+      setSummeryCards(
+        [
+
+
+          {
+            title: "Today's Payment",
+            value: data?.todaysPaid?.paidAmmount || 0,
+            description: "Collected today",
+            icon: CircleDollarSign,
+            iconStyle: "bg-blue-50 text-blue-600",
+          },
+          {
+            title: "Pending Today's Payment",
+            value: data?.todayPendingPayment?.pendingAmmount || 0,
+            description: "Still pending today",
+            icon: Clock3,
+            iconStyle: "bg-amber-50 text-amber-600",
+          },
+          {
+            title: "Monthly Payment",
+            value: data?.monthlyPaid?.paidAmmount || 0,
+            description: "Total collected this month",
+            icon: WalletCards,
+            iconStyle: "bg-emerald-50 text-emerald-600",
+          },
+
+        ]
+      )
+    }
+    
+  }, [data && loading])
+
+
+  console.log("");
+  
 
 
 
@@ -62,7 +92,7 @@ const GeneralPayments = (
           Payments
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 hidden sm:block text-sm text-gray-500">
           Track daily, pending, and monthly payments across all doctors.
         </p>
       </div>
@@ -77,7 +107,7 @@ const GeneralPayments = (
 
     {/* Summary Cards */}
     <div className="grid grid-cols-1 gap-4 ">
-      {summaryCards.map((card) => {
+      {summaryCards?.map((card) => {
         const Icon = card.icon;
 
         return (

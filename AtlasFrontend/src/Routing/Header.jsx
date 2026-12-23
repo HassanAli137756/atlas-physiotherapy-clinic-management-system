@@ -12,7 +12,6 @@ const Header = ({
   
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const [navLinks, setNavLinks] = useState([])
   const navigate = useNavigate()
 
@@ -64,7 +63,7 @@ const Header = ({
             { label: "Appointments", to: "/receptionist-appointment" },
           ]
         )
-        navigate("/receptionist-home")
+        navigate("/payment-searcher")
 
       }
 

@@ -30,14 +30,14 @@ function SessionBasedPaymentDetails(
 
     return (
         <div><div className="rounded-2xl border border-gray-100 bg-white shadow-sm">
-            <div className="border-b flex justify-between border-gray-100 p-5 sm:p-6">
+            <div className="border-b grid sm:flex sm:justify-between border-gray-100 p-5 sm:p-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 className="text-lg font-semibold text-gray-900">
                             Payment Period Summary
                         </h2>
 
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 hidden sm:block text-sm text-gray-500">
                             Complete payment period summary of all types of sessions.
                         </p>
                     </div>

@@ -2,8 +2,10 @@ import { Plus } from 'lucide-react'
 import React from 'react'
 import { ExpenseForm } from '../forms/ExpenseForm'
 import { ExpenseSearcher } from './ExpenseSearcher'
+import { useNavigate } from 'react-router-dom'
 
 function ExpenseTracker() {
+  const navigate = useNavigate()
   return (
     <div>
 <div className="space-y-5">
@@ -20,6 +22,7 @@ function ExpenseTracker() {
     </div>
 
     <button
+    onClick={() => navigate("/expense-addition-updation")}
       className="flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 transition"
     >
       <Plus size={17} />

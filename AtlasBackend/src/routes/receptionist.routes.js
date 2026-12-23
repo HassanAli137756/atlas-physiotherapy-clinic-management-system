@@ -5,6 +5,7 @@ import { receptionistHomeDetails } from '../controllers/receptionist/receptionis
 import { receptionistAppointmentDetails } from '../controllers/receptionist/receptionistAppointment.controller.js'
 import { receptionistPaymentDetails } from '../controllers/receptionist/receptionistPayment.controller.js'
 import { receptionistDoctorWiesePayment } from '../controllers/receptionist/receptionistDoctorWisePayment.controller.js'
+import { shortPaymentSummery } from '../controllers/receptionist/shortPaymentSummer.controller.js'
 
 const receptionistRouter = express.Router()
 
@@ -19,7 +20,11 @@ receptionistRouter.route("/get-appointments-details").get(authMiddleware, verify
 
 receptionistRouter.route("/get-payment-details").post(authMiddleware, verifyRole("receptionist"), receptionistPaymentDetails)
 
+
 receptionistRouter.route("/get-doctor-based-payment-details").post(authMiddleware, receptionistDoctorWiesePayment)
+
+
+receptionistRouter.route("/get-short-payment-summery").get(authMiddleware, shortPaymentSummery)
 
 
 export {receptionistRouter}
