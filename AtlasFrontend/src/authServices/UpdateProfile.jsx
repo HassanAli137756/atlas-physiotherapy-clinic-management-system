@@ -1,9 +1,6 @@
 import React from "react";
-import { UpdatePassword } from "./UpdatePassword";
-import { UpdatePasswordForm } from "../forms/UpdatePasswordForm";
 import { UpdateProfileForm } from "../forms/UpdateProfileForm";
 import { useSelector } from "react-redux";
-import { ScreenBlankError } from "../utils/ScreenBlankError";
 import { ErrorMessage } from "../utils/ErrorMessage";
 
 

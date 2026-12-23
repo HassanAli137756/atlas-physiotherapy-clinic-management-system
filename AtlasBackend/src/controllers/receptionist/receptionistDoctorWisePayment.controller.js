@@ -40,7 +40,7 @@ const receptionistDoctorWiesePayment = asyncHandler(async (req, res) => {
     let monthlyEndingDate = new Date(input + "T23:59:59.999Z");
 
 
-    monthlyStartingDate.setDate(0)
+    monthlyStartingDate.setDate(1)
     monthlyEndingDate.setFullYear(now.getFullYear(), now.getMonth() + 1, 0)
 
 
@@ -50,7 +50,6 @@ const receptionistDoctorWiesePayment = asyncHandler(async (req, res) => {
     console.log("GeneralEndingDate: ", ending, GeneralEndingDate);
     console.log("monthlyStartingDate: ", monthlyStartingDate);
     console.log("monthlyEndingDate: ", monthlyEndingDate);
-    console.log("endingInput: ", new Date("31/10/26"), ending);
 
 
 

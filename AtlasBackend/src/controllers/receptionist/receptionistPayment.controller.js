@@ -44,17 +44,17 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
 
         if(name?.length > 0)
         {
-            options["generalPatientInfo.patientName"] = {$regex: name, $options: "i"}
+            options["generalPatientInfo.patientName"] = {$regex: name?.trim(), $options: "i"}
         }
 
         if(email?.length > 0)
         {
-            options["generalPatientInfo.email"] = {$regex: email, $options: "i"} 
+            options["generalPatientInfo.email"] = {$regex: email?.trim(), $options: "i"} 
         }
 
         if(cellNo?.length > 0)
         {
-            options["generalPatientInfo.cellNo"] = cellNo
+            options["generalPatientInfo.cellNo"] = {$regex: cellNo?.trim(), $options: "i"} 
         }
 
     }
@@ -66,7 +66,7 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
 
     if(forSession?.length > 0)
     {
-        options.forSession = forSession
+        options.forSession = forSession?.trim()
     }
 
     if(userProfileId?.length > 0)
@@ -76,7 +76,7 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
 
     if(paymentStatus?.length > 0)
     {
-        options.paymentStatus = paymentStatus
+        options.paymentStatus = paymentStatus?.trim()
     }
    
 

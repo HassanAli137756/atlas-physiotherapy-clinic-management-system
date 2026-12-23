@@ -276,8 +276,8 @@ const GeneralPaymentSearcher = (
                   focus:outline-none focus:ring-2
                   focus:ring-emerald-500 focus:ring-offset-2
                   w-full sm:w-auto"
-                  name="Deep Searcher"
-                  onClick={() => navigate("/profile-searcher")}
+                  name="Doctor Payment Searcher"
+                  onClick={() => navigate("/doctor-based-payment-searcher")}
                 />
               </div>
             )
@@ -452,6 +452,7 @@ const GeneralPaymentSearcher = (
               Search Records
             </button>
           </div>
+        
         </form>
       </section>
       <br />

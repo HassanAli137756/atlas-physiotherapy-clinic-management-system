@@ -9,7 +9,7 @@ import {
   Sparkles,
   SyringeIcon,
 } from "lucide-react";
-import SessionBasedPaymentDetails from './SessionBasedPaymentDetails';
+import {SessionBasedPaymentDetails} from './SessionBasedPaymentDetails';
 function GeneralDoctorWisePayment(
 {
     isReceptionist = false,
@@ -145,6 +145,8 @@ function GeneralDoctorWisePayment(
                     </div>
                 </div>
             }
+
+<br />
 
             {/* Monthly Hisaab */}
 

@@ -4,6 +4,7 @@ import { verifyRole } from '../middlewares/verifyRole.middleware.js'
 import { receptionistHomeDetails } from '../controllers/receptionist/receptionistHome.controller.js'
 import { receptionistAppointmentDetails } from '../controllers/receptionist/receptionistAppointment.controller.js'
 import { receptionistPaymentDetails } from '../controllers/receptionist/receptionistPayment.controller.js'
+import { receptionistDoctorWiesePayment } from '../controllers/receptionist/receptionistDoctorWisePayment.controller.js'
 
 const receptionistRouter = express.Router()
 
@@ -17,6 +18,8 @@ receptionistRouter.route("/get-appointments-details").get(authMiddleware, verify
 
 
 receptionistRouter.route("/get-payment-details").post(authMiddleware, verifyRole("receptionist"), receptionistPaymentDetails)
+
+receptionistRouter.route("/get-doctor-based-payment-details").post(authMiddleware, receptionistDoctorWiesePayment)
 
 
 export {receptionistRouter}
