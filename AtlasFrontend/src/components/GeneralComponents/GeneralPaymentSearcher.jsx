@@ -463,6 +463,7 @@ const GeneralPaymentSearcher = (
 
 
           <SessionBasedPaymentDetails
+            expenseAmmount={data?.expenses?.ammount || 0}
             checkUpTotal={data?.checkUpTotal?.paidAmount || 0}
             cuppingTotal={data?.cuppingTotal?.paidAmount || 0}
             dryNeedlingTotal={data?.dryNeedlingTotal?.paidAmount || 0}

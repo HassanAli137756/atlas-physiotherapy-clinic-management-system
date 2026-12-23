@@ -63,6 +63,8 @@ import { AddPackagePaymentForm } from './forms/AddPackagePayment'
 import { DeleteAppointment } from './components/GeneralComponents/DeleteAppointment'
 import { PaymentSearcher } from './components/PaymentSearcher'
 import { DoctorBasedPaymentSearcher } from './components/DoctorBasedPaymentSearcher'
+import { ExpenseAdditionAndUpdation } from './components/ExpenseAdditionAndUpdation'
+import { ExpenseTracker } from './components/ExpenseTracker'
 
 const router = createBrowserRouter(
 
@@ -95,6 +97,8 @@ const router = createBrowserRouter(
         <Route path="/add-package-payment" element={<AddPackagePaymentForm />} />
         <Route path="/delete-appointment" element={<DeleteAppointment />} />
         <Route path="/doctor-based-payment-searcher" element={<DoctorBasedPaymentSearcher />} />
+        <Route path="/expense-addition-updation" element={<ExpenseAdditionAndUpdation />} />
+        <Route path="/expense-tracker" element={<ExpenseTracker />} />
         
       </Route>
 

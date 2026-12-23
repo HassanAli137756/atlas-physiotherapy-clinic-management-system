@@ -7,14 +7,11 @@ import {
 } from "lucide-react";
 import {CustomButton} from "../../utils/CustomButton";
 import {DateInput} from "../../utils/DateInput";
+import { useNavigate } from "react-router-dom";
 
 const GeneralPayments = (
   {
-    reload = null,
-    startingDate = new Date().toLocaleDateString("en-CA"),
-    endingDate = new Date().toLocaleDateString("en-CA"),
-    setStartingDate = null,
-    setEndingDate = null,
+    
     
     monthlyPaid = 0,
     
@@ -49,6 +46,8 @@ const GeneralPayments = (
     },
   ];
 
+  const navigate = useNavigate()
+
 
 
   const formatAmount = (amount) => Number(amount).toLocaleString("en-PK");
@@ -68,11 +67,11 @@ const GeneralPayments = (
         </p>
       </div>
 
-      <div className="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white px-4 py-2.5 shadow-sm">
-        <CalendarDays size={17} className="text-emerald-600" />
-        <span className="text-sm font-medium text-gray-600">
-          {new Date().toLocaleDateString("en-US", { dateStyle: "medium" })}
-        </span>
+      <div className="flex items-center gap-2">
+        <CustomButton
+        name="Add Expense"
+        onClick={() => navigate("/expense-addition-updation")}
+        />
       </div>
     </div>
 

@@ -13,11 +13,11 @@ const expenseSearcher = asyncHandler(async (req, res) => {
     const expenseType= req?.body?.expenseType
     const title= req?.body?.title
     const description= req?.body?.description
-    const expenseId= req?.body?.expenseId
     
     const options = {}
 
-    if(!startingDate || endingDate )
+
+    if(!startingDate || !endingDate )
     {
         throw new APIError(400, "Please provide starting and ending dates")
     }
@@ -25,17 +25,17 @@ const expenseSearcher = asyncHandler(async (req, res) => {
 
     if(expenseType?.length > 0)
     {
-        options["expenseType"] = {$regex: expenseType?.trim(), $options: "i"}
+        options["expenseType"] = expenseType?.trim()
     }
     
     if(description?.length > 0)
     {
-        options["expenseType"] = {$regex: description?.trim(), $options: "i"}
+        options["description"] = {$regex: description?.trim(), $options: "i"}
     }
     
     if(title?.length > 0)
     {
-        options["expenseType"] = {$regex: title?.trim(), $options: "i"}
+        options["title"] = {$regex: title?.trim(), $options: "i"}
     }
     
 
@@ -53,7 +53,119 @@ const expenseSearcher = asyncHandler(async (req, res) => {
     }
 
 
-    const DBExpenses = await Expense.find(options)
+    console.log("options", options)
+
+    const DBExpenses = await Expense.aggregate(
+    [
+        {
+            $match:
+            {
+                ...options
+            }
+        },
+        {
+                $facet:
+                {
+
+
+                    /* 1 */
+                    expenseDocs:
+                        [
+                            {
+                                $match:
+                                {
+                                    
+                                }
+                            }
+                        ],
+
+                    overAllTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    ammount: { $sum: "$ammount" }
+                                }
+                            }
+                        ],
+
+                    /* 1 */
+                    clinicalTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$expenseType", "clinical"] },
+
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    ammount: { $sum: "$ammount" }
+                                }
+                            }
+                        ],
+                    nonClinicalTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$expenseType", "nonClinical"] },
+
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    ammount: { $sum: "$ammount" }
+                                }
+                            }
+                        ],
+
+                }
+            },
+
+        {
+            $addFields:
+            {
+                overAllTotal:
+                {
+                    $first: "$overAllTotal"
+                },
+                clinicalTotal:
+                {
+                    $first: "$clinicalTotal"
+                },
+                nonClinicalTotal:
+                {
+                    $first: "$nonClinicalTotal"
+                },
+            }
+        }
+    ]
+    )
 
     
     
@@ -61,7 +173,7 @@ const expenseSearcher = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully fetched expenses", DBExpenses)
+            new APIResponse(200, "Successfully fetched expenses", DBExpenses?.[0])
         )
 
 

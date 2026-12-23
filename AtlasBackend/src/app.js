@@ -9,6 +9,7 @@ import { adminRouter } from './routes/admin.routes.js'
 import { receptionistRouter } from './routes/receptionist.routes.js'
 import { packageRouter } from './routes/package.routes.js'
 import mongoose from 'mongoose'
+import { expenseRouter } from './routes/expense.routes.js'
 
 const app = express()
 
@@ -48,6 +49,8 @@ app.use("/physiotherapy/v1/admin", adminRouter)
 app.use("/physiotherapy/v1/receptionist", receptionistRouter)
 
 app.use("/physiotherapy/v1/package", packageRouter)
+
+app.use("/physiotherapy/v1/expense", expenseRouter)
 
 app.use(errorMiddleware)
 

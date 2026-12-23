@@ -15,7 +15,7 @@ function CustomButton(
         <button
             type={type}
             onClick={(e) => (onClick ? onClick() : null)}
-            className={` ${classes} ${isAllowedDefaultClasses ? "w-full h-12 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-semibold shadow shadow-emerald-700/20 transition duration-200" : null}`}
+            className={` ${classes} ${isAllowedDefaultClasses ? "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:w-auto" : null}`}
         >
             {name}
         </button>

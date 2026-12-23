@@ -64,7 +64,7 @@ const Header = ({
             { label: "Appointments", to: "/receptionist-appointment" },
           ]
         )
-        navigate("/doctor-based-payment-searcher")
+        navigate("/receptionist-home")
 
       }
 

@@ -4,6 +4,7 @@ import { APIResponse } from '../../utils/apiResponse.js'
 import { asyncHandler } from '../../utils/asyncHander.js'
 import { Payment } from "../../models/Payment.model.js";
 import mongoose from 'mongoose';
+import { Expense } from '../../models/Expense.model.js';
 
 
 const receptionistPaymentDetails = asyncHandler(async (req, res) => {
@@ -466,6 +467,30 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
         ]
     )
 
+    const expenseDetails = await Expense.aggregate(
+    [
+        {
+                $match:
+                {
+                    "spendingDate":
+                    {
+                        $gte: GeneralStartingDate,
+                        $lt: GeneralEndingDate,
+                    }
+                }
+            },
+            
+        {
+            $group:
+            {
+                _id: null,
+                ammount: {$sum: "$ammount"}
+            }
+        },
+       
+    ]
+    )
+
 
 
 
@@ -474,7 +499,7 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
         .status(200)
         .json(
             new APIResponse(200, "Successfully fetched payment details",
-                paymentDetails[0])
+                {...paymentDetails[0], expenses: expenseDetails?.[0]})
         )
 
 

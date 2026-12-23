@@ -28,6 +28,8 @@ const updateExpense = asyncHandler(async (req, res) => {
     }
 
 
+    console.log("req.body in updating expense: ", req.body);
+    
 
 
 
@@ -39,11 +41,14 @@ const updateExpense = asyncHandler(async (req, res) => {
         throw new APIError(400, "Expense does'nt exist in data base.")
     }
 
-    DBExpense?.ammount = Number(ammount) || DBExpense?.ammount
-    DBExpense?.spendingDate = spendingDate || DBExpense?.spendingDate
-    DBExpense?.expenseType = expenseType || DBExpense?.expenseType
-    DBExpense?.title = title || DBExpense?.title
-    DBExpense?.description = description || DBExpense?.description
+    DBExpense.ammount = Number(ammount) || DBExpense?.ammount,
+    DBExpense.spendingDate = spendingDate || DBExpense?.spendingDate
+    DBExpense.expenseType = expenseType || DBExpense?.expenseType
+    DBExpense.title = title || DBExpense?.title
+    DBExpense.description = description
+
+
+    DBExpense.save({validateBeforeSave: false})
 
 
     return res
