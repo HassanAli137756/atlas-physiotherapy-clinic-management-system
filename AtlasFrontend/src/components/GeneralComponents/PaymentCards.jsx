@@ -17,9 +17,9 @@ import { ErrorMessage } from "../../utils/ErrorMessage";
 
 const PackagePaymentHistory = (
   {
-    packageId="",
-    reFetcher=null,
-    packageDetails={},
+    packageId = "",
+    reFetcher = null,
+    packageDetails = {},
     payments = []
   }) => {
 
@@ -45,7 +45,7 @@ const PackagePaymentHistory = (
   const [msg, setMsg] = useState("");
 
 
-  
+
   const removeMsg = (isNavigate) => {
     setTimeout(() => {
       setMsg("");
@@ -56,36 +56,34 @@ const PackagePaymentHistory = (
 
   const deletePayment = async () => {
 
-    if(!deletingPaymentId )
-    {
+    if (!deletingPaymentId) {
       setMsg("Payment id is not provided.")
       removeMsg()
       return;
     }
 
 
-    
 
-    
+
+
     setDeleteClicked(false)
-    await request("/package/delete-package-payment", "post", {paymentId: deletingPaymentId})
+    await request("/package/delete-package-payment", "post", { paymentId: deletingPaymentId })
 
   }
-  
+
 
 
 
   useEffect(() => {
-    
-    if(!loading && data)
-    {
+
+    if (!loading && data) {
       setMsg("Successfully removed payment.")
 
       removeMsg(true)
 
     }
 
-    
+
 
 
 
@@ -118,7 +116,7 @@ const PackagePaymentHistory = (
         </div>
         <div>
           <CustomButton
-            onClick={() => navigate("/add-package-payment", {state: {paymentDetails: {...packageDetails}}})}
+            onClick={() => navigate("/add-package-payment", { state: { paymentDetails: { ...packageDetails } } })}
             classes="
                   flex-1
                   rounded-lg
@@ -153,15 +151,15 @@ const PackagePaymentHistory = (
 
 
 
-            {loading && 
-            (
-              
-              <div className="absolute inset-0 z-50  flex items-center justify-center bg-white/70 ">
-                <Loading
-                msg="Deleting Payment..."
-                />
-              </div>
-            )}
+            {loading &&
+              (
+
+                <div className="absolute inset-0 z-50  flex items-center justify-center bg-white/70 ">
+                  <Loading
+                    msg="Deleting Payment..."
+                  />
+                </div>
+              )}
 
 
             {msg?.length > 0 && (
@@ -173,7 +171,7 @@ const PackagePaymentHistory = (
                     <p className=" text-emerald-600 ">
                       {msg}
                     </p>
-                    
+
                   </div>
 
                 </div>
@@ -282,13 +280,13 @@ const PackagePaymentHistory = (
                     {
                       error.length > 0 && payment?._id == deletingPaymentId &&
                       <ErrorMessage
-                      message={error}
+                        message={error}
                       />
                     }
 
                     <span className={`w-fit flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${isPaid
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-amber-50 text-amber-700"
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-amber-50 text-amber-700"
                       }`}>
                       {isPaid ? (
                         <CheckCircle2 size={14} />

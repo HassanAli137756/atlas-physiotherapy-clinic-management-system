@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useDebugValue } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { AppointmentCard } from "../../utils/AppointmentCard";
 import { useSelector } from "react-redux";
+import { AppointmentCards } from "./AppointmetCards";
 
 
 
@@ -25,13 +26,14 @@ const GeneralAppointments = ({
 
   const 
   {
-    userDate
+    userData
   } = useSelector(state => state.userReducer.userInfo)
 
+  
 
   const quickActions = [
     {
-      path: userDate?.role == "patient" ? "/book-appointment" : "/appointment-searcher",
+      path: userData?.role == "patient" ? "/book-appointment" : "/appointment-searcher",
       title: "Book Appointment",
       description: "Create a new patient appointment",
       icon: Plus,
@@ -206,13 +208,15 @@ const GeneralAppointments = ({
           {/* Appointment List */}
           <div className="divide-y divide-gray-100">
 
-            {appointments.map((appointment) => (
-              <AppointmentCard
-                key={appointment._id}
-                appointment={appointment}
+            
+              <AppointmentCards
+              isDateShow={true}
+              isReceptionist={userData?.role == "receptionist" ? true : false}
+              showPackageDetailsbutton={true}
+                isBookingButtonShow={true}
+                appointments={appointments}
               />
-            ))}
-
+            
           </div>
 
         </section>

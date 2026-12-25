@@ -214,7 +214,6 @@ function AppointmentForm(
     const RTKUser = useSelector(state => state.userReducer.userInfo)
     const role = RTKUser?.userData?.role
     const { handleSubmit, formState: { errors }, register } = useForm()
-    const [showPaymentDateSection, setShowPaymentDateSection] = useState(false)
     const [selectedDoctor, setSelectedDoctor] = useState()
     const [msg, setMsg] = useState("")
     const [doctor, setDoctors] = useState([])
@@ -291,7 +290,6 @@ function AppointmentForm(
             date: new Date(date),
             profileId: profileId,
             isForRecord: bookingByDate,
-            paymentData: showPaymentDateSection ? formData.paymentData : null
 
         }
 
@@ -522,7 +520,6 @@ function AppointmentForm(
                                 <br />
 
                                 <TextInput
-                                    onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
                                     type='Number'
                                     isRequired={false}
                                     errors={errors}
@@ -555,10 +552,8 @@ function AppointmentForm(
                                 />
                                 <br />
 
-                                {
-                                    showPaymentDateSection &&
-                                    (
-                                        <div>
+                               
+                               <div>
 
 
                                             <DateInput
@@ -571,9 +566,7 @@ function AppointmentForm(
                                             />
                                             <br />
                                         </div>
-                                    )
-                                }
-
+                                        
 
                                 <SelectInput
                                     defaultValue='pending'

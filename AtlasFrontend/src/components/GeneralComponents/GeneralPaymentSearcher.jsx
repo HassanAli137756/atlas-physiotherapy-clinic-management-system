@@ -14,7 +14,6 @@ import { SessionBasedPaymentDetails } from "./SessionBasedPaymentDetails";
 import { GeneralPaymentCards } from "./GeneralPaymentCards";
 import { useNavigate } from "react-router-dom";
 import { DateInput } from "../../utils/DateInput";
-import { setFields } from "../../Redux/searcherSlice";
 import { GeneralPayments } from "./GeneralPayments";
 import { setPaymentSearchingFields } from "../../Redux/paymentSearcherSlice";
 

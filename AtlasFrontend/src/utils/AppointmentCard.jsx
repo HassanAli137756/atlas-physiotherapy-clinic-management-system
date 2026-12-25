@@ -12,11 +12,12 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import React from "react";
+import { AppointmentActions } from "../components/GeneralComponents/AppointmentActions";
 
 
 function AppointmentCard({ appointment }) {
   const isConfirmed = appointment.status === "done";
-  const isPaid = appointment?.paymentId?.paymentStatus == 'paid';
+  const isPaid = appointment?.isPackageSession ? true : appointment?.paymentId?.paymentStatus == 'paid';
 
   return (
     <div className="group p-5 transition duration-200 hover:bg-gray-50/60">
@@ -74,7 +75,9 @@ function AppointmentCard({ appointment }) {
               Paid
             </p>
 
-            <div className="flex justify-center items-center gap-1.5">
+            {
+              !appointment?.isPackageSession &&
+              <div className="flex justify-center items-center gap-1.5">
               <CircleDollarSign
                 className={`h-4 w-4 ${
                   isPaid ? "text-emerald-600" : "text-amber-500"
@@ -92,6 +95,7 @@ function AppointmentCard({ appointment }) {
 
               </div>
             </div>
+            }
           </div>
 
           {/* Status */}
@@ -120,13 +124,20 @@ function AppointmentCard({ appointment }) {
         </div>
 
         {/* ================= ACTION ================= */}
-        <button
-          type="button"
-          className="group/action flex w-full items-center justify-center gap-1.5 rounded-xl border border-gray-100 bg-white px-4 py-2.5 text-sm font-semibold text-gray-500 transition duration-200 hover:border-emerald-100 hover:bg-emerald-50 hover:text-emerald-600 lg:w-auto"
-        >
-          View
-          <ArrowRight className="h-4 w-4 transition group-hover/action:translate-x-1" />
-        </button>
+        <div className="grid grid-cols-1">
+          <div className="flex justify-end p-2.5">
+            <div className="relative">
+              
+                <div className="">
+                  <AppointmentActions
+                    appointmentDetails={appointment}
+                  />
+                </div>
+            </div>
+          </div>
+
+
+        </div>
 
       </div>
     </div>

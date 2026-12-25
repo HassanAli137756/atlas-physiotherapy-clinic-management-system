@@ -84,7 +84,6 @@ function UpdateAppointmentDetailsForm(
     const [msg, setMsg] = useState("");
     const navigate = useNavigate();
     let { data, error, loading, request, setError, setData, setLoading } = useAxios();
-    const [showPaymentDateSection, setShowPaymentDateSection] = useState(appointmentDetails?.paid > 0 ? true : false)
 
     const removeMsg = (isNavigate) => {
         setTimeout(() => {
@@ -312,7 +311,6 @@ function UpdateAppointmentDetailsForm(
                             <br />
 
                             <TextInput
-                                onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
                                 defaultValue={appointmentDetails?.paid}
                                 type='Number'
                                 isRequired={false}
@@ -347,9 +345,7 @@ function UpdateAppointmentDetailsForm(
                                     />
                                 <br />
 
-                                {
-                                    showPaymentDateSection &&
-                                    (
+                                
                                         <div>
 
 
@@ -364,9 +360,6 @@ function UpdateAppointmentDetailsForm(
                                             />
                                             <br />
                                         </div>
-                                    )
-                                }
-
                                 
 
                                     <SelectInput

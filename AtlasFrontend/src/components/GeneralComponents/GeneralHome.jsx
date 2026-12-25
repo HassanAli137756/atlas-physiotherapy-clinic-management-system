@@ -256,6 +256,7 @@ return ( <div className="min-h-full bg-gray-50/70 p-4 sm:p-6 lg:p-8"> <div class
 
         
         <AppointmentCards
+        isBookingButtonShow={true}
         header="Today's Appointments"
         message="All appointments for today."
         isReceptionist={isReceptionist}

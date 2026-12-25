@@ -64,7 +64,7 @@ function ReceptionistHome() {
         pendingAppointmentCounts={data?.homeDetails?.pendingAppointmentCounts}
         doneAppointments={data?.homeDetails?.doneAppointmentsCounts}
         paidPayment={data?.paymentData?.paidPayments?.paidAmount}
-        pendingPayment={data?.paymentData?.pendingAmount}
+        pendingPayment={data?.paymentData?.pendingPayments?.pendingAmount}
         todayAppointments={data?.homeDetails?.allAppointments}
         totalAppointments={data?.homeDetails?.totalAppointmentCounts}
         />

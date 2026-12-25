@@ -59,7 +59,6 @@ function AddPackagePaymentForm(
 
 
 
-    const [showPaymentDateSection, setShowPaymentDateSection] = useState(paymentDetails?.paid > 0 ? true : false)
     const paidAmmount = paymentDetails?.paid || 0
 
 
@@ -213,7 +212,6 @@ function AddPackagePaymentForm(
                         <br />
 
                         <TextInput
-                            onChange={(val) => setShowPaymentDateSection(Number(val) > 0 ? true : false)}
                             defaultValue={paymentDetails?.paid}
                             type='Number'
                             isRequired={false}
@@ -248,9 +246,7 @@ function AddPackagePaymentForm(
                         />
                         <br />
 
-                        {
-                            showPaymentDateSection &&
-                            (
+                        
                                 <div>
 
 
@@ -264,9 +260,6 @@ function AddPackagePaymentForm(
                                     />
                                     <br />
                                 </div>
-                            )
-                        }
-
 
 
                         <SelectInput

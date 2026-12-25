@@ -10,10 +10,15 @@ import {
   CheckCircle2,
   Package,
   ReceiptText,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const GeneralPaymentCards = ({ payments = [] }) => {
+
+  const navigate = useNavigate()
 
   const formatCurrency = (amount) =>
     `Rs. ${Number(amount || 0).toLocaleString("en-PK")}`;
@@ -178,7 +183,7 @@ const GeneralPaymentCards = ({ payments = [] }) => {
 
             {/* Payment Information */}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-gray-100">
+            <div className="grid mb-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-gray-100">
 
               <div className="flex items-center gap-2.5">
 
@@ -236,6 +241,28 @@ const GeneralPaymentCards = ({ payments = [] }) => {
 
 
             </div>
+
+            <div className="flex justify-end gap-2 mt-4">
+            
+                            <button
+                              type="button"
+                              onClick={() => navigate("/expense-addition-updation", {state: {expenseDetails: expense, isForUpdation: true}})}
+                              className="p-2 rounded-lg text-gray-500 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                              title="Edit Expense"
+                            >
+                              <Pencil size={17} />
+                            </button>
+            
+                            <button
+                              type="button"
+                              onClick={() => navigate("/delete-expense", {state: expense})}
+                              className="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+                              title="Delete Expense"
+                            >
+                              <Trash2 size={17} />
+                            </button>
+            
+                          </div>
 
           </div>
 
