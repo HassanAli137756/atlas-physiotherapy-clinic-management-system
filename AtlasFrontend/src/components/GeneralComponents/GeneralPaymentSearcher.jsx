@@ -16,11 +16,13 @@ import { useNavigate } from "react-router-dom";
 import { DateInput } from "../../utils/DateInput";
 import { GeneralPayments } from "./GeneralPayments";
 import { setPaymentSearchingFields } from "../../Redux/paymentSearcherSlice";
+import { PaymentCardSection } from "./PaymentCardsSection";
 
 let startingDefault = new Date()
 let endingDefault = new Date()
 startingDefault.setDate((startingDefault.getDate() - startingDefault.getDay()) + 1)
 endingDefault.setDate(startingDefault.getDate() + 5)
+
 const paymentStatusOptions =
   [
     {
@@ -36,6 +38,7 @@ const paymentStatusOptions =
       label: "Pending"
     },
   ]
+
 const sessionOptions =
   [
     {
@@ -59,7 +62,42 @@ const sessionOptions =
       label: "Dry-Needling"
     },
   ]
-
+  
+const paymentWayOptions =
+    [
+        {
+          value: " ",
+          label: "For both cash and online"
+        },
+        {
+            label: "Cash",
+            value: "cash"
+        },
+        {
+            label: "Online Payment",
+            value: "online"
+        }
+    ]
+  
+const paymentAccountOptions =
+    [
+        {
+          value: " ",
+          label: "For all accounts"
+        },
+        {
+            label: "Easy Paisa",
+            value: "easyPaisa"
+        },
+        {
+            label: "Jazz Cash",
+            value: "jazzCash"
+        },
+        {
+            label: "Meezan Bank",
+            value: "meezan"
+        }
+    ]
 
 
 const GeneralPaymentSearcher = (
@@ -79,6 +117,7 @@ const GeneralPaymentSearcher = (
   const now = new Date().toLocaleDateString("en-CA")
   const [startingDate, setStartingDate] = useState(now);
   const [endingDate, setEndingDate] = useState(now);
+  const [paymentWay, setPaymentWay] = useState(searchingFields?.paymentWay)
   const navigate = useNavigate()
 
 
@@ -111,6 +150,7 @@ const GeneralPaymentSearcher = (
 
 
 
+  console.log("Data in GGGGGG: ", data)
 
 
 
@@ -417,6 +457,35 @@ const GeneralPaymentSearcher = (
                 options={paymentStatusOptions}
               />
             </div>
+            <div className="min-w-0">
+            <SelectInput
+              onChange={(val) => setPaymentWay(val)}
+              defaultValue={searchingFields?.paymentWay || " "}
+              options={paymentWayOptions}
+              error={errors}
+              label={"Payment Methode"}
+              name={"paymentWay"}
+              register={register}
+              placeholder='Select if payment is paid online or cash'
+            />
+            <br />
+            </div>
+
+            {
+              paymentWay == "online" &&
+              <div className="min-w-0">
+                <SelectInput
+                  defaultValue={searchingFields?.paymentAccount || " "}
+                  options={paymentAccountOptions}
+                  error={errors}
+                  label={"Payment Account"}
+                  name={"paymentAccount"}
+                  register={register}
+                  placeholder='Select a payment account'
+                />
+                <br />
+              </div>
+            }
           </div>
           {
             error?.length > 0 &&
@@ -452,6 +521,9 @@ const GeneralPaymentSearcher = (
 
 
           <SessionBasedPaymentDetails
+            cashTotal={data?.overAllCashTotal?.paidAmount || 0}
+            onlineTotal={data?.overAllOnlineTotal?.paidAmount || 0}
+            isExpenseShow={true}
             expenseAmmount={data?.expenses?.ammount || 0}
             checkUpTotal={data?.checkUpTotal?.paidAmount || 0}
             cuppingTotal={data?.cuppingTotal?.paidAmount || 0}
@@ -464,8 +536,8 @@ const GeneralPaymentSearcher = (
 
           <br />
 
-          <GeneralPaymentCards
-            payments={data?.paymentDocs}
+          <PaymentCardSection
+          payments={data?.paymentDocs}
           />
 
         </div>

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
 function AppointmentActions({
+  menus=null,
   showPackageLink = true,
   showReBookingLink = true,
   showEditDetailsLink = true,
@@ -87,7 +88,7 @@ function AppointmentActions({
   };
 
   // Menu items ko array mein rakha hai taake dividers clean rahein
-  const menuItems = [
+  const menuItems = menus?.filter(Boolean) || [
     showReBookingLink && {
       label: "Book Appointment",
       icon: <CalendarPlus size={17} />,

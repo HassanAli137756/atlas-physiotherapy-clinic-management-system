@@ -20,11 +20,18 @@ const addPackagePayment = asyncHandler(async (req, res) => {
             paymentDate = new Date(),
             demandingDate = new Date(),
             paymentStatus,
+            paymentAccount,
+            paymentWay
+
         }
             = req.body
 
     const generalPatientInfo = req?.body?.generalPatientInfo || null
 
+
+    if (paymentWay?.trim() == "online" && !paymentAccount) {
+        throw new APIError(400, "Payment Account is not provided")
+    }
 
 
     if (Number(paid) <= 0 || Number(payable) <= 0) {
@@ -97,6 +104,8 @@ const addPackagePayment = asyncHandler(async (req, res) => {
             paymentDate,
             paymentStatus: "paid",
             userProfile: userProfileId,
+            paymentWay,
+            paymentAccount: paymentWay == "online" ? paymentAccount : ""
 
         }
     )

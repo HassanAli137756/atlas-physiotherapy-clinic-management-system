@@ -16,6 +16,7 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     const treatmentStatus = req?.body?.treatmentStatus
     const appointmentId = req?.body?.appointmentId
     const sessionNumber = req?.body?.sessionNumber
+    const paymentAccount = req?.body?.paymentAccount
 
 
     const paid = req?.body?.paid
@@ -118,6 +119,14 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
         DBPayment.paymentDate = paymentDate ? new Date(paymentDate) : DBPayment.paymentDate
         DBPayment.demandingDate = demandingDate ? new Date(demandingDate) : DBPayment.demandingDate
         DBPayment.paymentWay = paymentWay || DBPayment.paymentWay
+        DBPayment.paymentAccount = paymentAccount || DBPayment?.paymentAccount
+
+        DBPayment.generalPatientInfo =
+        {
+            patientName: patientName || DBPayment?.generalPatientInfo?.patientName,
+            cellNo: cellNo?.replace("-", "") || DBPayment?.generalPatientInfo?.cellNo,
+            email: email || DBPayment?.generalPatientInfo?.email
+        }
 
 
 

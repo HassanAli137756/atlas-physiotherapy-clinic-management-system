@@ -13,6 +13,8 @@ import { updatePassword } from '../controllers/user/updatePassword.controller.js
 import { makeTimesAvaialble, patientHistoryDetails } from '../controllers/testing.controller.js'
 import { createProfile } from '../controllers/user/createProfile.controller.js'
 import { profileSearcher } from '../controllers/user/profileSearcher.controller.js'
+import { verifyRole } from '../middlewares/verifyRole.middleware.js'
+import { updateProfile } from '../controllers/user/updateProfile.controller.js'
 
 
 export const userRouter = express.Router()
@@ -56,6 +58,8 @@ userRouter.route("/create-user-profile").post(authMiddleware, createProfile)
 
 userRouter.route("/profile-searcher").post(authMiddleware, profileSearcher)
 
+
+userRouter.route("/update-profile").patch(authMiddleware, verifyRole("receptionist"), updateProfile)
 
 
 userRouter.route("/testing/get-patient-history").post(patientHistoryDetails)

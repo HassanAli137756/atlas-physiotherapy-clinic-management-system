@@ -5,12 +5,14 @@ import React from "react";
 import { ProfileForm } from "../forms/ProfileForm";
 import { useSelector } from "react-redux";
 import { ErrorMessage } from "../utils/ErrorMessage";
+import { useLocation } from "react-router-dom";
 
 
 
 const CreateProfile = () => {
 
   const { userData } = useSelector(state => state.userReducer.userInfo)
+  const {state} = useLocation()
 
 
   if(userData?.role == "patient")
@@ -58,7 +60,9 @@ const CreateProfile = () => {
           </div>
 
 
-          <ProfileForm />
+          <ProfileForm
+          state={state}
+          />
         </div>
       </div>
     </div>

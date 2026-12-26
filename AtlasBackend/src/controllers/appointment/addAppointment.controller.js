@@ -58,6 +58,7 @@ const addAppointment = asyncHandler( async (req, res) =>
     const isPackageSession = req?.body?.isPackageSession || true
     const paymentDemandingDate = req?.body?.paymentDemandingDate || new Date()
     const paymentPayingDate = req?.body?.paymentPayingDate
+    const paymentAccount = req?.body?.paymentAccount
 
 
     console.log("req.body: ", req.body);
@@ -72,6 +73,10 @@ const addAppointment = asyncHandler( async (req, res) =>
         throw new APIError(401, "Please login to book an appointment")
     }
 
+    if(paymentWay?.trim() == "online" && !paymentAccount?.trim())
+    {
+        throw new APIError(401, "Please provide payment account as payment is online")
+    }
     
     if(
         [patientName, doctor, time, date, forSession, cellNo, profileId]
@@ -288,6 +293,7 @@ const addAppointment = asyncHandler( async (req, res) =>
         payable: payable,
         paymentDate: paymentPayingDate,
         paymentStatus: Number(paid) > 0 ? "paid" : "pending",
+        paymentAccount
 
     }
     )

@@ -1,6 +1,8 @@
-import { Plus, UserRoundCheck, } from "lucide-react"
+import { CalendarPlus, CalendarRange, Pencil, Plus, UserRoundCheck, } from "lucide-react"
 import React from "react"
 import { data, useNavigate } from "react-router-dom"
+import { AppointmentActions } from "./AppointmentActions";
+import { ProfileActions } from "./ProfileActions";
 
 
 
@@ -13,6 +15,8 @@ function ProfileCards(
   }) {
 
   const navigate = useNavigate();
+
+  
 
   return (
     <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm xl:col-span-2">
@@ -51,6 +55,7 @@ function ProfileCards(
       </div>
       <div className="divide-y divide-gray-100">
         {profiles.length > 0 ? profiles.map((profile) => {
+          
           const userProfile =
           {
             profileId: profile?._id,
@@ -58,11 +63,11 @@ function ProfileCards(
             email: profile?.patientAccount?.email,
             cellNo: profile?.cellNo,
           }
-
+          
           return (
             <div
               key={profile?._id}
-              className="flex flex-col gap-4 p-5 transition hover:bg-gray-50/60 sm:flex-row sm:items-center sm:justify-between"
+              className="flex justify-between gap-4 p-5 transition hover:bg-gray-50/60 "
             >
 
               <div className="flex items-center gap-3">
@@ -110,63 +115,13 @@ function ProfileCards(
                   <div>
                     <br />
                     <div className="flex justify-end">
+
+                      
+
                       <div className="flex justify-between gap-5">
-                        <button
-                          onClick={() => navigate("/book-package", {
-                            state:
-                            {
-                              packageDetails: userProfile
-                            }
-                          })}
-                          type="button"
-                          className="
-                            inline-flex items-center justify-center gap-2
-                            px-4 py-2.5
-                            rounded-xl
-                            bg-emerald-700
-                            text-white
-                            text-sm font-semibold
-                            shadow-sm
-                            hover:bg-emerald-800
-                            active:bg-emerald-900
-                            active:scale-[0.98]
-                            focus:outline-none
-                            focus:ring-2
-                            focus:ring-emerald-200
-                            transition
-                          "
-                        >
-                          Create Package
-                        </button>
-                        {
-                          showAppointmentBookingButton &&
-                          <button
-                            onClick={() => navigate("/book-appointment", {
-                              state:
-                              {
-                                ...userProfile
-                              }
-                            })}
-                            type="button"
-                            className="
-                            inline-flex items-center justify-center gap-2
-                            px-4 py-2.5
-                            rounded-xl
-                            bg-emerald-700
-                            text-white
-                            text-sm font-semibold
-                            shadow-sm
-                            hover:bg-emerald-800
-                            active:bg-emerald-900
-                            active:scale-[0.98]
-                            focus:outline-none
-                            focus:ring-2
-                            focus:ring-emerald-200
-                            transition
-                          "
-                          >
-                            Book Slot
-                          </button>}
+                        <ProfileActions
+                        profileDetails={profile}
+                        />
                       </div>
                     </div>
                   </div>

@@ -5,7 +5,6 @@ import { useSelector } from "react-redux";
 import { useAxios } from "../useAxios";
 import { useForm } from "react-hook-form";
 import { Loading } from "../utils/Loading";
-import { SessionBasedPaymentDetails } from "./GeneralComponents/SessionBasedPaymentDetails";
 import { GeneralDoctorWisePayment } from "./GeneralComponents/GeneralDoctorWisePayment";
 import { useNavigate } from "react-router-dom";
 import { DateInput } from "../utils/DateInput";
@@ -187,11 +186,13 @@ const DoctorBasedPaymentSearcher = (
 
         <GeneralDoctorWisePayment
         
+        cashTotal={data?.otherData?.overAllCashTotal?.paidAmount || 0}
+        onlineTotal={data?.otherData?.overAllOnlineTotal?.paidAmount || 0}
         checkUpTotal={data?.otherData?.checkUpTotal?.paidAmount || 0}
-            cuppingTotal={data?.otherData?.cuppingTotal?.paidAmount || 0}
-            dryNeedlingTotal={data?.otherData?.dryNeedlingTotal?.paidAmount || 0}
-            netTotal={data?.otherData?.overAllTotal?.paidAmount || 0}
-            physioTotal={data?.otherData?.physioTotal?.paidAmount || 0}
+          cuppingTotal={data?.otherData?.cuppingTotal?.paidAmount || 0}
+          dryNeedlingTotal={data?.otherData?.dryNeedlingTotal?.paidAmount || 0}
+          netTotal={data?.otherData?.overAllTotal?.paidAmount || 0}
+          physioTotal={data?.otherData?.physioTotal?.paidAmount || 0}
 
         isReceptionist={true}
         doctorsPaymentList={data?.doctorsDetails}

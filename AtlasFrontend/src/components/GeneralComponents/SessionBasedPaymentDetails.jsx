@@ -7,19 +7,22 @@ import {
     SyringeIcon,
     ReceiptText,
     Wallet,
+    Landmark,
 } from "lucide-react";
 import { CustomButton } from '../../utils/CustomButton';
 import { useNavigate } from 'react-router-dom';
 
 function SessionBasedPaymentDetails(
     {
-
+        isExpenseShow = false,
+        cashTotal = 0,
+        onlineTotal = 0,
         checkUpTotal = 0,
         cuppingTotal = 0,
         dryNeedlingTotal = 0,
         netTotal = 0,
         physioTotal = 0,
-        expenseAmmount=0,
+        expenseAmmount = 0,
     }
 ) {
 
@@ -131,40 +134,89 @@ function SessionBasedPaymentDetails(
                             </div>
                         </div>
                     </div>
+
+                    {/* CashTotal */}
                     <div className="p-5 sm:p-6  rounded-2xl border border-gray-200  ">
                         <div className="flex items-center gap-3">
-                            <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
-                                <ReceiptText size={20} />
+                            <div className="rounded-xl bg-purple-50 p-3 text-purple-600">
+                                <Landmark size={20} />
                             </div>
 
                             <div>
                                 <p className="text-sm font-medium text-gray-500">
-                                    Expense Ammount
+                                    Cash Total
                                 </p>
 
                                 <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
-                                    Rs. {formatAmount(expenseAmmount)}
+                                    Rs. {formatAmount(cashTotal)}
                                 </p>
                             </div>
                         </div>
                     </div>
+
+                    {/* OnlineTotal */}
                     <div className="p-5 sm:p-6  rounded-2xl border border-gray-200  ">
                         <div className="flex items-center gap-3">
-                            <div className="rounded-xl bg-teal-50 p-3 text-teal-600">
-                                <Wallet size={20} />
+                            <div className="rounded-xl bg-purple-50 p-3 text-purple-600">
+                                <Landmark size={20} />
                             </div>
 
                             <div>
                                 <p className="text-sm font-medium text-gray-500">
-                                    Payment with Expense
+                                    Online Total
                                 </p>
 
                                 <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
-                                    Rs. {formatAmount(netTotal)}
+                                    Rs. {formatAmount(onlineTotal)}
                                 </p>
                             </div>
                         </div>
                     </div>
+
+                    {
+                        isExpenseShow &&
+
+                        <div className="p-5 sm:p-6  rounded-2xl border border-gray-200  ">
+                            <div className="flex items-center gap-3">
+                                <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+                                    <ReceiptText size={20} />
+                                </div>
+
+                                <div>
+                                    <p className="text-sm font-medium text-gray-500">
+                                        Expense Ammount
+                                    </p>
+
+                                    <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                                        Rs. {formatAmount(expenseAmmount)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    {
+                        isExpenseShow &&
+
+
+                        <div className="p-5 sm:p-6  rounded-2xl border border-gray-200  ">
+                            <div className="flex items-center gap-3">
+                                <div className="rounded-xl bg-teal-50 p-3 text-teal-600">
+                                    <Wallet size={20} />
+                                </div>
+
+                                <div>
+                                    <p className="text-sm font-medium text-gray-500">
+                                        Payment without Expense
+                                    </p>
+
+                                    <p className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                                        Rs. {formatAmount(netTotal)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
                 </div>
 
 

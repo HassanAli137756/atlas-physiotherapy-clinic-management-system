@@ -89,6 +89,11 @@ const paymentSchema = new Schema(
         enum: ["cash", "online"],
         default: "cash",
         required: true
+    },
+    paymentAccount:
+    {
+        type: String,
+        enum: ["jazzCash", "easyPaisa", "meezan"],
     }
 },
 {

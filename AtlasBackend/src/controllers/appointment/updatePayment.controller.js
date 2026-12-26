@@ -10,12 +10,16 @@ const updatingPayment = asyncHandler( async (req, res) =>
 {
     const
     {
+        patientName,
+        cellNo,
+        email,
         payable,
         paid,
         paymentDate,
         demandingDate,
         paymentWay,
-        paymentId
+        paymentId,
+        paymentAccount,
     } = req?.body
 
     const requester = req.user
@@ -27,6 +31,11 @@ const updatingPayment = asyncHandler( async (req, res) =>
     if(!paymentId)
     {
         throw new APIError(400, "Appointment refrence is not provided")
+    }
+    
+    if(paymentWay?.trim() == "online" && !paymentAccount)
+    {
+        throw new APIError(400, "Payment Account is not provided")
     }
     
 
@@ -109,6 +118,13 @@ const updatingPayment = asyncHandler( async (req, res) =>
     DBPayment.paymentDate = paymentDate ? new Date(paymentDate) : DBPayment.paymentDate
     DBPayment.demandingDate = demandingDate ? new Date(demandingDate) : DBPayment.demandingDate
     DBPayment.paymentWay = paymentWay || DBPayment.paymentWay
+    DBPayment.paymentAccount = paymentWay == "online" ? paymentAccount || DBPayment.paymentAccount : ""
+    DBPayment.generalPatientInfo = 
+    {
+        patientName: patientName || DBPayment?.generalPatientInfo?.patientName,
+        cellNo: cellNo?.replace("-", "") || DBPayment?.generalPatientInfo?.cellNo,
+        email: email || DBPayment?.generalPatientInfo?.email
+    }
 
 
     

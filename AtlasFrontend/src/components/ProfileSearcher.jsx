@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import { TextInput } from "../utils/TextInput";
 
@@ -46,14 +46,16 @@ const ProfileSearcher = () => {
 
         console.log("targettedFields: ", targettedFields);
 
-        if(Object.keys(targettedFields).length > 0)
+        if(/* Object.keys(targettedFields).length > 0 */true)
         {
-            await request("/users/profile-searcher", "post", targettedFields)
+            await request("/users/profile-searcher", "post", /* targettedFields, */ {name: "Hassan"})
         }
 
 
 
     }
+
+    useEffect(() => {fetchProfiles()}, [])
 
 
     console.log("data: ", data);

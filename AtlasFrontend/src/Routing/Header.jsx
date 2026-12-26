@@ -63,8 +63,7 @@ const Header = ({
             { label: "Appointments", to: "/receptionist-appointment" },
           ]
         )
-        navigate("/payment-searcher")
-
+        navigate("/receptionist-home")
       }
 
       setNavLinks(prev => 

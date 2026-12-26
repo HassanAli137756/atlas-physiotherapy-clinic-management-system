@@ -20,8 +20,9 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
     const cellNo= req?.body?.cellNo
     const doctor = req?.body?.doctor
     const forSession = req?.body?.forSession
-    const status = req?.body?.status
     const paymentStatus = req?.body?.paymentStatus
+    const paymentWay = req?.body?.paymentWay
+    const paymentAccount = req?.body?.paymentAccount
     const userProfileId = req?.body?.userProfileId
 
     
@@ -68,6 +69,16 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
     if(forSession?.length > 0)
     {
         options.forSession = forSession?.trim()
+    }
+
+    if(paymentWay?.length > 0)
+    {
+        options.paymentWay = paymentWay?.trim()
+    }
+
+    if(paymentAccount?.length > 0 && paymentWay == "online")
+    {
+        options.paymentAccount = paymentAccount?.trim()
     }
 
     if(userProfileId?.length > 0)
@@ -204,6 +215,64 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
                                         $and:
                                             [
                                                 { $eq: ["$paymentStatus", "paid"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+
+                    overAllCashTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentWay", "cash"] },
+
+                                                { $eq: ["$paymentStatus", "paid"] },
+
+                                                { $gte: ["$paymentDate", GeneralStartingDate] },
+
+                                                { $lt: ["$paymentDate", GeneralEndingDate] }
+                                            ]
+
+                                    }
+                                }
+                            },
+                            {
+                                $group:
+                                {
+                                    _id: null,
+                                    paidAmount: { $sum: "$paid" }
+                                }
+                            }
+                        ],
+
+                    overAllOnlineTotal:
+                        [
+                            {
+                                $match:
+                                {
+                                    $expr: {
+                                        $and:
+                                            [
+                                                { $eq: ["$paymentStatus", "paid"] },
+
+                                                { $eq: ["$paymentWay", "online"] },
 
                                                 { $gte: ["$paymentDate", GeneralStartingDate] },
 
@@ -434,6 +503,14 @@ const receptionistPaymentDetails = asyncHandler(async (req, res) => {
                     overAllTotal:
                     {
                         $first: "$overAllTotal"
+                    },
+                    overAllCashTotal:
+                    {
+                        $first: "$overAllCashTotal"
+                    },
+                    overAllOnlineTotal:
+                    {
+                        $first: "$overAllOnlineTotal"
                     },
                     physioTotal:
                     {

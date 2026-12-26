@@ -8,20 +8,28 @@ import { ErrorMessage } from '../utils/ErrorMessage'
 import { useNavigate } from 'react-router-dom'
 import { ScreenBlankError } from '../utils/ScreenBlankError'
 
-function ProfileForm() {
+function ProfileForm(
+{
+    state
+}
+) {
 
     const { handleSubmit, formState: { errors }, register } = useForm()
     let { data, error, loading, request, setData, setError } = useAxios()
     const navigate = useNavigate()
     const [msg, setMsg] = useState("")
+    const isForUpdation = state?.isForUpdation
+    const profileDetails = state?.profileDetails
 
+    console.log("state in ProfileForm: ", state);
+    
 
     const removeMsg = (isNavigate=false) => {
         setTimeout(() => {
             setMsg("")
 
 
-            if (isNavigate) {
+            if (isNavigate && !isForUpdation) {
                 navigate("/book-appointment",
                     {
                         state:
@@ -57,7 +65,21 @@ function ProfileForm() {
             return;
         }
 
-        await request("/users/create-user-profile", "post", data)
+        if (!isForUpdation) {
+            await request("/users/create-user-profile", "post", data)
+        }
+        else
+        {
+            if(!profileDetails?._id)
+            {
+                setError("No Profile Id provided")
+                return;
+            }
+
+            
+            await request("/users/update-profile", "patch", {patientName: data?.patientName, profileId: profileDetails?._id, cellNo: data?.cellNo})
+
+        }
 
 
     }
@@ -65,7 +87,7 @@ function ProfileForm() {
 
     useEffect(() => {
         if (!loading && data?._id) {
-            setMsg("Profile has created, navigating to appointment form")
+            setMsg(isForUpdation ? "Profile has updated successfully" : "Profile has created, navigating to appointment form")
             removeMsg(true)
         }
     }, [data, error, loading])
@@ -88,6 +110,7 @@ function ProfileForm() {
 
 
             <TextInput
+                defaultValue={profileDetails?.name}
                 errors={errors}
                 name={"patientName"}
                 register={register}
@@ -96,6 +119,7 @@ function ProfileForm() {
             />
 
             <TextInput
+                defaultValue={profileDetails?.cellNo}
                 errors={errors}
                 name={"cellNo"}
                 register={register}
@@ -106,7 +130,7 @@ function ProfileForm() {
             <br />
 
             <CustomButton
-                name='Create Profile'
+                name={isForUpdation ? 'Save Changes' : 'Create Profile'}
                 type='submit'
 
             />

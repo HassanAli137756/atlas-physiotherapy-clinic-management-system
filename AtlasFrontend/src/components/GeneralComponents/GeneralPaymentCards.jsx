@@ -215,7 +215,7 @@ const GeneralPaymentCards = ({ payments = [] }) => {
                   </p>
 
                   <p className="text-sm font-medium text-gray-800 capitalize mt-0.5">
-                    {payment.paymentWay || "N/A"}
+                    {payment.paymentWay ? `${payment.paymentWay}${payment?.paymentAccount ? "/"+payment?.paymentAccount : ""}` : "N/A"}
                   </p>
                 </div>
 
@@ -245,8 +245,21 @@ const GeneralPaymentCards = ({ payments = [] }) => {
             <div className="flex justify-end gap-2 mt-4">
             
                             <button
-                              type="button"
-                              onClick={() => navigate("/expense-addition-updation", {state: {expenseDetails: expense, isForUpdation: true}})}
+
+                            type="button"
+                            onClick={() => navigate("/add-package-payment",
+                              {
+                                state:
+                                {
+                                  isForUpdation: true,
+                                  paymentDetails:
+                                  {
+                                    ...payment,
+                                    paymentId: payment?._id,
+                                    packageId: payment?.packageId
+                                  }
+                                }
+                              })}
                               className="p-2 rounded-lg text-gray-500 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
                               title="Edit Expense"
                             >
@@ -255,7 +268,7 @@ const GeneralPaymentCards = ({ payments = [] }) => {
             
                             <button
                               type="button"
-                              onClick={() => navigate("/delete-expense", {state: expense})}
+                              onClick={() => navigate("/delete-payment", {state: {paymentData: payment}})}
                               className="p-2 rounded-lg text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
                               title="Delete Expense"
                             >

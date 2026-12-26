@@ -1,7 +1,7 @@
 import React from 'react'
 import {SummerCards} from "../Patient/utils/SummerCards";
 import {
-  Accessibility,
+  CreditCard,
   Stethoscope,
   WalletCards,
   ArrowUpRight,
@@ -20,6 +20,8 @@ function GeneralDoctorWisePayment(
     dryNeedlingTotal = 0,
     netTotal = 0,
     physioTotal = 0,
+    onlineTotal=0,
+    cashTotal=0,
 }
 ) {
     
@@ -117,6 +119,26 @@ function GeneralDoctorWisePayment(
                                                 Rs. {formatAmount(doctor?.doctorPayments?.dryNeedlingTotal?.paidAmount || 0)}
                                             </p>
                                         </div>
+
+                                        <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+                                            <p className="text-xs font-medium text-gray-500">
+                                                Cash Total
+                                            </p>
+
+                                            <p className="mt-2 truncate text-lg font-bold text-gray-900">
+                                                Rs. {formatAmount(doctor?.doctorPayments?.cashTotal?.paidAmount || 0)}
+                                            </p>
+                                        </div>
+                                        
+                                        <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+                                            <p className="text-xs font-medium text-gray-500">
+                                                Online Total
+                                            </p>
+
+                                            <p className="mt-2 truncate text-lg font-bold text-gray-900">
+                                                Rs. {formatAmount(doctor?.doctorPayments?.onlineTotal?.paidAmount || 0)}
+                                            </p>
+                                        </div>
                                     </div>
 
                                     {/* Doctor Total */}
@@ -151,6 +173,8 @@ function GeneralDoctorWisePayment(
             {/* Monthly Hisaab */}
 
             <SessionBasedPaymentDetails
+            cashTotal={cashTotal}
+            onlineTotal={onlineTotal}
             checkUpTotal={checkUpTotal}
             cuppingTotal={cuppingTotal}
             dryNeedlingTotal={dryNeedlingTotal}

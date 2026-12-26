@@ -13,6 +13,7 @@ import { patientPaymentDetails } from '../controllers/patient/patientPayments.co
 import { patientAppointmentsDetails } from '../controllers/patient/patientAppointments.controller.js'
 import {verifyRole} from '../middlewares/verifyRole.middleware.js'
 import { updateAppointmentTime } from '../controllers/appointment/updateAppointmentTime.controller.js'
+import { deletePayment } from '../controllers/appointment/deletePayment.contorller.js'
 
 
 
@@ -22,7 +23,7 @@ const appointmentRouter = express.Router()
 appointmentRouter.route("/add-appointment").post(authMiddleware, addAppointment)
 
 
-appointmentRouter.route("/update-payment").patch(authMiddleware, updatingPayment)
+appointmentRouter.route("/update-payment").patch(authMiddleware, verifyRole("receptionist", "doctor"), updatingPayment)
 
 
 
@@ -60,6 +61,10 @@ appointmentRouter.route("/get-patient-appointments").post(authMiddleware, verify
 
 
 appointmentRouter.route("/update-appointment-details").patch(authMiddleware, updatingAppointmentDetails)
+
+
+
+appointmentRouter.route("/delete-payment").post(authMiddleware, verifyRole("receptionist", "doctor"), deletePayment)
 
 
 

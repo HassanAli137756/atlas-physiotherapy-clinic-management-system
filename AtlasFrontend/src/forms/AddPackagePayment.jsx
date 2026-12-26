@@ -27,6 +27,22 @@ const paymentStatusOptions =
 
 
 
+const paymentAccountOptions =
+    [
+        {
+            label: "Easy Paisa",
+            value: "easyPaisa"
+        },
+        {
+            label: "Jazz Cash",
+            value: "jazzCash"
+        },
+        {
+            label: "Meezan Bank",
+            value: "meezan"
+        }
+    ]
+
 const paymentWayOptions =
     [
         {
@@ -56,17 +72,15 @@ function AddPackagePaymentForm(
     const paymentDetails = state?.paymentDetails || {}
     const isForUpdation = state?.isForUpdation || false
 
+    const [paymentWay, setPaymentWay] = useState(paymentDetails?.paymentWay)
 
-
-
-    const paidAmmount = paymentDetails?.paid || 0
-
+    
 
 
     const removeMsg = (isNavigate) => {
         setTimeout(() => {
             setMsg("");
-            isNavigate ? navigate("/package-details", { state: { packageId: isForUpdation ? paymentDetails?.packageId : state?.paymentDetails?.packageId } }) : null;
+            isNavigate ? navigate(paymentDetails?.packageId ? ("/package-details", { state: { packageId: isForUpdation ? paymentDetails?.packageId : state?.paymentDetails?.packageId } }) : navigate("/payment-searcher")) : null;
         }, 500);
     }
 
@@ -226,6 +240,7 @@ function AddPackagePaymentForm(
 
 
                         <SelectInput
+                            onChange={(val) => setPaymentWay(val)}
                             defaultValue={paymentDetails?.paymentWay || "cash"}
                             options={paymentWayOptions}
                             error={errors}
@@ -235,6 +250,22 @@ function AddPackagePaymentForm(
                             placeholder='Select if payment is paid online or cash'
                         />
                         <br />
+
+                        {
+                            paymentWay == "online" &&
+                            <div>
+                                <SelectInput
+                                    defaultValue={paymentDetails?.paymentAccount || "easyPaisa"}
+                                    options={paymentAccountOptions}
+                                    error={errors}
+                                    label={"Payment Account"}
+                                    name={"paymentAccount"}
+                                    register={register}
+                                    placeholder='Select a payment account'
+                                />
+                                <br />
+                            </div>
+                        }
 
                         <DateInput
                             defaultValue={new Date(paymentDetails?.demandingDate || new Date()).toLocaleDateString("en-CA")}
@@ -273,6 +304,8 @@ function AddPackagePaymentForm(
                         />
                         <br />
 
+                        
+                            
                     </div>
                 </section>
 

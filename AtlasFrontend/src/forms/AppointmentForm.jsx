@@ -198,6 +198,22 @@ const daysOptions = [
     }
 ]
 
+const paymentAccountOptions =
+    [
+        {
+            label: "Easy Paisa",
+            value: "easyPaisa"
+        },
+        {
+            label: "Jazz Cash",
+            value: "jazzCash"
+        },
+        {
+            label: "Meezan Bank",
+            value: "meezan"
+        }
+    ]
+
 function AppointmentForm(
     {
         isGeneralFieldsDisable=false,
@@ -223,6 +239,8 @@ function AppointmentForm(
     const [bookingByDate, setBookingByDate] = useState(false)
     let { data, error, loading, request, setError } = useAxios()
     const [selectedDay, setSelectedDay] = useState(new Date().toLocaleDateString("en-US", { weekday: "long" }).toLowerCase())
+    const [paymentWay, setPaymentWay] = useState()
+    
 
 
     const givenDoctor = providedDoctor || state?.doctorId
@@ -532,6 +550,7 @@ function AppointmentForm(
 
                                 
                                 <SelectInput
+                                    onChange={(val) => setPaymentWay(val)}
                                     defaultValue='cash'
                                     options={paymentWayOptions}
                                     error={errors}
@@ -541,6 +560,22 @@ function AppointmentForm(
                                     placeholder='Select if payment is paid online or cash'
                                 />
                                 <br />
+
+                                {
+                                    paymentWay == "online" &&
+                                    <div>
+                                        <SelectInput
+                                            defaultValue={"easyPaisa"}
+                                            options={paymentAccountOptions}
+                                            error={errors}
+                                            label={"Payment Account"}
+                                            name={"paymentAccount"}
+                                            register={register}
+                                            placeholder='Select a payment account'
+                                        />
+                                        <br />
+                                    </div>
+                                }
 
                                 <DateInput
                                 errors={errors}
