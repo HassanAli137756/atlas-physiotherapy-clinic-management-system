@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken"
-import {APIError} from '../utils/apiError.js'
+import {APIResponse} from '../utils/apiResponse.js'
 
 const errorMiddleware = (error, req, res, next) =>
 {
@@ -10,7 +10,7 @@ const errorMiddleware = (error, req, res, next) =>
         return res
         .status(401)
         .json(
-            new APIError(401, "jwt have expried")
+            new APIResponse(401, "jwt have expired")
         )
     }
 
@@ -19,7 +19,7 @@ const errorMiddleware = (error, req, res, next) =>
         return res
         .status(error?.statusCode || 500)
         .json(
-            new APIError(error?.statusCode || 500, error?.message || "Something went wrong", [error?.message])
+            new APIResponse(error?.statusCode || 500, error?.message || "Something went wrong", [error?.message])
         )
     }
 }

@@ -27,6 +27,8 @@ function ReceptionistHome() {
 
   }
 
+  console.log("dataaaaa: ", data)
+
   useEffect(() => {
     if (!RTKUser?.userData?.userProfileId) 
     {

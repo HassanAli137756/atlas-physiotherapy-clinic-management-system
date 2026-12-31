@@ -26,12 +26,15 @@ api.interceptors.response.use(
         
         const originalRequest = err.config
 
-        if(err?.response?.status === 401 && err?.response?.data?.errors?.[0] === "jwt expired")
+        if(err?.response?.status === 401 && err?.response?.data?.message === "jwt have expired")
         {
             try 
             {
+
                 await api.post("/users/refresh-tokens")
 
+                console.warn("Tokens have refreshed");
+                
 
                 return await api(originalRequest)
 

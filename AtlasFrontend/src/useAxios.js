@@ -24,7 +24,7 @@ const useAxios = () => {
         if (
           res?.data?.statusCode == 200 || 201 && res?.data?.success 
         ) {
-          setData(res?.data?.data)
+          setData({...res?.data?.data, message: res?.data?.message})
         } else {
           
           setError("Something went wrong, please try again")
