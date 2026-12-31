@@ -63,7 +63,7 @@ function PackageOverview(
   useEffect(() => {
 
     if (!loading && data) {
-      setMsg("Package deleted successfully.")
+      setMsg(data?.message || "Operation completed successfully.")
 
       removeMsg(true)
 

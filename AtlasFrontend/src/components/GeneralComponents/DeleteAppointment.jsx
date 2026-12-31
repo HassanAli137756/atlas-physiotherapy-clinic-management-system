@@ -90,7 +90,7 @@ const DeleteAppointment = () => {
 
         if(!session?.appointmentId)
         {
-            setMsg("Appointment Id is not provided")
+            setMsg(data?.message || "Operation completed successfully.")
         }
 
 

@@ -46,7 +46,7 @@ const DeleteExpense = () => {
     useEffect(() => {
 
         if (data && !loading) {
-            setMsg("Expense deleted successfully.")
+            setMsg(data?.message || "Operation completed successfully.")
             setTimeout(() => {
                 navigate("/expense-tracker")
             }, 1000);

@@ -37,7 +37,7 @@ const profileSearcher = asyncHandler( async (req, res) =>
     return res
     .status(200)
     .json(
-        new APIResponse(200, "Successfully fetched targetted appointments", targettedProfiles)
+        new APIResponse(200, "Successfully fetched targetted profiles.", {profiles: targettedProfiles})
     )
 
 })

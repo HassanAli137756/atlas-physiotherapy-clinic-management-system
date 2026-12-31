@@ -123,7 +123,7 @@ const updateAppointmentTime = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully updated appointment", appointment)
+            new APIResponse(200, "Appointment times updated successfully.", appointment)
         )
 
 

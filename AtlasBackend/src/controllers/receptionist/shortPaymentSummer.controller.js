@@ -161,7 +161,7 @@ const shortPaymentSummery = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully fetched payment details", monthlyDetials?.[0]
+            new APIResponse(200, "Successfully fetched payment information in short.", monthlyDetials?.[0]
             ))
 
 

@@ -121,7 +121,7 @@ const login = asyncHandler(async (req, res) => {
                 maxAge: 30 * 24 * 60 * 60 * 1000
             })
         .json(
-            new APIResponse(200, "Successfully login", { user: DBUser, userProfileId })
+            new APIResponse(200, "Successfully logged in.", { user: DBUser, userProfileId })
         )
 
 

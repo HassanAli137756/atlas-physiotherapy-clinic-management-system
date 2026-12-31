@@ -77,7 +77,7 @@ const PackagePaymentHistory = (
   useEffect(() => {
 
     if (!loading && data) {
-      setMsg("Successfully removed payment.")
+      setMsg(data?.message || "Operation completed successfully.")
 
       removeMsg(true)
 

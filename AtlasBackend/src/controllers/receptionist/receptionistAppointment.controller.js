@@ -188,7 +188,7 @@ const receptionistAppointmentDetails = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully fetched home information details", {homeData : homeData[0], paymentData: paymentData[0]})
+            new APIResponse(200, "Successfully fetched home information in details", {homeData : homeData[0], paymentData: paymentData[0]})
         )
 
 

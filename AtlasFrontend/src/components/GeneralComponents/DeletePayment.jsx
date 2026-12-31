@@ -67,7 +67,7 @@ const DeletePaymentCard = () => {
     useEffect(() => {
 
         if (!loading && data) {
-            setMsg("Successfully deleted payment.")
+            setMsg(data?.message || "Operation completed successfully.")
 
             removeMsg(true)
 

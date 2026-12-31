@@ -118,7 +118,7 @@ const packageSearcher = asyncHandler( async (req, res) =>
     return res
     .status(200)
     .json(
-        new APIResponse(200, "Successfully fetched targetted appointments", targettedPackages)
+        new APIResponse(200, "Successfully fetched targetted packages", {packages: targettedPackages})
     )
 
 })

@@ -161,7 +161,7 @@ const patientHistoryDetails = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully fetched home information details", patientHistory[0])
+            new APIResponse(200, "Successfully fetched history.", patientHistory[0])
         )
 
 

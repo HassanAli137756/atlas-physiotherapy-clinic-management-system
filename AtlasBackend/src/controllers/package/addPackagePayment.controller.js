@@ -140,7 +140,7 @@ const addPackagePayment = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully created package", newPayment)
+            new APIResponse(200, "Payment added successfully in package.", newPayment)
         )
 
 

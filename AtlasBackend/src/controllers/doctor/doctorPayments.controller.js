@@ -344,7 +344,7 @@ const doctorPaymentDetails = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new APIResponse(200, "Successfully fetched home information details", paymentDetails[0])
+            new APIResponse(200, "Successfully fetched payment details", paymentDetails[0])
         )
 
 

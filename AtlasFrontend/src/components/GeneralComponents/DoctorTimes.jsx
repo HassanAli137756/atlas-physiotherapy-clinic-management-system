@@ -96,7 +96,7 @@ const DoctorTimeSlots =
 
         if(!loading && data)
         {
-            setMsg("Successfully updated times")
+            setMsg(data?.message || "Operation completed successfully.")
             removeMsg(true)
         }
 

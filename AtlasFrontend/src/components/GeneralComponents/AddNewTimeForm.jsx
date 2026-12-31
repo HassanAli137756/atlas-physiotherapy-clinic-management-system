@@ -106,7 +106,7 @@ const AddNewTimeForm =
         {
             if(!loading && data)
             {
-                setMsg("Successfully added Time")
+                setMsg(data?.message || "Operation completed successfully.")
                 setGivenTimes(prev => 
                     [
                         ...prev, 
