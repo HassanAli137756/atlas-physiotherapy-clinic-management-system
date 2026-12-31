@@ -126,7 +126,7 @@ const appointmentSearcher = asyncHandler( async (req, res) =>
     return res
     .status(200)
     .json(
-        new APIResponse(200, "Successfully fetched targetted appointments",targettedAppointments)
+        new APIResponse(200, "fetched appointments",targettedAppointments)
     )
 
 })
