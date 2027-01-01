@@ -195,7 +195,6 @@ const PackageGeneralSearcher = (
     targettedFields = 
     {
       ...targettedFields,
-      status: "pending"
     }
 
 
@@ -230,7 +229,7 @@ const PackageGeneralSearcher = (
     if (!userData?.userProfileId) {
       setError("There is no user provided");
     }
-    fetchAppointments(data = {...packageSearcherReducer})
+    fetchAppointments(data = {...packageSearcherReducer, status: "pending"})
   }, [])
 
 

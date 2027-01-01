@@ -101,6 +101,7 @@ const packageSearcher = asyncHandler( async (req, res) =>
 
 
     console.log("options: ", options);
+    console.log("status: ", status);
     
 
     
