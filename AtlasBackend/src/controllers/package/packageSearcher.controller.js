@@ -15,6 +15,7 @@ const packageSearcher = asyncHandler( async (req, res) =>
     const starting = req?.body?.starting
     const paymentStatus = req?.body?.paymentStatus
     const userProfileId = req?.body?.userProfileId
+    const packageComment = req?.body?.packageComment
 
     
     if (!user?._id) {
@@ -52,6 +53,11 @@ const packageSearcher = asyncHandler( async (req, res) =>
     if(doctor?.length > 0)
     {
         options.doctor = doctor
+    }
+
+    if(email?.length > 0)
+    {
+        options.comment = {$regex: packageComment?.trim(), $options: "i"} 
     }
 
     if(forSession?.length > 0)

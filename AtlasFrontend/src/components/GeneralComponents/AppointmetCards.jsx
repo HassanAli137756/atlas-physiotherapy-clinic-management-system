@@ -71,6 +71,8 @@ export function AppointmentCards(
         {appointments.length > 0 ? appointments.map((appointment) => {
           const appointmentDetails =
           {
+            paymentComment: appointment?.paymentId?.comment,
+            appointmentComment: appointment?.comment,
             isPackageSession: appointment.isPackageSession,
             appointmentId: appointment._id,
             profileId: appointment?.userProfileId?._id || appointment?.userProfileId,
@@ -83,6 +85,7 @@ export function AppointmentCards(
             paymentStatus: appointment?.paymentId?.paymentStatus,
             paid: appointment?.paymentId?.paid,
             paymentWay: appointment?.paymentId?.paymentWay,
+            paymentAccount: appointment?.paymentId?.paymentAccount,
             demandingDate: appointment?.paymentId?.demandingDate,
             payingDate: appointment?.paymentId?.paymentDate,
             payable: appointment?.paymentId?.payable,
@@ -265,6 +268,15 @@ export function AppointmentCards(
 
                 </div>
               </div>
+
+              {
+                appointment?.comment &&
+                <div className="flex justify-center">
+                  <p className=" italic font-bold text-red-400 ">
+                    {appointment?.comment}
+                  </p>
+                </div>
+              }
 
             </div>
           )

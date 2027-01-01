@@ -154,8 +154,10 @@ return (
     {
       !loading && data &&
       <div>
-        {/* Package Overview */}
+          
+          <br />
     <PackageOverview
+
       packageDetails={data}
       totalPaid={totalPaid}
       totalPayable={data?.payable}

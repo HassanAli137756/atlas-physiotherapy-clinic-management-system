@@ -26,6 +26,7 @@ const addPackage = asyncHandler(async (req, res) => {
     = req.body
 
     const endingDate = req.body?.endingDate || null
+    const packageComment = req.body?.packageComment
 
     if(
         [userProfile, doctor, paymentStatus, packageStatus, packageStatus,  doneSessions, forSession, patientName]
@@ -69,7 +70,8 @@ const addPackage = asyncHandler(async (req, res) => {
         forSession,
         appointments:[],
         endingDate,
-        payments:[]
+        payments:[],
+        comment: packageComment
     }
     )
 

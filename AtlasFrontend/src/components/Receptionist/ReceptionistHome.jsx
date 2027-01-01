@@ -41,17 +41,6 @@ function ReceptionistHome() {
 
   return (
     <div>
-        <div className='grid gap-5 sm:grid-cols-2'>
-          <CustomButton
-          name='Create Profile'
-          path='/create-profile'
-          />
-          <CustomButton
-          name='Profile Searcher'
-          path='/profile-searcher'
-          />
-        </div>
-  
       <div className='relative min-h-[calc(100vh-4rem)]'>
 
       {

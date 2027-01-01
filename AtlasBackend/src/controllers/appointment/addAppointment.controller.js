@@ -59,6 +59,8 @@ const addAppointment = asyncHandler( async (req, res) =>
     const paymentDemandingDate = req?.body?.paymentDemandingDate || new Date()
     const paymentPayingDate = req?.body?.paymentPayingDate
     const paymentAccount = req?.body?.paymentAccount
+    const appointmentComment = req?.body?.appointmentComment
+    const paymentComment = req?.body?.paymentComment
 
 
     console.log("req.body: ", req.body);
@@ -243,6 +245,7 @@ const addAppointment = asyncHandler( async (req, res) =>
             timeOfUpdation: isForRecord ? 0 : updationTimeLine
         },
         userProfileId: profileId,
+        comment: appointmentComment
     }
     )
 
@@ -293,7 +296,8 @@ const addAppointment = asyncHandler( async (req, res) =>
         payable: payable,
         paymentDate: paymentPayingDate,
         paymentStatus: Number(paid) > 0 ? "paid" : "pending",
-        paymentAccount
+        paymentAccount,
+        comment: paymentComment
 
     }
     )

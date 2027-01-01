@@ -364,6 +364,15 @@ function PackageForm(
                                 />
 
                                 <br />
+                                <TextInput
+                                isRequired={false}
+                                errors={errors}
+                                name={"packageComment"}
+                                register={register}
+                                lable='Comment'
+                                placeholder="Enter a meaning full message..."
+                                />
+                                <br />
                             </div>
                         </section>
                 <br />

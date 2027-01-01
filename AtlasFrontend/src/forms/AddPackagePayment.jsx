@@ -40,6 +40,10 @@ const paymentAccountOptions =
         {
             label: "Meezan Bank",
             value: "meezan"
+        },
+        {
+            label: "Bank Al Habib",
+            value: "bankAlHabib"
         }
     ]
 
@@ -301,6 +305,17 @@ function AddPackagePaymentForm(
                             name={"paymentStatus"}
                             register={register}
                             placeholder='Select if patient payment pending or paid'
+                        />
+                        <br />
+
+                        <TextInput
+                            defaultValue={paymentDetails?.comment}
+                            isRequired={false}
+                            errors={errors}
+                            name={"paymentComment"}
+                            register={register}
+                            lable='Comment'
+                            placeholder="Enter a meaning full message..."
                         />
                         <br />
 

@@ -277,6 +277,15 @@ const GeneralPaymentCards = ({ payments = [] }) => {
             
                           </div>
 
+            {
+                payment?.comment &&
+                <div className="flex  justify-center">
+                  <p className=" italic font-bold text-red-400 ">
+                    {payment?.comment}
+                  </p>
+                </div>
+              }
+
           </div>
 
         ))

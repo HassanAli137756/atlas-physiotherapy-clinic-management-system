@@ -211,6 +211,10 @@ const paymentAccountOptions =
         {
             label: "Meezan Bank",
             value: "meezan"
+        },
+        {
+            label: "Bank Al Habib",
+            value: "bankAlHabib"
         }
     ]
 
@@ -501,6 +505,17 @@ function AppointmentForm(
                         />
                     }
 
+                    <br />
+                    <TextInput
+                    isRequired={false}
+                    errors={errors}
+                    name={"appointmentComment"}
+                    register={register}
+                    lable='Comment'
+                    placeholder="Enter a meaning full message..."
+                    />
+                    <br />
+
                 </section>
 
                 <br />
@@ -622,6 +637,16 @@ function AppointmentForm(
                                     name={"status"}
                                     register={register}
                                     placeholder='Select an appointment status'
+                                />
+                                <br />
+
+                                <TextInput
+                                    isRequired={false}
+                                    errors={errors}
+                                    name={"paymentComment"}
+                                    register={register}
+                                    lable='Comment'
+                                    placeholder="Enter a meaning full message..."
                                 />
                                 <br />
                             </div>

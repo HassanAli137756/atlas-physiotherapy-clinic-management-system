@@ -302,7 +302,16 @@ function UpdatePackageDetailsForm(
                                 register={register}
                                 placeholder='Select payment status'
                                 />
-
+                                <br />
+                                <TextInput
+                                    defaultValue={state?.packageComment}
+                                    isRequired={false}
+                                    errors={errors}
+                                    name={"paymentComment"}
+                                    register={register}
+                                    lable='Comment'
+                                    placeholder="Enter a meaning full message..."
+                                />
                                 <br />
                             </div>
                         </section>

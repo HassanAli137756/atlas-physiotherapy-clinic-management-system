@@ -97,6 +97,10 @@ const packageSchema = new Schema(
         default: "physiotherapy",
         required: true
     },
+    comment:
+    {
+        type: String
+    }
 },
 {
     timestamps: true

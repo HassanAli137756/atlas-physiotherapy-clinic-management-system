@@ -18,6 +18,8 @@ const appointmentSearcher = asyncHandler( async (req, res) =>
     const ending = req?.body?.ending
     const paymentStatus = req?.body?.paymentStatus
     const userProfileId = req?.body?.userProfileId
+    const comment = req?.body?.comment
+
 
     
     if (!user?._id) {
@@ -61,6 +63,11 @@ const appointmentSearcher = asyncHandler( async (req, res) =>
     if(forSession?.length > 0)
     {
         options.forSession = forSession?.trim()
+    }
+
+    if(comment?.length > 0)
+    {
+        options.comment = {$regex: comment?.trim(), $options: "i"}
     }
 
     if(userProfileId?.length > 0)
@@ -121,8 +128,7 @@ const appointmentSearcher = asyncHandler( async (req, res) =>
     .sort({"times.date": -1})
 
 
-    console.log("first Appointment: ", Object.keys(targettedAppointments?.[0]))
-
+    
     return res
     .status(200)
     .json(

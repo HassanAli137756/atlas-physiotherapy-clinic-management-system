@@ -25,24 +25,6 @@ function PaymentSearcher() {
     if (isAuthorized && !isLoading && userData?._id) {
         return (
             <div>
-                {
-                    (userData?.role == "receptionist" || userData?.role == "admin") &&
-                    <div className='grid mb-2 gap-5 sm:grid-cols-3'>
-                        <CustomButton
-                            name='Add Expense'
-                            path='/expense-addition-updation'
-                        />
-                        <CustomButton
-                            name='Expense Tracker'
-                            path='/expense-tracker'
-                        />
-                        <CustomButton
-                            name='Doctor Payment Searcher'
-                            path='/doctor-based-payment-searcher'
-                        />
-                    </div>
-                }
-
                 <GeneralPaymentSearcher
                     showCellNo={role !== "patient" ? true : false}
                     showProfile={role !== "patient" ? true : false}

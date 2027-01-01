@@ -21,6 +21,7 @@ const updatePackageDetails = asyncHandler(async (req, res) => {
     const totalSessions = req.body?.totalSessions
     const doneSessions = req.body?.doneSessions
     const startingDate = req.body?.startingDate
+    const packageComment = req?.body?.packageComment
     const forSession = req.body?.forSession
 
 
@@ -120,6 +121,7 @@ const updatePackageDetails = asyncHandler(async (req, res) => {
     DBPackage.forSession = forSession || DBPackage.forSession
     DBPackage.totalSessions = totalSessions || DBPackage.totalSessions
     DBPackage.doctor = doctor || DBPackage.doctor
+    DBPackage.comment = packageComment || DBPackage.comment
 
     await DBPackage.save({validateBeforeSave: true})
 

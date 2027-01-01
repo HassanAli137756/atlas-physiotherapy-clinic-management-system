@@ -142,9 +142,8 @@ const receptionistHomeDetails = asyncHandler(async (req, res) => {
                             {
                                 $project:
                                 {
-                                    paid: 1,
-                                    paymentStatus: 1,
-                                    isPackagePayment: 1,
+                                    isPackagePayment: 0,
+                                    generalPatientInfo: 0
                                 }
                             }
                         ]

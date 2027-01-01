@@ -27,6 +27,7 @@ const addPackagePayment = asyncHandler(async (req, res) => {
             = req.body
 
     const generalPatientInfo = req?.body?.generalPatientInfo || null
+    const paymentComment = req?.body?.paymentComment
 
 
     if (paymentWay?.trim() == "online" && !paymentAccount) {
@@ -105,6 +106,7 @@ const addPackagePayment = asyncHandler(async (req, res) => {
             paymentStatus: "paid",
             userProfile: userProfileId,
             paymentWay,
+            comment: paymentComment,
             paymentAccount: paymentWay == "online" ? paymentAccount : ""
 
         }

@@ -269,6 +269,14 @@ const PackageCards = ({ packages = [], onDetails }) => {
                 </button>
 
               </div>
+              {
+                pkg?.comment &&
+                <div className="flex mt-2  justify-center">
+                  <p className=" italic font-bold text-red-400 ">
+                    {pkg?.comment}
+                  </p>
+                </div>
+              }
 
             </div>
           );

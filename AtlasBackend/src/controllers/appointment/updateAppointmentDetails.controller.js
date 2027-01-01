@@ -17,6 +17,7 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     const appointmentId = req?.body?.appointmentId
     const sessionNumber = req?.body?.sessionNumber
     const paymentAccount = req?.body?.paymentAccount
+    const appointmentComment = req?.body?.appointmentComment
 
 
     const paid = req?.body?.paid
@@ -24,6 +25,8 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     const paymentWay = req?.body?.paymentWay
     const paymentDate = req?.body?.paymentDate
     const demandingDate = req?.body?.demandingDate
+    const paymentComment = req?.body?.paymentComment
+
 
 
     const requester = req.user
@@ -119,6 +122,8 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
         DBPayment.paymentDate = paymentDate ? new Date(paymentDate) : DBPayment.paymentDate
         DBPayment.demandingDate = demandingDate ? new Date(demandingDate) : DBPayment.demandingDate
         DBPayment.paymentWay = paymentWay || DBPayment.paymentWay
+        DBPayment.forSession = forSession || DBPayment.forSession
+        DBPayment.comment = paymentComment || DBPayment.comment
         DBPayment.paymentAccount = paymentAccount || DBPayment?.paymentAccount
 
         DBPayment.generalPatientInfo =
@@ -148,6 +153,7 @@ const updatingAppointmentDetails = asyncHandler(async (req, res) => {
     appointment.diagnoses = diagnoses || appointment.diagnoses
     appointment.paymentStatus = paymentStatus || appointment.paymentStatus
     appointment.status = treatmentStatus || appointment.status
+    appointment.comment = appointmentComment || appointment.comment
     appointment.sessionNumber = sessionNumber || appointment.sessionNumber
     
 

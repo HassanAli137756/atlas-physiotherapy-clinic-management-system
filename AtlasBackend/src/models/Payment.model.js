@@ -93,7 +93,11 @@ const paymentSchema = new Schema(
     paymentAccount:
     {
         type: String,
-        enum: ["jazzCash", "easyPaisa", "meezan"],
+        enum: ["jazzCash", "easyPaisa", "meezan", "bankAlHabib"],
+    },
+    comment:
+    {
+        type: String
     }
 },
 {

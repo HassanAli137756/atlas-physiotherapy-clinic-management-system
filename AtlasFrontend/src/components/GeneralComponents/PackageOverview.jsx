@@ -32,12 +32,11 @@ function PackageOverview(
   const [msg, setMsg] = useState("");
 
 
-  
+
   const removeMsg = (isNavigate) => {
     setTimeout(() => {
       setMsg("");
-      if(isNavigate)
-      {
+      if (isNavigate) {
         navigate("/package-searcher");
       }
     }, 1500);
@@ -45,17 +44,16 @@ function PackageOverview(
 
   const deletePackage = async () => {
 
-    if(!packageDetails?._id )
-    {
+    if (!packageDetails?._id) {
       setError("Package id is not provided.")
       return;
     }
 
 
-    
+
     setDeleteClicked(false)
 
-    
+
     await request(`/package/delete-package/${packageDetails?._id}`, "delete")
 
   }
@@ -75,46 +73,46 @@ function PackageOverview(
 
     <div className="relative bg-white border border-gray-200 rounded-2xl overflow-hidden">
 
-      {loading && 
-            (
-              
-              <div>
-                <Loading
-                msg="Deleting Package..."
-                />
-              </div>
-            )}
+      {loading &&
+        (
+
+          <div>
+            <Loading
+              msg="Deleting Package..."
+            />
+          </div>
+        )}
 
 
-            {msg?.length > 0 && (
-              <div className="absolute inset-0 z-50  flex items-center justify-center bg-white/70 ">
-                <div className="flex items-center justify-center">
+      {msg?.length > 0 && (
+        <div className="absolute inset-0 z-50  flex items-center justify-center bg-white/70 ">
+          <div className="flex items-center justify-center">
 
-                  <div className=" grid relative gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+            <div className=" grid relative gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
 
-                    <p className=" text-emerald-600 ">
-                      {msg}
-                    </p>
-                    
-                  </div>
+              <p className=" text-emerald-600 ">
+                {msg}
+              </p>
 
-                </div>
-              </div>
-            )}
+            </div>
 
-            {deleteClicked && (
-              <div className="absolute inset-0 z-99  flex items-center justify-center bg-white/70 ">
-                <div className="flex items-center justify-center">
+          </div>
+        </div>
+      )}
 
-                  <div className=" grid relative gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      {deleteClicked && (
+        <div className="absolute inset-0 z-99  flex items-center justify-center bg-white/70 ">
+          <div className="flex items-center justify-center">
 
-                    <p className=" text-red-500 ">
-                      Are you sure you want to delete this package.
-                    </p>
-                    <div className="flex justify-between gap-3">
-                      <CustomButton
-                        onClick={() => (setDeleteClicked(false))}
-                        classes="
+            <div className=" grid relative gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+
+              <p className=" text-red-500 ">
+                Are you sure you want to delete this package.
+              </p>
+              <div className="flex justify-between gap-3">
+                <CustomButton
+                  onClick={() => (setDeleteClicked(false))}
+                  classes="
                   flex-1
                   rounded-lg
                   w-full
@@ -130,14 +128,14 @@ function PackageOverview(
                   hover:border-green-300
                   hover:bg-green-100
                 "
-                        isAllowedDefaultClasses={false}
-                        name='No'
-                      />
+                  isAllowedDefaultClasses={false}
+                  name='No'
+                />
 
-                      <CustomButton
-                        onClick={() => deletePackage()}
-                        isAllowedDefaultClasses={false}
-                        classes="
+                <CustomButton
+                  onClick={() => deletePackage()}
+                  isAllowedDefaultClasses={false}
+                  classes="
                   flex-1
                   rounded-lg
                   border
@@ -153,17 +151,17 @@ function PackageOverview(
                   hover:border-red-300
                   hover:bg-red-100
                 "
-                        name='Yes'
+                  name='Yes'
 
 
-                      />
-                    </div>
-
-                  </div>
-
-                </div>
+                />
               </div>
-            )}
+
+            </div>
+
+          </div>
+        </div>
+      )}
 
       {/* Header */}
 
@@ -189,7 +187,14 @@ function PackageOverview(
       <div className="p-5 sm:p-6 space-y-7">
 
 
-        {/* Package Information */}
+        {
+          packageDetails?.comment &&
+          <div className="flex  justify-center">
+            <p className=" italic font-bold text-red-400 ">
+              {packageDetails?.comment}
+            </p>
+          </div>
+        }
 
         <div>
           <h3 className="text-sm font-semibold text-gray-800 mb-4">
@@ -287,12 +292,12 @@ function PackageOverview(
         </div>
 
 
-          {
-            error &&
-            <ErrorMessage
+        {
+          error &&
+          <ErrorMessage
             message={error}
-            />
-          }
+          />
+        }
 
 
         <div className='sm:flex sm:justify-end'>
@@ -300,7 +305,7 @@ function PackageOverview(
 
             <div className="flex items-center gap-2">
               <CustomButton
-              onClick={() => setDeleteClicked(true)}
+                onClick={() => setDeleteClicked(true)}
                 isAllowedDefaultClasses={false}
                 name="Delete"
                 classes="

@@ -67,6 +67,7 @@ import { ExpenseAdditionAndUpdation } from './components/ExpenseAdditionAndUpdat
 import { ExpenseTracker } from './components/ExpenseTracker'
 import { DeleteExpense } from './components/GeneralComponents/DeleteExpense'
 import DeletePaymentCard from './components/GeneralComponents/DeletePayment'
+import { QuickActions } from './components/QuickActions'
 
 const router = createBrowserRouter(
 
@@ -95,6 +96,7 @@ const router = createBrowserRouter(
       <Route element={<NonPatientLayout />} >
 
         <Route path="/book-package" element={<BookPackage />} />
+        <Route path="/quick-actions" element={<QuickActions />} />
         <Route path="/package-details" element={<PackageDetails />} />
         <Route path="/add-package-payment" element={<AddPackagePaymentForm />} />
         <Route path="/delete-appointment" element={<DeleteAppointment />} />

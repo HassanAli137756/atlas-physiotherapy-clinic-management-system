@@ -71,6 +71,25 @@ const paymentWayOptions =
         }
     ]
 
+const paymentAccountOptions =
+    [
+        {
+            label: "Easy Paisa",
+            value: "easyPaisa"
+        },
+        {
+            label: "Jazz Cash",
+            value: "jazzCash"
+        },
+        {
+            label: "Meezan Bank",
+            value: "meezan"
+        },
+        {
+            label: "Bank Al Habib",
+            value: "bankAlHabib"
+        }
+    ]
 
 function UpdateAppointmentDetailsForm(
     {
@@ -84,6 +103,10 @@ function UpdateAppointmentDetailsForm(
     const [msg, setMsg] = useState("");
     const navigate = useNavigate();
     let { data, error, loading, request, setError, setData, setLoading } = useAxios();
+    
+    
+    const [paymentWay, setPaymentWay] = useState(appointmentDetails?.paymentWay)
+    
 
     const removeMsg = (isNavigate) => {
         setTimeout(() => {
@@ -261,6 +284,18 @@ function UpdateAppointmentDetailsForm(
                         register={register}
                         placeholder='Select a session type for treatement'
                     />
+
+                    <TextInput
+                        defaultValue={appointmentDetails?.appointmentComment}
+                        isRequired={false}
+                        errors={errors}
+                        name={"appointmentComment"}
+                        register={register}
+                        lable='Comment'
+                        placeholder="Enter a meaning full message..."
+                    />
+                    <br />
+
                     {
                         appointmentDetails?.isPackageSession &&
                         <div className='flex justify-start'>
@@ -272,6 +307,7 @@ function UpdateAppointmentDetailsForm(
 
 
 
+                
                 </section>
 
                 <br />
@@ -325,15 +361,31 @@ function UpdateAppointmentDetailsForm(
 
                                 
                                 <SelectInput
+                                    onChange={(val) => setPaymentWay(val)}
                                     defaultValue={appointmentDetails?.paymentWay}
                                     options={paymentWayOptions}
                                     error={errors}
-                                        label={"Payment Methode"}
-                                        name={"paymentWay"}
-                                        register={register}
-                                        placeholder='Select if payment is paid online or cash'
-                                    />
-                                    <br />
+                                    label={"Payment Methode"}
+                                    name={"paymentWay"}
+                                    register={register}
+                                    placeholder='Select if payment is paid online or cash'
+                                />
+                                <br />
+                                {
+                                    paymentWay == "online" &&
+                                    <div>
+                                        <SelectInput
+                                            defaultValue={appointmentDetails?.paymentAccount || ""}
+                                            options={paymentAccountOptions}
+                                            error={errors}
+                                            label={"Payment Account"}
+                                            name={"paymentAccount"}
+                                            register={register}
+                                            placeholder='Select a payment account'
+                                        />
+                                        <br />
+                                    </div>
+                                }
 
                                     <DateInput
                                         defaultValue={new Date(appointmentDetails?.demandingDate || new Date()).toLocaleDateString("en-CA")}
@@ -371,7 +423,17 @@ function UpdateAppointmentDetailsForm(
                                         register={register}
                                         placeholder='Select if patient payment pending or paid'
                                     />
-                                    <br />
+                                <br />
+                                <TextInput
+                                    defaultValue={appointmentDetails?.paymentComment}
+                                    isRequired={false}
+                                    errors={errors}
+                                    name={"paymentComment"}
+                                    register={register}
+                                    lable='Comment'
+                                    placeholder="Enter a meaning full message..."
+                                />
+                                <br />
 
                             </div>
                         </section>

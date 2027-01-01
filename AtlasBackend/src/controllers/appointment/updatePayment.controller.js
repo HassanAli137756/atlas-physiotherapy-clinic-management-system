@@ -19,6 +19,7 @@ const updatingPayment = asyncHandler( async (req, res) =>
         demandingDate,
         paymentWay,
         paymentId,
+        paymentComment,
         paymentAccount,
     } = req?.body
 
@@ -118,6 +119,7 @@ const updatingPayment = asyncHandler( async (req, res) =>
     DBPayment.paymentDate = paymentDate ? new Date(paymentDate) : DBPayment.paymentDate
     DBPayment.demandingDate = demandingDate ? new Date(demandingDate) : DBPayment.demandingDate
     DBPayment.paymentWay = paymentWay || DBPayment.paymentWay
+    DBPayment.comment = paymentComment || DBPayment.comment
     DBPayment.paymentAccount = paymentWay == "online" ? paymentAccount || DBPayment.paymentAccount : ""
     DBPayment.generalPatientInfo = 
     {

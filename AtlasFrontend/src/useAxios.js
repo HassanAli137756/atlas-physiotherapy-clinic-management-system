@@ -34,7 +34,7 @@ const useAxios = () => {
       } catch (error) {
         console.log("Error in axios hook", error.response);
         setStatusCode(error?.response?.data?.statusCode)
-        setError(error.response?.data?.errors?.[0] || "Something went wrong, please try again")
+        setError(error.response?.data?.errors?.[0] || error.response?.data?.message || "Something went wrong, please try again")
       }
       finally
       {
