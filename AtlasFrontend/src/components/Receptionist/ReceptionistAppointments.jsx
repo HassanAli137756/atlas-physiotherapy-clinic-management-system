@@ -3,9 +3,9 @@ import { GeneralAppointments } from '../GeneralComponents/GeneralAppointment'
 import { useEffect, useState } from 'react'
 import { useAxios } from '../../useAxios'
 import { useSelector } from 'react-redux'
-import {Loading} from '../../utils/Loading'
+import { Loading } from '../../utils/Loading'
 import { ErrorMessage } from '../../utils/ErrorMessage'
-import {CustomButton} from '../../utils/CustomButton'
+import { CustomButton } from '../../utils/CustomButton'
 
 function ReceptionistAppointments() {
 
@@ -29,21 +29,22 @@ function ReceptionistAppointments() {
   }
 
   useEffect(() => {
-    if (!RTKUser?.userData?.userProfileId) 
-    {
+    if (!RTKUser?.userData?.userProfileId) {
       setError("There is no user provided");
     }
     fetchHomeDetails()
   }, [RTKUser])
 
-  
+
 
   return (
-    <div className='relative'>
+    <div className='relative min-h-[calc(100vh-4rem)]'>
 
       {
         loading &&
-        (<Loading />)
+        (<Loading
+          classes='absolute inset-0 z-50'
+        />)
       }
 
       {
@@ -59,15 +60,15 @@ function ReceptionistAppointments() {
       {
         !loading && data &&
         <GeneralAppointments
-        appointments={data?.homeData?.allAppointments}
-        pendingAppointments={data?.homeData?.pendingAppointmentCounts}
-        pendingPayment={data?.paymentData?.pendingAmount}
-        totalAppointments={data?.homeData?.totalAppointmentCounts}
+          appointments={data?.homeData?.allAppointments}
+          pendingAppointments={data?.homeData?.pendingAppointmentCounts}
+          pendingPayment={data?.paymentData?.pendingAmount}
+          totalAppointments={data?.homeData?.totalAppointmentCounts}
         />
       }
-      
+
     </div>
   )
 }
 
-export {ReceptionistAppointments}
+export { ReceptionistAppointments }

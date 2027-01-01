@@ -40,11 +40,25 @@ function ReceptionistHome() {
   
 
   return (
-    <div className='relative'>
+    <div>
+        <div className='grid gap-5 sm:grid-cols-2'>
+          <CustomButton
+          name='Create Profile'
+          path='/create-profile'
+          />
+          <CustomButton
+          name='Profile Searcher'
+          path='/profile-searcher'
+          />
+        </div>
+  
+      <div className='relative min-h-[calc(100vh-4rem)]'>
 
       {
         loading &&
-        (<Loading />)
+        (<Loading
+        classes='absolute inset-0 z-50'  
+        />)
       }
 
       {
@@ -72,6 +86,7 @@ function ReceptionistHome() {
         />
       }
       
+    </div>
     </div>
   )
 }

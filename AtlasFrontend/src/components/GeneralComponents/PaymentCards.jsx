@@ -97,8 +97,8 @@ const PackagePaymentHistory = (
 
       {/* Header */}
 
-      <div className="p-5 sm:p-6 border-b flex justify-between border-gray-100">
-        <div className="flex items-center gap-3">
+      <div className="p-5 sm:p-6 border-b grid sm:flex sm:justify-between border-gray-100">
+        <div className="flex mb-2 items-center gap-3">
 
           <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <CreditCard size={21} />

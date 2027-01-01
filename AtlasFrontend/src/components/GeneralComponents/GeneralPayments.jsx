@@ -5,29 +5,57 @@ import {
   Clock3,
   WalletCards,
 } from "lucide-react";
-import {CustomButton} from "../../utils/CustomButton";
-import {DateInput} from "../../utils/DateInput";
+import { CustomButton } from "../../utils/CustomButton";
+import { DateInput } from "../../utils/DateInput";
 import { useNavigate } from "react-router-dom";
 import { useAxios } from "../../useAxios";
+import { Loading } from "../../utils/Loading";
 
 const GeneralPayments = () => {
 
-  const [summaryCards, setSummeryCards] = useState([])
+  const [summaryCards, setSummeryCards] = useState(
+  [
+
+
+          {
+            title: "Today's Payment",
+            value: 0,
+            description: "Collected today",
+            icon: CircleDollarSign,
+            iconStyle: "bg-blue-50 text-blue-600",
+          },
+          {
+            title: "Pending Today's Payment",
+            value: 0,
+            description: "Still pending today",
+            icon: Clock3,
+            iconStyle: "bg-amber-50 text-amber-600",
+          },
+          {
+            title: "Monthly Payment",
+            value: 0,
+            description: "Total collected this month",
+            icon: WalletCards,
+            iconStyle: "bg-emerald-50 text-emerald-600",
+          },
+
+        ]
+  )
 
   const navigate = useNavigate()
 
-  
+
   let { data, error, loading, request, setError } = useAxios()
- 
-  
+
+
 
   const fetchPayments = async () => {
 
-    
+
 
     await request("/receptionist/get-short-payment-summery")
 
-    
+
 
   }
 
@@ -37,11 +65,10 @@ const GeneralPayments = () => {
 
 
   useEffect(() => {
-    
-    if(!loading && data)
-    {
+
+    if (!loading && data) {
       console.error("data in GeneralPayments", data?.monthlyPaid?.paidAmount);
-      
+
       setSummeryCards(
         [
 
@@ -71,18 +98,27 @@ const GeneralPayments = () => {
         ]
       )
     }
-    
+
   }, [data && loading])
 
 
   console.log("");
-  
+
 
 
 
   const formatAmount = (amount) => Number(amount).toLocaleString("en-PK");
 
-  return (<div className="min-h-full bg-[#f5f8f7] p-4 sm:p-6 lg:p-8"> <div className="mx-auto max-w-7xl space-y-6">
+  return (
+  <div className="min-h-full relative bg-[#f5f8f7] p-4 sm:p-6 lg:p-8"> 
+  <div className="mx-auto max-w-7xl">
+
+    {
+          loading &&
+          <Loading
+          classes="absolute inset-0 z-50"
+          />
+        }
 
 
     {/* Header */}
@@ -97,12 +133,7 @@ const GeneralPayments = () => {
         </p>
       </div>
 
-      <div className="flex items-center gap-2">
-        <CustomButton
-        name="Add Expense"
-        onClick={() => navigate("/expense-addition-updation")}
-        />
-      </div>
+
     </div>
 
     {/* Summary Cards */}
@@ -141,10 +172,10 @@ const GeneralPayments = () => {
       })}
     </div>
 
-    
 
-    
-    
+
+
+
 
   </div>
   </div>

@@ -8,12 +8,9 @@ import { useAxios } from "../../useAxios";
 import { DoctorList } from "./DoctorList";
 import { useForm } from "react-hook-form";
 import { Loading } from "../../utils/Loading";
-import { CustomButton } from "../../utils/CustomButton";
 import { ErrorMessage } from "../../utils/ErrorMessage";
-import { AppointmentCards } from "./AppointmetCards";
 import { useNavigate } from "react-router-dom";
 import {DateInput} from "../../utils/DateInput";
-import { setFields } from "../../Redux/searcherSlice";
 import { PackageCards } from "./PackageCards";
 import { setPackageSearchingFields } from "../../Redux/packageSearcherSlice";
 
@@ -460,9 +457,9 @@ const PackageGeneralSearcher = (
     <br />
 
     {
-      !loading && data &&
+      !loading && data?.packages &&
       <PackageCards
-      packages={data}
+      packages={data?.packages}
       />
     }
 

@@ -46,19 +46,16 @@ const ProfileSearcher = () => {
 
         console.log("targettedFields: ", targettedFields);
 
-        if(/* Object.keys(targettedFields).length > 0 */true)
+        if(Object.keys(targettedFields).length > 0)
         {
-            await request("/users/profile-searcher", "post", /* targettedFields, */ {name: "Hassan"})
+            await request("/users/profile-searcher", "post", targettedFields)
         }
 
 
 
     }
 
-    useEffect(() => {fetchProfiles()}, [])
-
-
-    console.log("data: ", data);
+    
 
 
 
@@ -173,30 +170,30 @@ return (
     <br />
 
     {
-        !loading && data &&
+        !loading && data?.profiles &&
         <ProfileCards
-        showAppointmentBookingButton={data?.length !== 1}
+        showAppointmentBookingButton={data?.profiles?.length !== 1}
         header="Founded Profiles"
         message="All matched profiles with your given filters"
-        profiles={data}
+        profiles={data?.profiles}
         />
     }
 
     <br />
 
     {
-        !loading && data?.length > 1 &&
+        !loading && data?.profiles?.length > 1 &&
         <div className="flex justify-center">
             <p className="text-sm">
-                Appointment will book if only one profile found in search.
+                Appointment booking will allow in this page if only one profile match given fields.
             </p>
         </div>
     }
 
     {
-        !loading && (data?.length === 1) &&
+        !loading && (data?.profiles?.length === 1) &&
         <BookAppointment 
-        stateProps={{...data?.[0], isGeneralFieldsDisable:true, profileId: data?.[0]?._id}}
+        stateProps={{...data?.profiles?.[0], isGeneralFieldsDisable:true, profileId: data?.profiles?.[0]?._id}}
 
         />
     }

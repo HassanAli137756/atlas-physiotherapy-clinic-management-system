@@ -18,9 +18,9 @@ export function DoctorList(
 
     let { data, error, loading, request, setError, setData, setLoading } = useAxios()
 
-    
 
-    
+
+
 
 
     const fetchDoctors = async () => {
@@ -39,10 +39,10 @@ export function DoctorList(
     useEffect(() => {
         if (data?.DBDoctors?.length > 0) {
             const readyDoctors = data?.DBDoctors.map(doc => ({ label: doc.fullName, value: doc?._id }))
-            setdoctorOptions([{value: " ", label: "For all doctors"}, ...readyDoctors])
+            setdoctorOptions([{ value: " ", label: "For all doctors" }, ...readyDoctors])
         }
 
-        
+
 
 
 
@@ -54,7 +54,9 @@ export function DoctorList(
         <div>
             {
                 loading &&
-                <Loading />
+                <Loading
+                    classes="absolute inset-0 z-50"
+                />
             }
             {
                 error?.length > 0 &&

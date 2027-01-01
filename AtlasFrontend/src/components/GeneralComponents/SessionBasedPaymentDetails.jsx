@@ -45,12 +45,8 @@ function SessionBasedPaymentDetails(
                         </p>
                     </div>
                 </div>
-                <div>
-                    <CustomButton
-                        name='Expense Tracker'
-                        onClick={() => navigate("/expense-tracker")}
-                    />
-                </div>
+                
+                
             </div>
 
             <br />

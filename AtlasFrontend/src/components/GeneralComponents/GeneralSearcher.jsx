@@ -483,14 +483,14 @@ const GeneralSearcher = (
     <br />
 
     {
-      !loading && data &&
+      !loading && data?.appointments &&
       <AppointmentCards
       isBookingButtonShow={userData?.role !== "patient" ? true : false}
       isDateShow={true}
       message="All appointments based on given fields."
       header="Targetted Appointmenst"
       isReceptionist={true}
-      appointments={data}
+      appointments={data?.appointments}
       />
     }
 
